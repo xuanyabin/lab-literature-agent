@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Literature Intelligence Report · 2026-11-30</title>
+<style>
+  body { margin: 0; padding: 0; background: #f4f5f7; font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; color: #24292f; }
+  .container { max-width: 720px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 4px; padding-left: 10px; border-left: 4px solid #1f6feb; }
+  .section-sub { color: #57606a; font-size: 12px; margin: 0 0 10px 14px; }
+  .hello { color: #57606a; font-size: 14px; margin: 0 0 8px; }
+  .overview { background: #ffffff; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 12px; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #d0d7de; }
+  summary.detail-toggle { cursor: pointer; color: #1f6feb; font-size: 13px; font-weight: 600; padding: 8px 0 2px; display: list-item; list-style-position: inside; }
+  .title-link { color: #0969da; text-decoration: none; font-weight: 600; }
+  .news { margin-top: 6px; line-height: 1.7; }
+  .meta { color: #57606a; font-size: 12px; margin-top: 6px; word-break: break-all; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+  .cat-must { background: #ffebe9; color: #cf222e; border: 1px solid #ff818266; }
+  .cat-important { background: #fff8c5; color: #9a6700; border: 1px solid #d4a72c66; }
+  .cat-reference { background: #ddf4ff; color: #0969da; border: 1px solid #54aeff66; }
+  .cat-ignore { background: #f6f8fa; color: #57606a; border: 1px solid #d0d7de; }
+  .cat-module { background: #fbefff; color: #8250df; border: 1px solid #d8b9ff66; }
+  .cat-type { background: #f6f8fa; color: #57606a; border: 1px solid #d0d7de; }
+  h2.module-head { font-size: 14px; color: #57606a; border-left-color: #8250df; margin: 22px 0 10px; }
+  .card { background: #ffffff; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .card-head { font-size: 13px; font-weight: 600; color: #57606a; margin-bottom: 6px; }
+  .card-title { font-size: 15px; font-weight: 600; line-height: 1.5; }
+  .card-title-zh { font-size: 14px; color: #3b434d; line-height: 1.5; margin-top: 2px; }
+  .abstract { font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d0d7de; }
+  .reason { font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 10px; }
+  .abs-label { display: inline-block; font-size: 11px; font-weight: 600; color: #57606a; background: #f6f8fa; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .summary-box { background: #ffffff; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.8; }
+  .feedback-box { background: #ffffff; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.8; }
+  .feedback-btn { display: inline-block; margin-top: 10px; background: #1f6feb; color: #ffffff; font-weight: 600; font-size: 14px; border-radius: 6px; padding: 8px 18px; text-decoration: none; }
+  .stars { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d0d7de; font-size: 13px; }
+  .stars a.star { display: inline-block; margin: 0 2px; text-decoration: none; font-size: 16px; }
+  .star-btn { display: inline-block; margin: 0 2px; padding: 2px 4px; font-size: 16px; line-height: 1.2;
+              background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+  .star-btn:hover { background: #f6f8fa; border-color: #d0d7de; }
+  .star-btn.selected { background: #fff8c5; border-color: #d4a72c; }
+  .stars-hint { color: #8c959f; font-size: 11px; margin-left: 6px; }
+  .stars-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .stars-status.ok { color: #1a7f37; font-weight: 600; }
+  .stars-status.err { color: #cf222e; font-weight: 600; }
+  .kw-input { width: 100%; max-width: 420px; box-sizing: border-box; font-size: 14px;
+              padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px; }
+  .kw-input:focus { outline: none; border-color: #1f6feb; }
+  .kw-submit { border: none; cursor: pointer; }
+  .kw-submit:disabled { background: #8c959f; cursor: default; }
+  .kw-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .kw-status.ok { color: #1a7f37; font-weight: 600; }
+  .kw-status.err { color: #cf222e; font-weight: 600; }
+  .sp-input { width: 100%; max-width: 420px; box-sizing: border-box; font-size: 14px;
+              padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px;
+              font-family: inherit; resize: vertical; }
+  .sp-input:focus { outline: none; border-color: #1f6feb; }
+  .sp-submit { border: none; cursor: pointer; }
+  .sp-submit:disabled { background: #8c959f; cursor: default; }
+  .sp-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .sp-status.ok { color: #1a7f37; font-weight: 600; }
+  .sp-status.err { color: #cf222e; font-weight: 600; }
+  .footer { color: #8c959f; font-size: 12px; text-align: center; margin-top: 32px; }
+  a { color: #0969da; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daily Literature Intelligence Report · 2026-11-30</h1>
+    <p class="hello">zhouhao，你好。今日为你筛选出 15 篇论文：点击卡片"详情"展开作者、摘要与推荐理由；卡片底部可直接进行重要性反馈（点击即记录，无需跳转）。</p>
+<div class="overview">过去 3 天全库新增 838 篇 · 命中您的关键词 154 篇 · 本次推送 15 篇（必读 0 · 重要 1 · 参考 14）</div>
+
+    <h2>今日论文（15 篇）</h2>
+    <p class="section-sub">按推荐排序 · 详情默认折叠，点击展开</p>
+    <h2 class="module-head">基因组演化与多样性</h2>
+    <div class="card">
+      <div class="card-head">Rank 2 <span class="badge cat-reference">Reference</span> · 59 分</div>
+      <div class="card-title"><span class="badge cat-module">群体基因组学</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.11.25.769230">Population-scale measurement of human centromere array length variation from short-read sequencing</a></div>
+      <div class="card-title-zh">基于短读长测序的人群规模人类着丝粒阵列长度变异测量</div>
+      <div class="news">针对着丝粒α-卫星高阶重复阵列长度难以在短读长测序队列中大规模测量的问题，研究者开发无比对工具cenlen，在1000基因组计划2,557个个体中发现chr21、chr7和chr16的阵列长度在超级种群间差异显著，为关联分析着丝粒变异与人类性状提供新途径。</div>
+      <div class="meta">bioRxiv · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Dong Y., Weinstock J. S.</div>
+<div class="meta">DOI: 10.64898/2026.11.25.769230</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.11.25.769230">https://www.biorxiv.org/content/10.64898/2026.11.25.769230</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>直接针对着丝粒阵列长度变异检测，与用户关注的centromere、基因组组装及比较基因组学高度契合。</div>
+<div class="abstract"><span class="abs-label">背景</span>人类着丝粒的α卫星高阶重复（HOR）阵列在不同个体间长度差异可达数倍，且与动粒功能和染色体错分离相关。然而，其重复性的兆碱基级结构使得长度测量主要局限于数百个长读长基因组组装，短读长队列尚未得到充分研究。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者开发了名为cenlen的无比对方法，可直接从短读长或长读长CRAM文件中估计所有24条人类染色体活性着丝粒阵列长度。该方法首先识别在查询染色体着丝粒阵列中常见但在其他染色体中罕见的k-mer；对于缺乏私有k-mer的端着丝粒染色体及其他重复共享家族，则利用非负线性反卷积对共享k-mer混合物进行建模。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>在61个未用于训练的基因组中，cenlen估计值与组装阵列长度高度一致（中位相对误差2.4%），优于现有短读长估计方法。通过优化序列检索和靶向k-mer计数，CPU时间较现有方法降低313倍。应用于1000基因组计划的2,557个个体，发现阵列长度变异主要发生在种群内，但chr21、chr7和chr16上的阵列在不同超级种群间的差异大于常见SNV的平均水平。此外，阵列长度与分子表型相关，包括X染色体上MED14的剪接。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>cenlen使在大规模测序队列中检验着丝粒阵列长度变异与人类性状之间的关联成为可能，为群体遗传学和功能基因组学研究提供了重要工具。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18296&amp;v=1&amp;s=3e34e6ef240a9f17" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18296&amp;v=2&amp;s=80c689058db23893" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18296&amp;v=3&amp;s=7b486cfeb1cd52d6" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18296&amp;v=4&amp;s=4ffc9dbc02eeefff" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18296&amp;v=5&amp;s=afd7b09f59784315" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 8 <span class="badge cat-reference">Reference</span> · 47 分</div>
+      <div class="card-title"><span class="badge cat-module">比较基因组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43106568/">The Near Telomere-to-Telomere Genome Assembly of Wild Passion Fruit Reveals the Genetic Mechanism Underlying Strong Stem Rot Resistance.</a></div>
+      <div class="card-title-zh">野生西番莲近端粒到端粒基因组组装揭示其强茎腐病抗性的遗传机制</div>
+      <div class="news">为解析野生西番莲茎腐病强抗性的遗传基础，研究团队构建了近端粒到端粒的参考基因组与单倍型解析组装，发现PmERF4启动子中144-bp纯合插入通过激活串联重复的PmRPP13C免疫受体基因增强抗性，为抗病育种提供了关键遗传资源。</div>
+      <div class="meta">Advanced science (Weinheim, Baden-Wurttemberg, Germany) · 2026-11-28</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Liang Fan, Yu Weijun, He Qiang, Jiang Wenjie, Zhang Hongyu, Wei Chunyan, Fang Ting, Li Yongkang, Du Huilong, Zeng Lihui</div>
+<div class="meta">DOI: 10.1002/advs.78970</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43106568/">https://pubmed.ncbi.nlm.nih.gov/43106568/</a></div>
+<div class="meta">Keywords: PmERF4、Wild passion fruit、stem rot resistance、structural variation、tandemly duplicated NLR gene cluster、telomere‐to‐telomere genome</div>
+<div class="reason"><span class="abs-label">推荐理由</span>虽为T2T组装，但研究对象为植物西番莲，与用户关注的线虫基因组进化无关。</div>
+<div class="abstract"><span class="abs-label">背景</span>茎腐病对栽培西番莲（Passiflora edulis）构成重大威胁，利用野生西番莲是提高抗性的关键。然而，野生西番莲Passiflora maliformis对茎腐病强抗性的遗传基础仍不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究构建了P. maliformis（LGG）的近端粒到端粒参考基因组及两个单倍型解析组装。通过比较基因组学分析野生与栽培西番莲基因组，并结合多组学数据以及LGG与感病栽培品种的杂交群体遗传作图。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>鉴定出13,256个非冗余结构变异（SVs），发现LGG特异性免疫受体基因簇扩张；构建了与立枯丝核菌（Rhizoctonia solani）侵染相关的PAV（存在/缺失变异）和非PAV相关的LGG特异性免疫调控网络；鉴定出PmERF4启动子中LGG特异性的144-bp纯合插入，该插入促进PmERF4表达，进而直接激活四个串联重复的PmRPP13C基因（编码NLR免疫受体）的表达，最终增强茎腐病抗性。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究为野生西番莲的抗性机制提供了新见解，并为培育抗病西番莲栽培品种提供了宝贵的遗传资源。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18285&amp;v=1&amp;s=3c2a25fad868dbb8" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18285&amp;v=2&amp;s=08be99582b016e89" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18285&amp;v=3&amp;s=657d5807849f1eea" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18285&amp;v=4&amp;s=7a3ed70331ed81b8" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18285&amp;v=5&amp;s=99b7576849e5cb6c" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 10 <span class="badge cat-reference">Reference</span> · 35 分</div>
+      <div class="card-title"><span class="badge cat-module">比较基因组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43107409/">Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda.</a></div>
+      <div class="card-title-zh">五种甲型杆状病毒与一种新鉴定乙型杆状病毒的基因组比较及其对草地贪夜蛾Spodoptera frugiperda的活性</div>
+      <div class="news">为揭示草地贪夜蛾杆状病毒的分子多样性，研究团队对5株核型多角体病毒和1株新鉴定的颗粒体病毒进行全基因组比较分析，发现Alphabaculovirus基因组高度保守，而SfGV-An1颗粒体病毒在DNA复制、转录及结构蛋白相关基因中存在独特的插入/缺失变异，并携带与其他昆虫病毒共享的基因，为优化其生物防治应用提供了分子基础。</div>
+      <div class="meta">Advances in virology · 2026-11-28</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Hernández María de Los Ángeles Bivian, Nuñez Jonatan Carmen Rangel, Pienaar Robert Daniel, Herniou Elisabeth A, Castro Ma Cristina Del Rincón</div>
+<div class="meta">DOI: 10.1155/av/5819732</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43107409/">https://pubmed.ncbi.nlm.nih.gov/43107409/</a></div>
+<div class="meta">Keywords: Alphabaculovirus、Betabaculovirus、Spodoptera frugiperda、baculoviruses、genomes、phylogenetic analysis</div>
+<div class="reason"><span class="abs-label">推荐理由</span>杆状病毒比较基因组学分析，涉及基因组比较但物种为昆虫病毒，与用户关注的线虫T2T基因组有距离。</div>
+<div class="abstract"><span class="abs-label">背景</span>草地贪夜蛾Spodoptera frugiperda（鳞翅目：夜蛾科）是一种分布广泛、具有重要经济意义的害虫，杆状病毒（baculoviruses）是用于其生物防治的环境友好型生物杀虫剂。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究对五种甲型杆状病毒（Alphabaculovirus spofrugiperdae）分离株和一种新鉴定的乙型杆状病毒（Betabaculovirus spofrugiperdae）SfGV-An1进行了基因组分析，并采用FastANI分析评估其与参考分离株的基因组相似性。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>病毒基因组大小范围为132,899 bp（SfMNPV-An1）至141,087 bp（SfGV-An1），预测开放阅读框（ORFs）数为144-150。甲型杆状病毒基因组与参考分离株共享超过99%的一致性，而SfGV-An1与参考分离株的一致性低于99%。在DNA复制、转录、晚期和极晚期基因表达以及病毒粒子结构蛋白等相关基因中发现了多种修饰，包括核苷酸和蛋白质的插入或缺失（indels）。此外，SfGV-An1还含有与甲型杆状病毒、虹彩病毒（Iridoviruses）、囊泡病毒（Ascoviruses）和浓核病毒（Densoviruses）共享的基因。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>本研究对甲型杆状病毒分离株SfMNPV-An1、SfMNPV-Ar、SfMNPV-Fx、SfMNPV-Ho、SfMNPV-Sin以及乙型杆状病毒SfGV-An1的比较基因组测序，为理解分离株多样性的分子和遗传机制提供了宝贵见解，并为优化其作为生物杀虫剂防治S. frugiperda的应用奠定了基础。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18326&amp;v=1&amp;s=62b45efccb86a270" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18326&amp;v=2&amp;s=2c8988dfd8889ed8" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18326&amp;v=3&amp;s=800524c6cab0ee9b" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18326&amp;v=4&amp;s=32c65dedb12b2013" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18326&amp;v=5&amp;s=42b711f74508db8c" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 12 <span class="badge cat-reference">Reference</span> · 32 分</div>
+      <div class="card-title"><span class="badge cat-module">群体基因组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43104081/">Genome-wide association analyses of suicidality identify 77 loci and implicate subcortical brain regions and synaptic pathways.</a></div>
+      <div class="card-title-zh">自杀倾向的全基因组关联分析鉴定出77个基因座并提示皮层下脑区与突触通路的作用</div>
+      <div class="news">由于自杀倾向的生物学病因长期不明，研究者对54个队列进行多祖先全基因组关联研究荟萃分析，发现77个显著位点并揭示其涉及突触通路和皮层下脑区，为自杀行为的遗传机制研究奠定基础。</div>
+      <div class="meta">Nature genetics · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Colbert Sarah M C, Koromina Maria, Hatoum Alexander S, Stephenson Mallory, Edwards Alexis C, Johnson Emma C, Qin Xuejun, Shabalin Andrey A, Ito Lucas T, O&#x27;Connell Kevin S, Harder Arvid, Hjerling-Leffler Jens, Kim Min Ji, Otsuka Ikuo, Vilar-Ribó Laura, Agrawal Arpana, Alda Martin, Alfredsson Lars, Aliev Fazil, Andlauer Till F M, Arango Celso, Arntz Arnoud, Awasthi Swapnil, Ayinde Olatunde O, Bacanu Silviu-Alin, Barr Peter B, Bau Claiton H D, Baune Bernhard T, Beckham Jean C, Bejan Cosmin A, Belangero Sintia, Berger Klaus, Biernacka Joanna M, Bogdan Ryan, Boomsma Dorret I, Børglum Anders D, Bourassa Kyle J, Braff David L, Braun Alice, Bressan Rodrigo A, Brueckl Tanja M, Budde Monika, Cabrera-Mendoza Brenda, Carpiniello Bernardo, Ceja Zuriel, Cervilla Jorge A, Chang Chiao-Erh, Chaumette Boris, Cheon Myeong Jae, Cichon Sven, Coleman Jonathan R I, Coon Hilary, Copeland William E, Czamara Darina, Dalkner Nina, Dannlowski Udo, David Friederike S, Demontis Ditte, Di Florio Arianna, Diaconu Carmen C, Dick Danielle M, Dikeos Dimitris, Djurovic Srdjan, Edenberg Howard J, Erlangsen Annette, Euler Sebastian, Falkai Peter, Fanelli Giuseppe, Fellendorf Frederike T, Ferentinos Panagiotis, Fernandez-Aranda Fernando, Forstner Andreas J, Frei Oleksandr, Fries Gabriel R, Fullerton Janice M, Gaine Marie E, Galfalvy Hanga C, Galimberti Marco, Garcia-Aymerich Judith, Garrett Melanie E, Gawlik Micha, Gelernter Joel, Gordon-Smith Katherine, Gorelik Aaron J, Gorwood Philip, Grabe Hans J, Green Melissa J, Grigoroiu-Serbanescu Maria, Gupta Priya, Gutiérrez Blanca, Guzman-Parra Jose, Han Seonggyun, Haram Marit, Hauser Elizabeth R, Heilbronner Urs, Herpertz Sabine C, Herrera-Imbroda Jesús, Hesselbrock Victor M, Hishimoto Akitoyo, Holla Bharath, Izotova Anastasia, Jang Yoonjeong, Jimenez-Murcia Susana, Jones Lisa A, Jonsson Lina, Kang JooEun, Kang Joon Ho, Keel Pamela K, Kim Jaeyoung, Kim Dongjun, Kircher Tilo, Kirov George, Kraft Julia, Kramer John, Kranzler Henry R, Kuo Po-Hsiu, Kurvits Siim, Lai Dongbing, Lake Marilyn T, Landén Mikael, Lannoy Séverine, Law Matthew H, Lee Byung-Chul, Lee Young Kee, Lehto Kelli, Levey Daniel F, Lewis Cathryn M, Li Qingqin S, Liao Calwing, Lind Penelope A, Lochner Christine, Lori Adriana, Maes Hermine H M, Mahadevan Jayant, Manchia Mirko, Mars Becky, Martin Nicholas G, Martorell Lourdes, McIntosh Andrew M, McMain Shelley F, McQuillin Andrew, Medland Sarah E, Mitchell Philip B, Molina Esther, Monson Eric T, Mufford Mary S, Muntané Gerard, Musil Richard, Myung Woojae, Neagu Ana Iulia, Nielsen Trine T, Nöthen Markus M, Nunez Yaira Z, Nurnberger John I, Okazaki Satoshi, Olsen Catherine M, Ophoff Roel A, Owen Michael J, Pan Pedro M, Papiol Sergi, Pascual Juan C, Patrinos George P, Pawlak Joanna M, Penninx Brenda W J H, Pérez-Gutiérrez Ana M, Perroud Nader, Peterson Roseann E, Pisanu Claudia, Pistis Giorgio, Porjesz Bernice, Posthuma Danielle, Powers Abigail, Preisig Martin, Purushottam Meera, Reif Andreas, Reininghaus Eva Z, Rentería Miguel E, Ripke Stephan, Ripperger Michael A, Rivera Margarita, Roberts Emily K, Roberts Gloria, Rødevand Linn, Roepke Stefan, Rovaris Diego L, Salum Giovanni A, Sanders Alan R, Santoro Marcos L, Sawyers Chelsea, Scherer Stephen W, Schilling Claudia, Schmahl Christian, Schofield Peter R, Schulze Thomas G, Scott Laura J, Serretti Alessandro, Shadrin Alexey, Shirai Toshiyuki, Smeland Olav B, Smoller Jordan W, Sokolowski Marcus, Sonuga-Barke Edmund J, Squassina Alessio, Starnawska Anna, Steen Nils Eiel, Stein Dan J, Stein Frederike, Stein Murray B, Streit Fabian, Sud Reeteka, Sullivan Patrick F, Terao Chikashi, Toma Claudio, Tondo Leonardo, Turecki Gustavo, Uher Rudolf, Ursano Robert J, Van der Auwera Sandra, Vawter Marquis P, Paska Alja Videtic, Vilella Elisabet, Vincent John B, Viswanath Biju, Vladimirov Vladimir, Wasserman Danuta E, Weickert Thomas W, Whiteman David C, Willour Virginia L, Wiström Erik D, Witt Stephanie H, Won Hong-Hee, Wootton Robyn E, Zai Clement C, Zhang Jian, Zillich Lea, CVEDA and MGL, Genoplan Research Team, International Borderline Genomics Consortium, Andreassen Ole A, Palmer Abraham A, Sanchez-Roige Sandra, Mann J John, Kimbrel Nathan A, Ashley-Koch Allison E, Ruderfer Douglas M, Docherty Anna R, Mullins Niamh</div>
+<div class="meta">DOI: 10.1038/s41588-026-02789-3</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43104081/">https://pubmed.ncbi.nlm.nih.gov/43104081/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>人类自杀倾向GWAS研究，聚焦神经精神疾病遗传学，与用户基因组组装和线虫研究方向无关。</div>
+<div class="abstract"><span class="abs-label">背景</span>自杀倾向对全球发病率和死亡率有重大影响，尽管具有遗传性，但其生物学病因在很大程度上仍不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者对54个队列进行了跨祖先全基因组关联研究（GWAS）荟萃分析，涵盖自杀意念（259,747例）、自杀未遂（64,993例）、自杀死亡（9,197例）及自杀行为（自杀未遂/死亡，75,300例）四种表型。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>共鉴定出77个显著基因座，其中59个为自杀倾向相关首次报道；基于单核苷酸多态性（SNP）的遗传率为2.0%-6.7%，自杀表型间存在强但不完全的遗传相关性（0.70-0.88）；精细定位优先确定了推定因果SNP及20个可信基因；富集分析提示突触通路及主要位于皮层下脑区（如杏仁核兴奋性神经元、中等棘状神经元和海马CA1-3区）的神经细胞群体参与。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些发现确立了自杀倾向是一组具有共享和独特遗传影响的多基因性状，为未来自杀生物学和病因学研究奠定了基础。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18391&amp;v=1&amp;s=b69b3dc7fd50b104" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18391&amp;v=2&amp;s=3062c3d397fc5850" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18391&amp;v=3&amp;s=47ee8a110a9164f8" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18391&amp;v=4&amp;s=409970b4c2be7934" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18391&amp;v=5&amp;s=ceeffb0f30b2761a" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 14 <span class="badge cat-reference">Reference</span> · 30 分</div>
+      <div class="card-title"><span class="badge cat-module">比较基因组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43101002/">Genome-wide identification of the GRAS transcription factor family and regulation of metabolites under drought and salt stress in Isatis indigotica.</a></div>
+      <div class="card-title-zh">菘蓝GRAS转录因子家族的全基因组鉴定及其在干旱和盐胁迫下对代谢物的调控</div>
+      <div class="news">为揭示板蓝根应对干旱与盐胁迫的分子机制，作者通过全基因组与多组学整合分析，系统解析了39个IiGRAS基因的扩张模式及IiSCL基因协同AP2、bZIP等转录因子调控渗透平衡与氧化防御代谢物积累的分子网络，为药用植物抗逆分子育种提供了关键候选基因。</div>
+      <div class="meta">Frontiers in plant science · 2026-11-12</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Chen Jiajia, Li Hui, Liu Shuhong, Lv Zun, Yu Ying, Long Yonghong, Cui Ying, Yu Kanchao, Li Jinghui, Ma Dezhi, Liu Jicheng, Zhang Keyong, Han Dong, Ma Yanshi, Jiang Ming</div>
+<div class="meta">DOI: 10.3389/fpls.2026.1962996</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43101002/">https://pubmed.ncbi.nlm.nih.gov/43101002/</a></div>
+<div class="meta">Keywords: GRAS family、Ii SCL subfamily、Isatis indigotica、drought stress、multi-omics、salt stress</div>
+<div class="reason"><span class="abs-label">推荐理由</span>虽涉及基因组分析和共线性分析，但对象为药用植物板蓝根，与用户关注的线虫T2T基因组差距较大。</div>
+<div class="abstract"><span class="abs-label">背景</span>菘蓝（Isatis indigotica）是中国传统的药食同源植物，其栽培常受干旱和盐胁迫限制。GRAS转录因子家族在植物发育和逆境适应中发挥关键作用，但其在药用植物中的调控网络尚不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究对菘蓝IiGRAS基因进行了全基因组分析，并开展了系统发育与共线性分析、启动子顺式作用元件分析，以及转录组与代谢组整合分析。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>在菘蓝中鉴定出39个IiGRAS基因；系统发育和共线性分析表明该基因家族通过串联重复和片段重复扩增，且所有重复基因对均受到强烈的纯化选择（Ka/Ks &lt; 1）；启动子分析鉴定到与脱落酸、茉莉酸和干旱信号相关的胁迫响应顺式元件；整合分析揭示IiSCL基因与AP2、bZIP、WRKY和HLH转录因子共表达，并与渗透平衡、膜稳定性及氧化防御相关的代谢物存在相关性。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究建立了菘蓝中SCL介导的胁迫调控分子框架，并为可持续药用植物栽培中提高抗逆性的候选基因提供了依据。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18305&amp;v=1&amp;s=e34cf1608b3aebd2" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18305&amp;v=2&amp;s=c124d9af52f414ef" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18305&amp;v=3&amp;s=937b6f3cab5fba91" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18305&amp;v=4&amp;s=2f58ccd595bbfbe1" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18305&amp;v=5&amp;s=2c956d972465fcbe" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <h2 class="module-head">细胞与空间生物学</h2>
+    <div class="card">
+      <div class="card-head">Rank 3 <span class="badge cat-reference">Reference</span> · 57 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43104101/">Mechanism-grounded RNA velocity: from kinetic models to deep learning and foundation models.</a></div>
+      <div class="card-title-zh">基于机制的RNA速率分析：从动力学模型到深度学习与基础模型</div>
+      <div class="news">针对RNA速度推断因动力学假设简化等导致的稳健性不足，该综述系统比较了从动力学模型到深度学习的主流计算策略，提出整合基因调控网络、发育轨迹约束与单细胞基础模型的机制驱动框架，有望提升转录组动态分析的准确性与生物学可解释性。</div>
+      <div class="meta">Nature methods · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Li Yawei, Wu Xin, Luo Yuan</div>
+<div class="meta">DOI: 10.1038/s41592-026-03387-1</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43104101/">https://pubmed.ncbi.nlm.nih.gov/43104101/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>单细胞测序方法学进展，RNA速度模型与深度学习的结合，与用户常用单细胞测序方法有一定技术关联。</div>
+<div class="abstract"><span class="abs-label">背景</span>单细胞RNA测序（scRNA-seq）能够以空前分辨率解析细胞状态，但仅能捕捉静态快照。RNA速率（RNA velocity）通过利用剪接和未剪接mRNA估计基因表达的瞬时变化率，从而揭示细胞转录动力学的方向。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>自RNA速率方法问世以来，研究者们已发展了多种计算框架，包括确定性常微分方程模型、概率模型以及基于深度学习的方法。近期发展进一步整合基因调控知识、发育轨迹约束、空间背景信息以及新兴的单细胞基础模型。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>目前RNA速率推断仍面临挑战，包括简化的动力学假设、对基因调控网络考虑不足以及发育轨迹约束整合不充分。基于机制的RNA速率方法通过整合多维度生物学信息，有望提升推断的准确性、稳健性和生物学可解释性。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些进展将拓展RNA速率在解析复杂组织疾病机制中的应用价值，为理解细胞命运决定和疾病发生发展提供更强大的分析工具。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18229&amp;v=1&amp;s=985b93f804fc43b8" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18229&amp;v=2&amp;s=a948e0cf8258b6bb" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18229&amp;v=3&amp;s=01bf5fb2f9bf5ac1" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18229&amp;v=4&amp;s=67246cec08441139" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18229&amp;v=5&amp;s=4db1f05b40f3fe52" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 7 <span class="badge cat-reference">Reference</span> · 52 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43104810/">Host-Parasite Interactions of an Avian Blood Parasite Elucidated by Single-Cell Transcriptomics.</a></div>
+      <div class="card-title-zh">单细胞转录组学揭示禽类血液寄生虫的宿主-寄生虫互作</div>
+      <div class="news">为揭示非模式鸟类寄生虫与宿主的精细互作机制，研究者利用单细胞转录组学分析不同感染强度下的宿主血液，发现寄生虫通过免疫抑制而非拮抗作用操纵宿主免疫反应，且免疫细胞转录组反应与感染负荷解耦，为鸟类宿主-寄生虫协同进化研究提供了重要细胞类型特异性参考。</div>
+      <div class="meta">Molecular ecology · 2026-12-01</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Rapp Tim Maximilian, Lautwein Tobias, Peuß Robert, Kurtz Joachim, Krüger Oliver, Chakarov Nayden</div>
+<div class="meta">DOI: 10.1111/mec.70682</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43104810/">https://pubmed.ncbi.nlm.nih.gov/43104810/</a></div>
+<div class="meta">Keywords: Leucocytozoon、Plasmodium、avian malaria、host response、host–parasite interaction、immunosuppression、scRNA‐seq、transcriptomics</div>
+<div class="reason"><span class="abs-label">推荐理由</span>应用单细胞转录组技术研究寄生虫-宿主互作，方法与用户部分重叠，但缺乏基因组组装和线虫相关研究内容。</div>
+<div class="abstract"><span class="abs-label">背景</span>寄生虫与宿主之间存在精密的细胞和分子互作，但此前仅少数模式系统对此有深入研究。近期方法学进展使得对非模式寄生虫及其宿主的深入探索成为可能。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者对一只长寿鸟类宿主感染高、低两种强度的疟原虫相关寄生虫后的血液样本进行了单细胞RNA测序。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究鉴定了与寄生虫免疫逃逸及潜在操控禽类宿主免疫反应相关的多种转录组响应；免疫细胞的转录组响应与感染负荷解耦，提示致病性较低；免疫细胞群体变化显示适应性免疫激活程度低，如淋巴细胞的克隆扩增不明显。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究提示寄生虫可能通过免疫抑制降低毒力，从而促进宿主-寄生虫的协同适应；鉴定出的细胞类型特异性标志物为理解塑造鸟类宿主免疫力的进化力量提供了重要参考。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18234&amp;v=1&amp;s=69d2346b83ec8ba4" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18234&amp;v=2&amp;s=e62ffe068962de50" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18234&amp;v=3&amp;s=383e929ae694d626" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18234&amp;v=4&amp;s=6f905cf453552a9f" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18234&amp;v=5&amp;s=c627decdeda92235" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 11 <span class="badge cat-reference">Reference</span> · 32 分</div>
+      <div class="card-title"><span class="badge cat-module">脑图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43098138/">Frontal ripples cooperate with mixed-selectivity neurons for compositional sequence control.</a></div>
+      <div class="card-title-zh">额叶涟漪与混合选择性神经元协同实现组合序列控制</div>
+      <div class="news">为揭示高频神经振荡如何支持工作记忆中的序列控制，研究者训练猕猴执行视觉空间序列任务并结合神经电生理记录，发现前额叶ripples与编码多个序列项目的混合选择性神经元协同出现，通过时间窗口协调序列信息的绑定与重组，为理解工作记忆的序列操作机制提供了新证据。</div>
+      <div class="meta">Neuron · 2026-11-26</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Jiang Xi, Xiong Yanyu, Fang Wen, Wang Liping</div>
+<div class="meta">DOI: 10.1016/j.neuron.2026.10.031</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43098138/">https://pubmed.ncbi.nlm.nih.gov/43098138/</a></div>
+<div class="meta">Keywords: mixed selectivity、non-human primate、prefrontal、ripple、working memory</div>
+<div class="reason"><span class="abs-label">推荐理由</span>灵长类神经电生理研究，与用户关注的基因组组装、比较基因组学及线虫研究均无直接关联。</div>
+<div class="abstract"><span class="abs-label">背景</span>在哺乳动物中，高频局部场电位振荡爆发，即&quot;涟漪&quot;（ripples），常伴随序列性的时空关联，但涟漪是否以及如何支持序列控制尚不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者训练两只猕猴执行一项视觉空间序列工作记忆任务，该任务需要灵活地组装和操作序列成分。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>额叶涟漪优先与编码多个序列项目的混合选择性神经元（mixed-selectivity neurons）共现，且涟漪速率可预测这些神经元对序列表征的贡献。关键的是，共涟漪现象以及与局部脉冲活动的相位同步，界定了协调或绑定序列成分信息的潜在时间窗口，且该绑定过程可推广至更长序列甚至序列重构。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>额叶皮层涟漪与混合选择性神经元的耦合是工作记忆中序列形成与重组的基础。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18281&amp;v=1&amp;s=3b56d2b05cb2b4ca" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18281&amp;v=2&amp;s=07a1fa40027045a2" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18281&amp;v=3&amp;s=bdb1acd108c496cb" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18281&amp;v=4&amp;s=64bbe362871508ec" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18281&amp;v=5&amp;s=827459cb57cfae60" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 13 <span class="badge cat-reference">Reference</span> · 30 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43104532/">Identification of spatially segregated immune subsets with prognostic implications using single-cell transcriptomics with spatial mapping in bladder cancer.</a></div>
+      <div class="card-title-zh">利用单细胞转录组学联合空间定位技术鉴定膀胱癌中具有预后意义的空间分隔免疫亚群</div>
+      <div class="news">为解析膀胱癌免疫检查点抑制剂应答率有限的机制，作者整合单细胞RNA测序与Xenium空间原位技术构建肿瘤免疫微环境空间图谱，发现富含成熟调节性树突状细胞与调节性T细胞的免疫聚集体，以及富集于肿瘤区且与更差癌症特异性生存相关的SPP1+巨噬细胞，为理解膀胱癌免疫抑制微环境提供了空间维度的新证据。</div>
+      <div class="meta">Journal of translational medicine · 2026-11-25</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Sincic Viktor, Zadoroznyj Aymeric, Richtmann Sarah, Sjödahl Gottfrid, Ali Ashfaq, Borrebaeck Carl A K, Liedberg Fredrik, Lundberg Kristina</div>
+<div class="meta">DOI: 10.1186/s12967-026-09241-4</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43104532/">https://pubmed.ncbi.nlm.nih.gov/43104532/</a></div>
+<div class="meta">Keywords: Bladder cancer、Dendritic cells、Mature regulatory dendritic cells、Regulatory T cells、SPP1、Single-cell RNA sequencing、T cells、Xenium</div>
+<div class="reason"><span class="abs-label">推荐理由</span>虽涉及单细胞测序方法，但研究对象为肿瘤免疫微环境，与用户关注的基因组组装和进化生物学方向不符。</div>
+<div class="abstract"><span class="abs-label">背景</span>免疫检查点抑制剂可为膀胱癌患者带来治疗获益，但应答率有限，这凸显了进一步理解肿瘤内免疫抑制机制的必要性。本研究旨在通过单细胞RNA测序（scRNA-seq）和空间转录组学探究膀胱癌微环境。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>从初治患者的新鲜肿瘤活检中分选CD45+细胞进行scRNA-seq，并与包含非免疫细胞的公共数据集整合；采用Xenium原位技术对鉴定出的细胞类型进行空间定位和细胞邻域表征；利用包含297例根治性膀胱切除术患者肿瘤的组织芯片研究SPP1巨噬细胞极化与疾病特异性生存的关系。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>scRNA-seq数据集共包含108,790个细胞，涵盖免疫细胞、内皮细胞、成纤维细胞和癌细胞等多种类型；鉴定出肿瘤、基质和免疫微环境三个主要细胞区域，后者形成致密免疫聚集体且在所有供体中均包含成熟调节性树突状细胞（mregDCs）；mregDC邻域与调节性T细胞（Tregs）、B细胞和GZMK+ CD8+ T细胞邻近；不同巨噬细胞亚群呈空间分隔，SPP1表达巨噬细胞在肿瘤区富集，且SPP1巨噬细胞极化与癌症特异性生存相关。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>研究构建了膀胱肿瘤免疫细胞详细空间图谱，揭示了免疫细胞间的相互作用；含mregDCs和Tregs的免疫聚集体可能在调控抗肿瘤反应中起关键作用；SPP1+巨噬细胞主要存在于肿瘤巢中，其存在与更差的癌症特异性生存相关，支持其在膀胱癌中具有促肿瘤作用的观点。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18373&amp;v=1&amp;s=61bd69aec152dbba" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18373&amp;v=2&amp;s=e6fbcdecaceb2ba3" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18373&amp;v=3&amp;s=b306d1fa2b252642" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18373&amp;v=4&amp;s=93aa23e117920671" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18373&amp;v=5&amp;s=af49fba04a075775" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 15 <span class="badge cat-reference">Reference</span> · 30 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43106823/">Lineage tracing and spatial transcriptomic analysis reveal reparative Prrx1-lineage cells and their conserved tenogenic program during Achilles tendon healing.</a></div>
+      <div class="card-title-zh">谱系示踪和空间转录组学分析揭示跟腱愈合过程中具有修复作用的Prrx1谱系细胞及其保守的腱源性程序</div>
+      <div class="news">为阐明成人肌腱损伤后空间修复异质性及内源性基质谱系的功能角色，作者整合空间转录组学、单细胞测序与谱系示踪技术，发现Prrx1谱系细胞是桥接区域的核心修复贡献者，其遗传消融将损害胶原组织与力学恢复，为靶向内源性肌腱修复提供了新靶点。</div>
+      <div class="meta">Journal of orthopaedic translation · 2026-11-18</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Wei Keyu, Kang Xinyi, Jiang Weiqian, Ouyang Lixiao, Yu Sai, Zhang Kaiming, Zou Fuzheng, Mou Yuexi, Cheng Xiangjun, Zhao Mingming, Awad Hani A, Deng Xiang-Hua, Deng Zhong-Liang, Sun Xianding, Nie Mao</div>
+<div class="meta">DOI: 10.1016/j.jot.2026.101264</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43106823/">https://pubmed.ncbi.nlm.nih.gov/43106823/</a></div>
+<div class="meta">Keywords: Achilles tendon repair、Intrinsic repair niche、Lineage tracing、Prrx1-lineage cells、Single-cell sequencing、Spatial transcriptomics</div>
+<div class="reason"><span class="abs-label">推荐理由</span>采用单细胞和空间转录组技术，但研究对象为肌腱修复，与用户基因组组装和比较基因组学兴趣不符。</div>
+<div class="abstract"><span class="abs-label">背景</span>成年肌腱损伤通常通过纤维化瘢痕形成而非有序且机械性能良好的肌腱基质修复来完成愈合。尽管肌腱驻留祖细胞和基质细胞群体被认为参与修复，但它们的空间起源、微环境依赖性和功能贡献尚不完全清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>采用大鼠跟腱横断模型，通过空间转录组学和单细胞RNA测序分析稳态和损伤后修复过程；利用多种可诱导CreERT2谱系示踪小鼠模型评估驻留基质细胞谱系的区域贡献；对Prrx1谱系细胞进行纵向示踪、增殖分析、Scx报告基因验证和可诱导基因消融，并结合组织学、步态和生物力学评估。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>空间转录组学揭示了跟腱修复过程中显著的区域异质性，MTJ-Bridge-BTJ轴比腱鞘相关区域表现出更强的内在修复特征，其中Bridge区域富集腱源性和细胞外基质组织程序。发育潜能推断和多种谱系示踪鉴定出Prrx1谱系细胞是修复性Bridge区域的主要贡献者。Prrx1+腱源性基质群体表现出激活的基质转录特征，Scx和Tnmd表达随愈合进程增加，并具有显著的FN1信号以及EGF/POSTN发送活性。纵向示踪显示Prrx1谱系细胞在早期修复中扩增，在重塑期持续存在，并逐渐获得Scx阳性腱源性身份。Prrx1谱系细胞的基因消融导致胶原组织紊乱、基质成熟降低、机械性能减弱和运动功能恢复受损。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究将成年肌腱修复定义为空间上有组织的过程，并将Bridge区域确定为内在修复微环境。Prrx1谱系细胞是具有重要功能的肌腱驻留基质谱系，支持损伤后有序基质成熟和机械恢复。研究将转化视角从广泛的祖细胞刺激转向微环境引导的内源性肌腱修复增强，为改善跟腱损伤后的胶原组织和机械恢复提供了框架。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18222&amp;v=1&amp;s=299ab9b51f7b57eb" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18222&amp;v=2&amp;s=43c30edb7df584b6" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18222&amp;v=3&amp;s=421a8d90c25ddace" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18222&amp;v=4&amp;s=0c34f028a0184657" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18222&amp;v=5&amp;s=0466226f9fcf7849" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <h2 class="module-head">其他</h2>
+    <div class="card">
+      <div class="card-head">Rank 1 <span class="badge cat-important">Important</span> · 60 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43104017/">SLBP-independent control of maternal histone mRNA.</a></div>
+      <div class="card-title-zh">不依赖于SLBP的母源组蛋白mRNA调控机制</div>
+      <div class="news">为解决卵母细胞如何在细胞周期非依赖条件下稳定母源组蛋白mRNA的科学问题，作者在秀丽隐杆线虫中利用分子生物学与遗传学方法，发现PETISCO-TOST-1复合物直接结合组蛋白mRNA茎环区域，以SLBP非依赖方式维持其稳定性，并揭示该复合物同时参与piRNA生物发生的功能偶联机制，推动了对母源mRNA调控与RNA通路进化起源的理解。</div>
+      <div class="meta">Nature cell biology · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Pereirinha Joana, Brehm Martin, Govind Shamitha, Busch Anke, Podvalnaya Nadezda, Seistrup Ann-Sophie, Delaney Kamila, Steiner Florian A, König Julian, Falk Sebastian, Ketting René F</div>
+<div class="meta">DOI: 10.1038/s41556-026-02141-1</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43104017/">https://pubmed.ncbi.nlm.nih.gov/43104017/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>以C. elegans为模型研究母源组蛋白调控，涉及基因组稳定性与早期胚胎发育，与用户关注的线虫基因组研究有一定关联。</div>
+<div class="abstract"><span class="abs-label">背景</span>复制依赖性（RD）组蛋白对将新复制的DNA包装为染色质、维持基因组稳定性至关重要。在后生动物中，RD组蛋白mRNA通过保守的3&#x27;端茎环结构被茎环结合蛋白（SLBP）识别，从而实现细胞周期偶联的转录调控。然而，卵母细胞必须在细胞周期之外稳定组蛋白mRNA，以确保母源储备能够支持早期胚胎分裂。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究以秀丽隐杆线虫（Caenorhabditis elegans）为模型，探究了卵母细胞发生过程中不依赖于SLBP的RD组蛋白转录本稳定性维持机制，并分析了蛋白质复合体PETISCO及其效应蛋白TOST-1在该过程中的作用。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现PETISCO-TOST-1蛋白复合体可直接结合组蛋白茎环区域，在卵母细胞发生和早期胚胎发育过程中维持母源组蛋白mRNA水平。该机制的缺失会破坏组蛋白稳态，导致基因组过早激活、有丝分裂缺陷和胚胎致死。此外，同一PETISCO复合体在结合另一效应蛋白PID-1时参与PIWI相互作用RNA（piRNA）的生物合成。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了一种不依赖于SLBP的组蛋白mRNA调控新机制，并阐明了这一机制被piRNA通路招募利用的演化基础，为理解母源mRNA调控和piRNA生物合成的演化起源提供了重要见解。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18399&amp;v=1&amp;s=d6499cd08333ab2a" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18399&amp;v=2&amp;s=83b2c34264528cf5" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18399&amp;v=3&amp;s=ecb4ac78e59fa304" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18399&amp;v=4&amp;s=05c7086f976c8f7e" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18399&amp;v=5&amp;s=bef679000a7b6de4" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 4 <span class="badge cat-reference">Reference</span> · 55 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.11.25.769226">A Tunable Centromere-inheritance Switch Links DNA Replication to Germline Regeneration and Reproductive Aging</a></div>
+      <div class="card-title-zh">一个可调控的着丝粒遗传开关将DNA复制与生殖系再生及生殖衰老联系起来</div>
+      <div class="news">为解决着丝粒身份如何通过DNA复制传递及其对干细胞行为的影响，作者利用高分辨率染色质纤维分析揭示果蝇生殖系中CENP-A不对称回收机制，发现复制偶联的链偏向性着丝粒继承可被DNA复制因子调控以促进细胞去分化和再生，将DNA复制与生殖衰老及再生能力联系起来。</div>
+      <div class="meta">bioRxiv · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Ranjan R., Huang H.-Y., Perumattam M., Chen X.</div>
+<div class="meta">DOI: 10.64898/2026.11.25.769226</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.11.25.769226">https://www.biorxiv.org/content/10.64898/2026.11.25.769226</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>着丝粒身份复制传递机制与T2T组装中着丝粒完整性解析直接相关，为gapless基因组中着丝粒区域组装提供理论基础。</div>
+<div class="abstract"><span class="abs-label">背景</span>着丝粒（centromere）指导染色体分离，其身份不由DNA序列决定而是由含CENP-A的染色质定义，这引发了着丝粒身份如何通过DNA复制忠实传递、以及该过程是否影响干细胞行为的问题。在黑腹果蝇（Drosophila）雄性生殖系中，生殖系干细胞（GSCs）形成与非随机姐妹染色单体分离相关的非对称姐妹着丝粒，但这种非对称性如何建立及其对生殖系功能的贡献尚不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者利用高分辨率显微镜对细胞类型和阶段特异性的染色质纤维进行分析，观察早期生殖细胞（包括GSCs）和分化后代中预先存在的CENP-A（果蝇中为CID）的分配模式；并通过减少滞后链Primase 1（DNA聚合酶α复合物组分）以及CID过表达等手段，调控着丝粒遗传模式。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现，在包括GSCs在内的早期生殖细胞中，预先存在的CID在姐妹着丝粒上不对称回收，而分化后代则近乎对称地重新分配CID；着丝粒内层动粒组分CENP-C呈现类似模式，两种蛋白均在滞后链富集。CID伴侣蛋白CAL1在S期与着丝粒结合，是CID和CENP-C不对称整合及正常生殖系功能所必需的；CAL1功能受损导致早期生殖系肿瘤或生殖细胞丢失。减少滞后链Primase 1足以在分化后代中诱导姐妹着丝粒非对称性，促进干细胞样着丝粒状态、正确的中心体定向以及去分化过程中的生态位导向微管行为。适度CID过表达联合Primase 1减少可进一步增强去分化和再分化，显著改善衰老期间的雄性生育能力以及γ射线照射后的再生能力。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究鉴定了复制偶联、链偏向性的着丝粒遗传可被调控以调节细胞可塑性，将DNA复制与再生能力和生殖适合性联系起来，为理解生殖衰老和再生提供了新的分子机制视角。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18297&amp;v=1&amp;s=e160234f01a73f19" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18297&amp;v=2&amp;s=8c4b9f58795556a5" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18297&amp;v=3&amp;s=80799b34d0e2edce" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18297&amp;v=4&amp;s=cbbf0943480ade95" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18297&amp;v=5&amp;s=4eba49cda9cf3ba2" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 5 <span class="badge cat-reference">Reference</span> · 54 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43104016/">Membraneless barriers compartmentalize RNA surveillance.</a></div>
+      <div class="card-title-zh">无膜屏障区室化RNA监控</div>
+      <div class="news">为揭示无膜凝聚体如何实现选择性区室化，作者以线虫生殖细胞为模型比较P颗粒与Mutator焦点的RNA通透性差异，发现支架蛋白MUT-16通过其C端结构域调控RNA选择性进入，形成&quot;识别-执行&quot;双层监视系统，阐明凝聚体特性可介导膜非依赖性RNA区室化机制。</div>
+      <div class="meta">Nature cell biology · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Zhang Gangming, Zheng Chunwei, Ding Yue-He, Prescott Lucas, Mello Craig</div>
+<div class="meta">DOI: 10.1038/s41556-026-02148-8</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43104016/">https://pubmed.ncbi.nlm.nih.gov/43104016/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>C. elegans生殖系凝聚体研究，虽聚焦RNA调控而非基因组组装，但为理解线虫细胞核结构提供新视角。</div>
+<div class="abstract"><span class="abs-label">背景</span>生物分子凝聚体被认为能够区室化生化活动，但它们在无膜条件下如何控制大分子进入仍不清楚。本研究以秀丽隐杆线虫（Caenorhabditis elegans）生殖系凝聚体为对象，探究其对RNA的选择性通透机制。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者比较了P颗粒和Mutator焦点两种生殖系凝聚体的RNA通透性差异；通过电荷反转突变分析MUT-16蛋白C末端LOTUS样结构域对RNA选择性的影响；并结合功能与结构分析，探究PRG-1在P颗粒中的扫描机制及其与Mutator的协同作用。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现P颗粒广泛允许RNA进入，而Mutator焦点则形成选择性RNA区室；MUT-16是维持该选择性的关键支架蛋白，其C末端LOTUS样结构域的电荷反转突变会破坏RNA排除、降低生育力并引发广泛的RNA沉默；PRG-1在P颗粒中扫描RNA，靶标结合后定位下游因子以促进后续的Mutator参与。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究定义了一种双层监控系统：P颗粒将靶标识别与翻译及下游沉默执行相分离，而Mutator焦点则将下游沉默限制于选定的靶标RNA；揭示了凝聚体支架特性可实现不依赖膜的RNA区室化，为理解无膜细胞器的生物学功能提供了新视角。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18430&amp;v=1&amp;s=4b100559224bfa10" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18430&amp;v=2&amp;s=9dc22bed8239b5f1" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18430&amp;v=3&amp;s=1f0293d7031b902b" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18430&amp;v=4&amp;s=96bfef19b13d461d" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18430&amp;v=5&amp;s=f442c15d76ce5629" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 6 <span class="badge cat-reference">Reference</span> · 52 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43100245/">A Cis-element in magu-2 mediates apical mRNA localization via active transport in C. elegans.</a></div>
+      <div class="card-title-zh">magu-2 中的一个顺式作用元件通过主动运输介导 mRNA 的顶端定位（C. elegans）</div>
+      <div class="news">为揭示上皮极性相关转录本的亚细胞分布调控机制，作者通过截断筛选结合活细胞成像与RNAi分析，发现magu-2 mRNA依赖dynein/BicD/Egalitarian主动运输实现顶端定位，并鉴定出270 nt顺式作用元件足以指导mRNA及蛋白的顶端靶向，为解析上皮细胞中RNA极性运输机制提供了新模型。</div>
+      <div class="meta">Biology open · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Li Zhimin, Jiang Qinghao, Wang Zirui, Sun Yu</div>
+<div class="meta">DOI: 10.1242/bio.062904</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43100245/">https://pubmed.ncbi.nlm.nih.gov/43100245/</a></div>
+<div class="meta">Keywords: magu-2、Cis-regulatory element、Dynein-dependent transport、Intestinal epithelial cells、MRNA localization</div>
+<div class="reason"><span class="abs-label">推荐理由</span>以C. elegans为模型揭示mRNA主动运输机制，契合用户关注的线虫分子机制与基因组调控研究。</div>
+<div class="abstract"><span class="abs-label">背景</span>mRNA 亚细胞定位是转录后基因调控的关键机制，在多种细胞类型和物种中广泛保守。越来越多的证据表明，与上皮极性相关的转录本也经历不对称的亚细胞分布，但其运输模式和调控机制尚不清楚。MAGU-2 是果蝇极性基因 stardust（sdt）在秀丽隐杆线虫（Caenorhabditis elegans）中的同源物，此前已被报道表现出顶端 mRNA 富集。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者对 magu-2 第 3 外显子进行了截短筛选，鉴定出一个 270 nt 的含 SH3 结构域片段；通过活细胞成像、RNAi 介导的 DHC-1、BicD 或 EGAL-1 敲低，以及诺考达唑（nocodazole）处理，分析该 mRNA 的运输机制。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>该 270 nt 片段足以指导其编码 mRNA 和截短 MAGU-2 蛋白的顶端定位；该 mRNA 经历主动运输，其顶端靶向在动力蛋白（dynein）/BicD/Egalitarian 功能受损或微管完整性破坏时被扰乱；删除该 270 nt 元件对上皮极性或发育无明显影响。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些发现揭示了上皮极性相关转录本的主动运输机制，并将 magu-2 确立为解析调控亚细胞 RNA 定位的顺式元件和反式作用因子的有用模型。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18426&amp;v=1&amp;s=c5c011a892aef172" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18426&amp;v=2&amp;s=81e359ffc68ef96d" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18426&amp;v=3&amp;s=06834f9bc9adbd18" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18426&amp;v=4&amp;s=8ca2e53c2717ce67" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18426&amp;v=5&amp;s=942f132c20518af1" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 9 <span class="badge cat-reference">Reference</span> · 45 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.11.23.768482">PICALM deficiency exacerbates amyloid pathology in murine and nematode Alzheimers disease models</a></div>
+      <div class="card-title-zh">PICALM缺失加剧小鼠和线虫阿尔茨海默病模型中的淀粉样病理</div>
+      <div class="news">为明确神经元中CALM蛋白调控阿尔茨海默病病理的机制，作者利用神经元特异性CALM缺失的AD小鼠和线虫模型，发现CALM通过ANTH结构域的分子伴侣样活性抑制Aβ聚集，并通过调控VAMP8周转促进自噬-溶酶体途径清除聚集蛋白，揭示了神经元CALM在AD中的神经保护机制。</div>
+      <div class="meta">bioRxiv · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Tehran D. A., Kochlamazashvili G., Gallrein C., Sleiman M., Mariscal S. A., Shergill J. K., Gharat K., Konkel K., Ruwolt M., Stephanowitz H., Wu M., Bahnik C., Löwe D., Carai G., Liu F., Kirstein J., Haucke V., Maritzen T.</div>
+<div class="meta">DOI: 10.64898/2026.11.23.768482</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.11.23.768482">https://www.biorxiv.org/content/10.64898/2026.11.23.768482</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>以C. elegans为模型研究AD病理，契合用户关注的线虫物种，但缺乏基因组组装相关方法。</div>
+<div class="abstract"><span class="abs-label">背景</span>阿尔茨海默病（Alzheimer&#x27;s disease, AD）是一种以淀粉样β-肽（Aβ）斑块沉积为特征的渐进性年龄相关神经退行性疾病，影响全球超过3500万人。PICALM基因是高度验证的AD风险因子，其编码的内吞衔接蛋白CALM对内皮细胞Aβ清除和小胶质细胞Aβ吞噬至关重要，但神经元表达的CALM如何调控AD发病机制尚存在争议。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究利用AD小鼠模型、表达荧光标记Aβ的秀丽隐杆线虫（C. elegans）模型，结合体外实验，通过基因敲除和神经元特异性过表达等手段，探究CALM在AD中的作用机制。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现，神经元CALM缺失加速Aβ斑块形成并损害神经传递；CALM缺失导致内溶酶体SNARE蛋白VAMP8表面水平升高，提示CALM通过自噬/溶酶体途径促进聚集蛋白周转；线虫中CALM缺失促进Aβ聚集，而神经元特异性过表达CALM减少Aβ聚集；CALM的ANTH结构域具有类似分子伴侣的活性，可在体外抑制Aβ聚集。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了神经元CALM通过抑制Aβ聚集和维护内溶酶体SNARE转运来对抗AD进展的保护性作用，为理解PICALM作为AD风险基因的分子机制提供了新见解，并为AD治疗策略开发提供了潜在靶点。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18343&amp;v=1&amp;s=862abffbe49f24ac" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18343&amp;v=2&amp;s=0fe0e043943eee69" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18343&amp;v=3&amp;s=de05ebf541a85b4f" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18343&amp;v=4&amp;s=343d4a2437388a8e" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=18343&amp;v=5&amp;s=fdf9719efe9a63b9" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+
+    <h2>今日推荐文献价值总结</h2>
+    <p class="section-sub">趋势分析层 · 今日论文整体反映出的研究方向与技术趋势</p>
+    <div class="summary-box">今日15篇论文涵盖多个生命科学前沿方向，其中单细胞组学（论文7、13、15）与空间组学（论文13、15）应用突出，基因组组装与分析（论文2、8、10、14）持续活跃，RNA调控机制（论文1、3、5、6）形成专题聚集，另涉及神经科学（论文11、12）与疾病模型（论文9、12）等领域。技术层面，短读长测序创新工具（论文2的cenlen）、多组学整合（论文14、15）及谱系示踪与空间转录组联合应用（论文15）体现方法学深化，深度学习在RNA速度推断中的角色（论文3）反映AI辅助分析趋势。对研究者而言，RNA调控与无膜凝聚体（论文1、5、6）提供母源mRNA稳定性、RNA区室化及极性运输的新机制；单细胞与空间技术的肿瘤免疫微环境解析（论文13）及肌腱修复（论文15）展现组织异质性研究范式；基因组工具（论文2）与多组学框架（论文14）则为大规模队列研究与作物抗逆育种提供可迁移方法。</div>
+
+    <h2>新增关键词</h2>
+    <p class="section-sub">有想看但没收到的方向？直接填写提交，次日检索即生效</p>
+    <div class="feedback-box">
+      <input type="text" class="kw-input" maxlength="200"
+             placeholder="如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）">
+      <button type="button" class="feedback-btn kw-submit" data-url="https://lab-feedback.2056939961.workers.dev/kw?u=zhouhao4%40genomics.cn&amp;d=2026-11-30&amp;s=30ea99bb68194f91">提交关键词</button>
+      <span class="kw-status"></span>
+    </div>
+
+    <h2>用文献优化关键词</h2>
+    <p class="section-sub">粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效</p>
+    <div class="feedback-box">
+      <textarea class="sp-input" rows="4" maxlength="2000"
+                placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+      <button type="button" class="feedback-btn sp-submit" data-url="https://lab-feedback.2056939961.workers.dev/sp?u=zhouhao4%40genomics.cn&amp;d=2026-11-30&amp;s=30ea99bb68194f91">提交文献</button>
+      <span class="sp-status"></span>
+    </div>
+
+    <p class="footer">Lab Literature Intelligence System · 推荐等级由个性化评分引擎（六维加权）生成</p>
+  </div>
+<script>
+// 网页版五星反馈：fetch 调用 Worker /fb（format=json + CORS），成功原地高亮并显示
+// "已记录"，失败原地提示"请重试"，均不跳页、不丢页面状态。签名 URL 由 Python 侧
+// 生成页面时逐星预算好嵌入 data-url（见 digest_builder._page_star_row）。
+(function () {
+  document.querySelectorAll(".star-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var row = btn.closest(".stars");
+      var status = row.querySelector(".stars-status");
+      status.className = "stars-status";
+      status.textContent = "记录中…";
+      fetch(btn.dataset.url + "&format=json", { headers: { "Accept": "application/json" } })
+        .then(function (resp) {
+          return resp.json().then(function (data) {
+            if (!resp.ok || !data.ok) { throw new Error("feedback rejected"); }
+            row.querySelectorAll(".star-btn").forEach(function (b) { b.classList.remove("selected"); });
+            btn.classList.add("selected");
+            status.classList.add("ok");
+            status.textContent = "已记录";
+          });
+        })
+        .catch(function () {
+          status.classList.add("err");
+          status.textContent = "记录失败，请重试";
+        });
+    });
+  });
+})();
+// 网页版新增关键词：页内直接填写提交，fetch Worker /kw（签名 URL 由 Python 侧
+// 生成页面时预算好嵌入 data-url，关键词本体提交时追加 &k=）。成功禁用输入并显示
+// "已提交"，失败原地提示可重试，均不跳页、不丢页面状态。
+(function () {
+  var btn = document.querySelector(".kw-submit");
+  if (!btn) { return; }
+  var box = btn.closest(".feedback-box");
+  var input = box.querySelector(".kw-input");
+  var status = box.querySelector(".kw-status");
+  function submit() {
+    var kw = input.value.trim();
+    if (!kw) {
+      status.className = "kw-status err";
+      status.textContent = "请先填写关键词";
+      return;
+    }
+    btn.disabled = true;
+    status.className = "kw-status";
+    status.textContent = "提交中…";
+    fetch(btn.dataset.url + "&k=" + encodeURIComponent(kw) + "&format=json",
+          { headers: { "Accept": "application/json" } })
+      .then(function (resp) {
+        return resp.json().then(function (data) {
+          if (!resp.ok || !data.ok) { throw new Error("keyword rejected"); }
+          input.disabled = true;
+          status.classList.add("ok");
+          status.textContent = "已提交，次日检索生效";
+        });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.classList.add("err");
+        status.textContent = "提交失败，请重试";
+      });
+  }
+  btn.addEventListener("click", submit);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !btn.disabled) { submit(); }
+  });
+})();
+// 网页版"用文献优化关键词"：多行粘贴 DOI（10.xxxx/... 形态）或 PMID（纯数字），
+// 每行一个、一次 ≤10 篇，前端先逐行校验，非法行原地报错不提交；合法则 fetch
+// Worker /sp（签名 URL 由 Python 侧生成页面时预算好嵌入 data-url，文献列表提交时
+// 追加 &sp=）。成功禁用输入并显示"已提交，明日生效"，失败原地提示可重试。
+(function () {
+  var btn = document.querySelector(".sp-submit");
+  if (!btn) { return; }
+  var box = btn.closest(".feedback-box");
+  var input = box.querySelector(".sp-input");
+  var status = box.querySelector(".sp-status");
+  var DOI_RE = /^10\.\d{4,9}\/\S+$/;
+  var PMID_RE = /^\d+$/;
+  btn.addEventListener("click", function () {
+    var lines = input.value.split("\n").map(function (s) { return s.trim(); })
+      .filter(function (s) { return s; });
+    if (!lines.length) {
+      status.className = "sp-status err";
+      status.textContent = "请先粘贴 DOI 或 PMID（每行一个）";
+      return;
+    }
+    if (lines.length > 10) {
+      status.className = "sp-status err";
+      status.textContent = "一次最多提交 10 篇，请删减后再试";
+      return;
+    }
+    for (var i = 0; i < lines.length; i++) {
+      if (!DOI_RE.test(lines[i]) && !PMID_RE.test(lines[i])) {
+        status.className = "sp-status err";
+        status.textContent = "第 " + (i + 1) + " 行不是合法的 DOI 或 PMID：" + lines[i];
+        return;
+      }
+    }
+    btn.disabled = true;
+    status.className = "sp-status";
+    status.textContent = "提交中…";
+    fetch(btn.dataset.url + "&sp=" + encodeURIComponent(lines.join("\n")) + "&format=json",
+          { headers: { "Accept": "application/json" } })
+      .then(function (resp) {
+        return resp.json().then(function (data) {
+          if (!resp.ok || !data.ok) { throw new Error("seed papers rejected"); }
+          input.disabled = true;
+          status.classList.add("ok");
+          status.textContent = "已提交，明日生效";
+        });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.classList.add("err");
+        status.textContent = "提交失败，请重试";
+      });
+  });
+})();
+</script>
+</body>
+</html>

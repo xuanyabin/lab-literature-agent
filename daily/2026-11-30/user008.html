@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Literature Intelligence Report · 2026-11-30</title>
+<style>
+  body { margin: 0; padding: 0; background: #f4f5f7; font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; color: #24292f; }
+  .container { max-width: 720px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 4px; padding-left: 10px; border-left: 4px solid #1f6feb; }
+  .section-sub { color: #57606a; font-size: 12px; margin: 0 0 10px 14px; }
+  .hello { color: #57606a; font-size: 14px; margin: 0 0 8px; }
+  .overview { background: #ffffff; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 12px; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #d0d7de; }
+  summary.detail-toggle { cursor: pointer; color: #1f6feb; font-size: 13px; font-weight: 600; padding: 8px 0 2px; display: list-item; list-style-position: inside; }
+  .title-link { color: #0969da; text-decoration: none; font-weight: 600; }
+  .news { margin-top: 6px; line-height: 1.7; }
+  .meta { color: #57606a; font-size: 12px; margin-top: 6px; word-break: break-all; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+  .cat-must { background: #ffebe9; color: #cf222e; border: 1px solid #ff818266; }
+  .cat-important { background: #fff8c5; color: #9a6700; border: 1px solid #d4a72c66; }
+  .cat-reference { background: #ddf4ff; color: #0969da; border: 1px solid #54aeff66; }
+  .cat-ignore { background: #f6f8fa; color: #57606a; border: 1px solid #d0d7de; }
+  .cat-module { background: #fbefff; color: #8250df; border: 1px solid #d8b9ff66; }
+  .cat-type { background: #f6f8fa; color: #57606a; border: 1px solid #d0d7de; }
+  h2.module-head { font-size: 14px; color: #57606a; border-left-color: #8250df; margin: 22px 0 10px; }
+  .card { background: #ffffff; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .card-head { font-size: 13px; font-weight: 600; color: #57606a; margin-bottom: 6px; }
+  .card-title { font-size: 15px; font-weight: 600; line-height: 1.5; }
+  .card-title-zh { font-size: 14px; color: #3b434d; line-height: 1.5; margin-top: 2px; }
+  .abstract { font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d0d7de; }
+  .reason { font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 10px; }
+  .abs-label { display: inline-block; font-size: 11px; font-weight: 600; color: #57606a; background: #f6f8fa; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .summary-box { background: #ffffff; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.8; }
+  .feedback-box { background: #ffffff; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.8; }
+  .feedback-btn { display: inline-block; margin-top: 10px; background: #1f6feb; color: #ffffff; font-weight: 600; font-size: 14px; border-radius: 6px; padding: 8px 18px; text-decoration: none; }
+  .stars { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d0d7de; font-size: 13px; }
+  .stars a.star { display: inline-block; margin: 0 2px; text-decoration: none; font-size: 16px; }
+  .star-btn { display: inline-block; margin: 0 2px; padding: 2px 4px; font-size: 16px; line-height: 1.2;
+              background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+  .star-btn:hover { background: #f6f8fa; border-color: #d0d7de; }
+  .star-btn.selected { background: #fff8c5; border-color: #d4a72c; }
+  .stars-hint { color: #8c959f; font-size: 11px; margin-left: 6px; }
+  .stars-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .stars-status.ok { color: #1a7f37; font-weight: 600; }
+  .stars-status.err { color: #cf222e; font-weight: 600; }
+  .kw-input { width: 100%; max-width: 420px; box-sizing: border-box; font-size: 14px;
+              padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px; }
+  .kw-input:focus { outline: none; border-color: #1f6feb; }
+  .kw-submit { border: none; cursor: pointer; }
+  .kw-submit:disabled { background: #8c959f; cursor: default; }
+  .kw-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .kw-status.ok { color: #1a7f37; font-weight: 600; }
+  .kw-status.err { color: #cf222e; font-weight: 600; }
+  .sp-input { width: 100%; max-width: 420px; box-sizing: border-box; font-size: 14px;
+              padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px;
+              font-family: inherit; resize: vertical; }
+  .sp-input:focus { outline: none; border-color: #1f6feb; }
+  .sp-submit { border: none; cursor: pointer; }
+  .sp-submit:disabled { background: #8c959f; cursor: default; }
+  .sp-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .sp-status.ok { color: #1a7f37; font-weight: 600; }
+  .sp-status.err { color: #cf222e; font-weight: 600; }
+  .footer { color: #8c959f; font-size: 12px; text-align: center; margin-top: 32px; }
+  a { color: #0969da; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daily Literature Intelligence Report · 2026-11-30</h1>
+    <p class="hello">zhangpei，你好。今日为你筛选出 15 篇论文：点击卡片"详情"展开作者、摘要与推荐理由；卡片底部可直接进行重要性反馈（点击即记录，无需跳转）。</p>
+<div class="overview">过去 3 天全库新增 838 篇 · 命中您的关键词 229 篇 · 本次推送 15 篇（必读 0 · 重要 7 · 参考 8）</div>
+
+    <h2>今日论文（15 篇）</h2>
+    <p class="section-sub">按推荐排序 · 详情默认折叠，点击展开</p>
+    <h2 class="module-head">细胞与空间生物学</h2>
+    <div class="card">
+      <div class="card-head">Rank 1 <span class="badge cat-important">Important</span> · 72 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2025.12.11.693590">Single-cell transcriptomics reveals conserved embryonic-like cell populations in different human cancers</a></div>
+      <div class="card-title-zh">单细胞转录组学揭示不同人类癌症中保守的胚胎样细胞群体</div>
+      <div class="news">为探究不同胚层起源肿瘤是否共享保守的胚胎样细胞群体，作者整合胚胎体与三种癌症的单细胞转录组数据并结合泛癌图谱验证，发现跨癌种保守的高增殖、低分化肿瘤细胞群体具有胚胎发育程序特征，为肿瘤早期诊断和靶向治疗提供新方向。</div>
+      <div class="meta">bioRxiv · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Khozyainova A., Subrakova V., Menyailo M., Zhigalina D., Kireeva T., Galiakberova A., Berestovoy M., Kopantseva E., Korobeynikova A., Dashinimaev E., Loos D., Tretyakova M., Bokova U., Skryabin N., Denisov E.</div>
+<div class="meta">DOI: 10.64898/2025.12.11.693590</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2025.12.11.693590">https://www.biorxiv.org/content/10.64898/2025.12.11.693590</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>跨癌种保守胚胎样细胞群体的发现完美契合用户细胞类型演化与胚胎图谱的核心研究兴趣。</div>
+<div class="abstract"><span class="abs-label">背景</span>胚胎发育由协调的转录程序调控，这些程序塑造细胞分化并可在癌症中被重新激活。然而，不同起源的肿瘤是否含有重现这些发育程序特征的保守肿瘤细胞群体尚不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者整合了来自胚胎体（embryoid bodies, EBs，早期人类发育的体外模型）和三种不同起源癌症（肺腺癌、黑色素瘤和髓母细胞瘤）的单细胞RNA测序数据，以鉴定保守的肿瘤细胞群体，并在独立的泛癌单细胞RNA测序图谱中以及通过空间转录组学进一步验证其特征。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>跨三种癌症类型的整合分析鉴定了与EB来源细胞转录组相似的保守肿瘤细胞群体。这些群体以显著的增殖、UBE2C、TOP2A、BIRC5和NUSAP1的反复表达、协调的E2F-TFDP活性、细胞周期-DNA修复-有丝分裂程序的富集为特征，同时表现为低分化、高推断发育潜能和早期伪时序定位。源自这些群体的增殖相关特征在多种癌症中反复出现，且在肿瘤细胞中的检出频率高于正常细胞。空间转录组学将这些保守肿瘤细胞群体及其特征定位于癌前支气管病变和肺腺癌组织的特定区域。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究鉴定了跨不同起源癌症的保守肿瘤细胞群体，这些群体与EB来源细胞具有转录组相似性，包括显著增殖、低分化和高推断发育潜能，为开发新的诊断和治疗方案奠定了基础。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18331&amp;v=1&amp;s=0f21160dbf2e267a" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18331&amp;v=2&amp;s=65eb2a2ae21718bc" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18331&amp;v=3&amp;s=949c52efb3546f33" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18331&amp;v=4&amp;s=260685961c8ab405" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18331&amp;v=5&amp;s=fba598b5278f94cf" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 2 <span class="badge cat-important">Important</span> · 71 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43104101/">Mechanism-grounded RNA velocity: from kinetic models to deep learning and foundation models.</a></div>
+      <div class="card-title-zh">基于机制的RNA速率分析：从动力学模型到深度学习与基础模型</div>
+      <div class="news">针对RNA速度推断因动力学假设简化等导致的稳健性不足，该综述系统比较了从动力学模型到深度学习的主流计算策略，提出整合基因调控网络、发育轨迹约束与单细胞基础模型的机制驱动框架，有望提升转录组动态分析的准确性与生物学可解释性。</div>
+      <div class="meta">Nature methods · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Li Yawei, Wu Xin, Luo Yuan</div>
+<div class="meta">DOI: 10.1038/s41592-026-03387-1</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43104101/">https://pubmed.ncbi.nlm.nih.gov/43104101/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>RNA速度是单细胞组学核心方法，整合发育轨迹约束与基础模型，直接助力胚胎发育与细胞图谱研究。</div>
+<div class="abstract"><span class="abs-label">背景</span>单细胞RNA测序（scRNA-seq）能够以空前分辨率解析细胞状态，但仅能捕捉静态快照。RNA速率（RNA velocity）通过利用剪接和未剪接mRNA估计基因表达的瞬时变化率，从而揭示细胞转录动力学的方向。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>自RNA速率方法问世以来，研究者们已发展了多种计算框架，包括确定性常微分方程模型、概率模型以及基于深度学习的方法。近期发展进一步整合基因调控知识、发育轨迹约束、空间背景信息以及新兴的单细胞基础模型。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>目前RNA速率推断仍面临挑战，包括简化的动力学假设、对基因调控网络考虑不足以及发育轨迹约束整合不充分。基于机制的RNA速率方法通过整合多维度生物学信息，有望提升推断的准确性、稳健性和生物学可解释性。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些进展将拓展RNA速率在解析复杂组织疾病机制中的应用价值，为理解细胞命运决定和疾病发生发展提供更强大的分析工具。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18229&amp;v=1&amp;s=c8bcea30eeea73a0" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18229&amp;v=2&amp;s=b00780d7437fddc2" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18229&amp;v=3&amp;s=3c3f36dbbd19fdeb" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18229&amp;v=4&amp;s=15b71389552cf5cd" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18229&amp;v=5&amp;s=7c928ea1c81bab98" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 3 <span class="badge cat-important">Important</span> · 70 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43104810/">Host-Parasite Interactions of an Avian Blood Parasite Elucidated by Single-Cell Transcriptomics.</a></div>
+      <div class="card-title-zh">单细胞转录组学揭示禽类血液寄生虫的宿主-寄生虫互作</div>
+      <div class="news">为揭示非模式鸟类寄生虫与宿主的精细互作机制，研究者利用单细胞转录组学分析不同感染强度下的宿主血液，发现寄生虫通过免疫抑制而非拮抗作用操纵宿主免疫反应，且免疫细胞转录组反应与感染负荷解耦，为鸟类宿主-寄生虫协同进化研究提供了重要细胞类型特异性参考。</div>
+      <div class="meta">Molecular ecology · 2026-12-01</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Rapp Tim Maximilian, Lautwein Tobias, Peuß Robert, Kurtz Joachim, Krüger Oliver, Chakarov Nayden</div>
+<div class="meta">DOI: 10.1111/mec.70682</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43104810/">https://pubmed.ncbi.nlm.nih.gov/43104810/</a></div>
+<div class="meta">Keywords: Leucocytozoon、Plasmodium、avian malaria、host response、host–parasite interaction、immunosuppression、scRNA‐seq、transcriptomics</div>
+<div class="reason"><span class="abs-label">推荐理由</span>以鸟类为宿主模型进行寄生虫-宿主互作的单细胞研究，为关注Avian及非模式生物细胞图谱的用户提供跨物种免疫进化参考。</div>
+<div class="abstract"><span class="abs-label">背景</span>寄生虫与宿主之间存在精密的细胞和分子互作，但此前仅少数模式系统对此有深入研究。近期方法学进展使得对非模式寄生虫及其宿主的深入探索成为可能。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者对一只长寿鸟类宿主感染高、低两种强度的疟原虫相关寄生虫后的血液样本进行了单细胞RNA测序。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究鉴定了与寄生虫免疫逃逸及潜在操控禽类宿主免疫反应相关的多种转录组响应；免疫细胞的转录组响应与感染负荷解耦，提示致病性较低；免疫细胞群体变化显示适应性免疫激活程度低，如淋巴细胞的克隆扩增不明显。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究提示寄生虫可能通过免疫抑制降低毒力，从而促进宿主-寄生虫的协同适应；鉴定出的细胞类型特异性标志物为理解塑造鸟类宿主免疫力的进化力量提供了重要参考。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18234&amp;v=1&amp;s=3a397100f973b76c" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18234&amp;v=2&amp;s=9ff75c9d36ad2ea7" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18234&amp;v=3&amp;s=5b6f2accaa4fd005" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18234&amp;v=4&amp;s=7e27cd3445b9602f" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18234&amp;v=5&amp;s=90431abb9b00d33a" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 4 <span class="badge cat-important">Important</span> · 69 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43106922/">Peri-metanephric stromal IGF2 signaling promotes nephron differentiation and influences ureteral cell composition.</a></div>
+      <div class="card-title-zh">肾周间充质IGF2信号促进肾单位分化并影响输尿管细胞组成</div>
+      <div class="news">为破解肾周基质信号在肾脏发育中的功能盲区，研究者整合空间转录组与单细胞测序筛选基质因子，并以IGF2为对象在人多能干细胞肾脏类器官、小鼠胚胎肾外植体及移植模型中开展功能验证，发现IGF2作为生理性基质信号可促进肾单位分化、优化肾组织体外构建与体内血管化成熟，为提升肾脏类器官发育保真度提供了可整合的基质调控框架。</div>
+      <div class="meta">Regenerative therapy · 2026-11-21</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Mitsui Akinori, Eto Hikaru, Piao Jinhua, Moriya Chiharu, Sekiya Sachiko, Takebe Takanori</div>
+<div class="meta">DOI: 10.1016/j.reth.2026.101204</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43106922/">https://pubmed.ncbi.nlm.nih.gov/43106922/</a></div>
+<div class="meta">Keywords: Insulin-like growth factor 2、Kidney development、Kidney organoid、Single-cell RNA sequencing、Spatial transcriptomics、Stromal signaling</div>
+<div class="reason"><span class="abs-label">推荐理由</span>胚胎肾脏器官发生、基质信号与肾单位分化，结合单细胞与空间转录组，高度契合用户发育图谱与器官发生研究兴趣。</div>
+<div class="abstract"><span class="abs-label">背景</span>肾脏器官发生始于输尿管芽和后肾间充质的协调相互作用，这一过程受时空限制性间充质信号的指导。然而，肾周间充质来源因子的发育作用尚未被系统表征。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者对小鼠胚胎肾脏进行了空间转录组和单细胞转录组分析，以鉴定候选分泌性间充质信号因子；随后利用人多能干细胞来源的肾脏类器官、小鼠胚胎肾脏离体培养以及体内移植模型对IGF2进行功能验证。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>IGF2在肾周间充质中高表达，并在肾脏类器官中促进肾单位分化；单核RNA测序显示其提高了足细胞和近端小管群体的相对丰度，降低了肾单位祖细胞的比例。在小鼠肾脏离体培养中抑制IGF信号与肾脏生长减少、足细胞群体比例降低、集合管上皮变薄以及输尿管蠕动受损相关。移植后，IGF2诱导的类器官形成了具有可检测滤过活动的血管化肾小球样结构，但滤过功能仍不及移植的胎鼠肾脏成熟。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>IGF2是一种具有生理相关性的间充质信号，可在体外和体内促进肾单位分化和肾脏组织结构形成。该研究为识别和整合间充质信号以提高肾脏类器官的发育保真度提供了基于单细胞分析的研究框架。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18243&amp;v=1&amp;s=01dc6df81c26da19" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18243&amp;v=2&amp;s=10eff445955c3a46" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18243&amp;v=3&amp;s=911825599e6e92fe" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18243&amp;v=4&amp;s=461bfe8a519040fc" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18243&amp;v=5&amp;s=cf4b98c2c7c63ce4" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 5 <span class="badge cat-important">Important</span> · 64 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43102358/">A Multiomics Workflow to Characterize Gene-Defined Epithelial Subpopulations in Colorectal Cancer.</a></div>
+      <div class="card-title-zh">结直肠癌基因定义上皮亚群的多组学分析流程</div>
+      <div class="news">针对肿瘤异质性中稀有基因定义上皮细胞群体难以表征的问题，研究者整合批量转录组、单细胞测序、空间转录组及网络推断方法，建立了可重复的多组学分析流程，并以TET1为例在结直肠癌及肝转移中实现了从队列表达到细胞定位及调控通讯网络的完整追踪，为肿瘤微环境异质性研究提供了标准化工具。</div>
+      <div class="meta">Journal of visualized experiments : JoVE · 2026-11-20</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Chai Hua, Zhou Jiaming, Qian Jingjing, Shen Zhiyong</div>
+<div class="meta">DOI: 10.3791/71772</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43102358/">https://pubmed.ncbi.nlm.nih.gov/43102358/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>展示多组学整合表征基因定义细胞亚群的完整流程，空间转录组与scRNA-seq整合策略可直接借鉴用于胚胎或器官图谱构建。</div>
+<div class="abstract"><span class="abs-label">背景</span>在异质性肿瘤中表征稀有基因定义的上皮细胞群体需要整合多分子分辨率的信息。本研究以结直肠癌及肝转移数据集为例，展示了针对此类问题的系统性解决方案。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>该研究建立了一套可重复的多组学工作流程，整合 bulk 转录组分析、单细胞 RNA 测序（scRNA-seq）、空间转录组学、转录调控网络推断及细胞间通讯分析。以 TET1 作为示例基因，流程包括环境 RNA 去除、双细胞检测、质量控制过滤、基于 Harmony 的数据整合、标记基因支持的细胞注释、按目标基因表达提取并分层上皮细胞、pySCENIC 调控子分析及 CellChat 通讯推断和空间验证。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>将该流程应用于 GSE225857 数据集后，保留了 167,472 个高质量细胞，构建了包含主要上皮、免疫、基质和内皮群体的整合单细胞图谱。随后对上皮细胞的分层获得了目标基因定义的亚群，可基于调控子活性及预测的细胞间通讯模式进行比较。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该工作流程可推广至其他候选基因和肿瘤类型，为研究细胞异质性和微环境互作提供了标准化框架。研究强调参数透明报告、中间质量控制检查点以及对计算推断的调控和通讯网络进行谨慎解读的重要性，以应对 scRNA-seq 数据稀疏性、亚群大小不均、整合参数及参考数据库选择等因素对下游结果的影响。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18327&amp;v=1&amp;s=21ab69711992117f" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18327&amp;v=2&amp;s=1ac483661fb4f72d" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18327&amp;v=3&amp;s=390cc16d8a136d4e" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18327&amp;v=4&amp;s=b564adfc16da8322" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18327&amp;v=5&amp;s=51b0c30ba84d8524" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 6 <span class="badge cat-important">Important</span> · 62 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><a class="title-link" href="https://www.biorxiv.org/content/10.1101/2025.10.07.679170">Nanoscale spatial-omics via contrastive embedding of single-molecule localisation data</a></div>
+      <div class="card-title-zh">基于单分子定位数据对比嵌入的纳米级空间组学</div>
+      <div class="news">为有效提取单分子定位显微镜数据中的纳米尺度空间信息，作者开发了自监督对比学习框架，发现其比传统DBSCAN和Ripley空间描述符更能区分蛋白质分布、捕获细胞类型及药理学扰动相关变异，为无监督细胞表型比较提供了可扩展的新工具。</div>
+      <div class="meta">bioRxiv · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Shirgill S., Jensen L. G., Wales M. C., Kaminer A., Sovoye K., Peters R., Heilemann M., Henriques R., Lee S. F., Rubin-Delanchy P., Nieves D. J., Owen D. M.</div>
+<div class="meta">DOI: 10.1101/2025.10.07.679170</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.1101/2025.10.07.679170">https://www.biorxiv.org/content/10.1101/2025.10.07.679170</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>纳米尺度空间组学新方法，可拓展用户空间转录组与单细胞整合分析的技术工具箱。</div>
+<div class="abstract"><span class="abs-label">背景</span>组学方法通过在基因组、转录组和蛋白质组水平上对细胞进行表征，彻底改变了生物学研究。分子在纳米尺度上的空间组织为细胞信息提供了额外的维度，可通过超分辨率显微技术进行测量。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究提出了一种自监督对比学习框架，将单分子定位显微技术（SMLM）的点模式嵌入到纳米级组织的学习表征中。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>该表征能够区分多种空间结构，捕捉组织程度的渐变变化，并支持实验条件的无监督比较。该框架可区分具有不同纳米级分布的蛋白质，并捕捉与细胞类型和药理学扰动相关的变异。在与六种基于DBSCAN和Ripley的传统空间描述符的直接比较中，学习表征在无监督聚类期间与蛋白质身份显示出更强的对应关系，而传统描述符保留了大量判别信息。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些发现确立了对比表征学习作为一种互补且可扩展的框架，可用于比较纳米级表型分析和假设生成。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18329&amp;v=1&amp;s=45b4a473e6e2582c" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18329&amp;v=2&amp;s=5e0433a0e9e3e144" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18329&amp;v=3&amp;s=73889af677245ef8" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18329&amp;v=4&amp;s=9cc56ab7092c99e6" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18329&amp;v=5&amp;s=000aa6d1092440a3" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 7 <span class="badge cat-important">Important</span> · 62 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43105808/">Single-cell transcriptomic analysis of normal mouse early eye development and role of Pax6 in the formation of lens and olfactory placodes.</a></div>
+      <div class="card-title-zh">正常小鼠早期眼部发育的单细胞转录组分析以及Pax6在晶状体和嗅基板形成中的作用</div>
+      <div class="news">为揭示早期眼发育中细胞命运决定的分子机制，研究者利用单细胞转录组测序绘制了E8.5-E10.5小鼠眼胚胎发育图谱，并结合Pax6-/-突变体分析发现，细胞黏附分子及细胞间通讯相关基因的失调是晶状体和嗅觉基板形成障碍的关键原因，为理解器官形态发生中的细胞分选机制提供了重要资源。</div>
+      <div class="meta">iScience · 2026-11-18</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Camerino Michael J, Chang William K, Ferrena Alexander, Zheng Deyou, Cvekl Aleš</div>
+<div class="meta">DOI: 10.1016/j.isci.2026.118236</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43105808/">https://pubmed.ncbi.nlm.nih.gov/43105808/</a></div>
+<div class="meta">Keywords: Pax6、lens placode、olfactory placode、optic vesicle、retinal pigment epithelium、retinal progenitor cells</div>
+<div class="reason"><span class="abs-label">推荐理由</span>小鼠眼发育单细胞图谱结合Pax6基因功能，直接契合胚胎细胞图谱构建与器官发生研究兴趣。</div>
+<div class="abstract"><span class="abs-label">背景</span>双侧眼原基在原肠胚晚期至早期器官发生期形成。在E9.5小鼠胚胎中，这些结构由外胚层来源的晶状体基板、神经外胚层来源的视泡以及眼周间充质组成。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究对E8.5-E9.5-E10.5阶段的眼胚胎发生进行了单细胞转录组分析（scRNA-seq），以确定细胞命运决定的机制。同时分析了E9.5 Pax6 -/-突变体胚胎。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究定义了生成晶状体、嗅觉和腺垂体基板、多能视网膜祖细胞、早期视网膜色素上皮和视柄的细胞命运决定机制。E9.5 Pax6 -/-胚胎缺乏晶状体和嗅觉基板，表现出编码细胞黏附分子（CAMs）及其他参与细胞间通讯蛋白的基因严重失调。研究首次揭示了小鼠早期眼形态发生的关键轨迹，并鉴定了参与细胞分选事件以形成独立晶状体和嗅觉基板的细胞黏附分子。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些数据为建立早期器官发生的综合模型以及在其他突变模型中研究异常眼发育提供了资源。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18374&amp;v=1&amp;s=d95406861cc34194" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18374&amp;v=2&amp;s=2365f0ba81b25be6" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18374&amp;v=3&amp;s=b3cb28916405bae4" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18374&amp;v=4&amp;s=13d84065235edf3f" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18374&amp;v=5&amp;s=eb02c128e5b63d35" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 8 <span class="badge cat-reference">Reference</span> · 59 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.11.25.769365">Robust single-cell analysis through subsampling reveals hidden naive T cell states in aging</a></div>
+      <div class="card-title-zh">基于子抽样的稳健单细胞分析揭示衰老中隐藏的初始T细胞状态</div>
+      <div class="news">针对单细胞研究跨队列可重复性差的难题，研究者提出基于个体子采样的稳健分析框架，在人类外周血初始CD4 T细胞中发现11个可重复的年龄相关亚群，其中一类表达CTLA4的亚群具有初始表面表型但表现出免疫调节特征，随年龄增加且其功能抑制可被逆转，为解析衰老相关免疫应答下降提供了新视角。</div>
+      <div class="meta">bioRxiv · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Rahmani E., Alber S., Reich-Zeliger S., Mark M., Etxezarreta Arrastoa O., Ergen C., Wagner A., Benuck E., Avram O., Song Y. S., Quintana F. J., Anderson A. C., Chavdarova T., Jordan M. I., Wang Y., Yosef N.</div>
+<div class="meta">DOI: 10.64898/2026.11.25.769365</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.11.25.769365">https://www.biorxiv.org/content/10.64898/2026.11.25.769365</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>提出基于子采样的稳健单细胞分析框架，可提升跨队列细胞图谱构建的重复性，对衰老相关细胞状态研究有方法学借鉴价值。</div>
+<div class="abstract"><span class="abs-label">背景</span>单细胞基因组学技术为研究细胞状态间的差异提供了重要工具，但利用该技术探究样本组间差异仍具挑战性，研究发现常难以在不同队列间重复。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者提出了一种通过子抽样（subsampling）实现稳健单细胞分析的通用框架，该框架采用t检验进行差异表达分析、卡方检验进行差异组成分析、以及线性投影进行对比表征学习，以识别不受个体未测量协变量影响的统计模式。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>该框架在跨队列可重复性方面优于现有先进方法，应用于人血初始CD4 T细胞后发现了11个可重复的、与年龄相关的未知亚群；其中一群以CTLA4为标志，具有初始表面表型但表达其他状态的程序，在人和小鼠中保守，随年龄增加而增多，刺激后增殖减弱且富集调节性表型，阻断CTLA4信号可恢复其激活程序。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究表明稳健性设计而非精细的分布假设和模型表达能力，是单细胞研究可重复发现的主要驱动力；该框架为发现此前隐藏的细胞异质性、提高单细胞基因组学的分辨率和可重复性提供了通用策略。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18270&amp;v=1&amp;s=6f17237703ea8555" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18270&amp;v=2&amp;s=4ec5326b5e89602f" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18270&amp;v=3&amp;s=2b37768465aef0ec" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18270&amp;v=4&amp;s=9fa22999c08fee8c" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18270&amp;v=5&amp;s=40970a46f4189ec6" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 10 <span class="badge cat-reference">Reference</span> · 58 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><span class="badge cat-type">方法学</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.11.23.768628">A systematic benchmark evaluation of algorithms for 3D tissue alignment and registration with spatial omics</a></div>
+      <div class="card-title-zh">三维组织对齐与配准算法在空间组学中的系统性基准评估</div>
+      <div class="news">针对空间组学数据对齐缺乏系统评估的问题，研究者对15种算法进行多任务基准测试，发现没有单一方法能通用于所有场景，性能取决于任务类型、空间分辨率及组织特征，且强成对对齐并不保证可靠的三维重建，为方法选择和算法优化提供了重要依据。</div>
+      <div class="meta">bioRxiv · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Yao J., Matthias J., Gui G., Padmakumar V., Wang A., Luan S., Chen Y., Younes L., Maynard K. R., Martinowich K., Hicks S. C.</div>
+<div class="meta">DOI: 10.64898/2026.11.23.768628</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.11.23.768628">https://www.biorxiv.org/content/10.64898/2026.11.23.768628</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>空间组学三维对齐算法直接支撑用户构建胚胎与器官图谱的技术需求，方法学价值突出。</div>
+<div class="abstract"><span class="abs-label">背景</span>空间组学（spatial omics）的最新进展已经实现了跨越连续切片、不同供体和实验技术的组织图谱构建。对这些数据集进行对齐（alignment）对于比较空间组织结构、重建三维组织架构以及将切片配准到共同坐标框架至关重要。然而，目前对于对齐准确性、计算效率和可用性的系统性比较仍然有限。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究利用实验和模拟的空间转录组学（spatial transcriptomics）数据集，对15种组织对齐和配准算法进行了基准测试，涵盖成对对齐、三维重建、跨分辨率对齐和图谱配准任务。研究评估了空间域和细胞类型对应关系、空间基因表达相似性、计算可扩展性和可用性；模拟数据集还通过已知空间坐标直接评估了几何准确性和重建稳定性。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>没有单一方法在所有设置中表现最佳：性能取决于任务类型、空间分辨率和组织特征，且较强的成对对齐能力并不一定能转化为可靠的三维重建。评估指标捕获了对齐质量的互补方面，凸显了使用多重标准进行全面评估的重要性。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些发现为方法选择提供了实践指导，并明确了提高空间组学对齐的准确性、可扩展性和可及性的优先发展方向。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18231&amp;v=1&amp;s=3b470fd023aebb5c" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18231&amp;v=2&amp;s=0921c7566c5b2e66" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18231&amp;v=3&amp;s=5cb0d49e16744846" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18231&amp;v=4&amp;s=12f5eb08f20c2ebb" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18231&amp;v=5&amp;s=af5fb32fdd928695" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 11 <span class="badge cat-reference">Reference</span> · 58 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43105281/">Single-cell transcriptomic atlas of the chicken gut-lung axis reveals coordinated but tissue-divergent immune remodeling following oral cholera toxin administration.</a></div>
+      <div class="card-title-zh">鸡肠道-肺脏轴单细胞转录组图谱揭示口服霍乱毒素后协调但组织分异的免疫重塑</div>
+      <div class="news">为阐明口服霍乱毒素如何介导禽类跨黏膜免疫保护，作者构建了首个鸡肠道-肺轴单细胞转录组图谱，发现CT触发协调但区域特异性的免疫重塑，其中肺组织细胞毒性T/NK细胞和活化巨噬细胞显著扩增，且PPAR信号在肠道与肺中呈相反方向调控，为靶向肠道-肺轴的禽用疫苗设计提供了细胞水平的机制框架。</div>
+      <div class="meta">Frontiers in immunology · 2026-11-13</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Ranaraja Asha, Subhasinghe Iresha, Shaik Noor Ahmad, Banaganapalli Babajan, Popowich Shelly, Rathnayake Mihiprabha, Palkumbura Ashani, Basnayake Yasodha, Amarasena Gimhani, Basyouni Roaa, Ayalew Lisanework E, Tikoo Suresh, Ojkic Davor, Gomis Susantha</div>
+<div class="meta">DOI: 10.3389/fimmu.2026.2010187</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43105281/">https://pubmed.ncbi.nlm.nih.gov/43105281/</a></div>
+<div class="meta">Keywords: cell-cell communication、cholera toxin、gut-lung axis、poultry immunology、single-cell RNA sequencing</div>
+<div class="reason"><span class="abs-label">推荐理由</span>构建鸡肠道-肺轴单细胞图谱，为禽类器官发育与免疫重塑提供基础，契合用户关注的avian与organ evolution方向。</div>
+<div class="abstract"><span class="abs-label">背景</span>肠道-肺脏轴（GLA）在哺乳动物中将肠道与肺部黏膜免疫功能联系起来，但在禽类中，尽管其具有独特的解剖学黏膜淋巴结构，该轴仍知之甚少。此前研究表明，孵化时口服霍乱毒素（CT）可使肉鸡抵抗肠道病原体产气荚膜梭菌（Clostridium perfringens）和全身性病原体大肠杆菌（Escherichia coli），提示GLA相关的免疫保护作用，但其细胞水平的机制尚不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究构建了首个鸡GLA多组织单细胞RNA测序图谱，从CT处理组和对照组的空肠、盲肠扁桃体和肺组织中获取了47,364个高质量转录组。通过分析细胞组成、差异基因表达、通路富集、细胞间通讯和转录因子调控网络活性，表征了口服CT后的局部和跨组织应答。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>口服CT引发了跨黏膜组织高度协调但区域特异性的免疫重塑：空肠中成熟吸收性上皮群体选择性扩增，氧化代谢和过氧化物酶体增殖物激活受体（PPAR）信号上调；盲肠扁桃体出现局部先天免疫激活伴异物代谢抑制；肺脏变化最为显著，细胞毒性T细胞和自然杀伤（NK）细胞从9.2%扩增至14.8%，活化巨噬细胞从10.0%增至12.8%，这些群体转变为优势信号枢纽，预测细胞间通讯强度增加16.2%。仅10.9%的转录特征在所有组织中保守，PPAR信号在肠道和肺之间呈反向调控。RELA（经典NF-κB通路关键转录因子）和雌激素受体1（ESR1）为三种组织共有的候选调控因子，PPARα和肝细胞核因子4α（HNF4A）为空肠和肺共享。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究为CT介导的禽类交叉保护提供了首个单细胞水平的机制框架，证明靶向性口服干预可预测性地重塑远端肺脏免疫。这一禽类黏膜免疫学基础图谱为家禽生产中GLA靶向疫苗策略的合理设计提供了依据。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18249&amp;v=1&amp;s=67fc8961b177294a" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18249&amp;v=2&amp;s=6c1e2bda2388d91e" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18249&amp;v=3&amp;s=6319612f9b5097ab" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18249&amp;v=4&amp;s=974c972abaad46ff" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18249&amp;v=5&amp;s=3fa33cd7ec3c1811" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 12 <span class="badge cat-reference">Reference</span> · 55 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43105129/">Spatial omics in cancer: decoding tumor heterogeneity, metabolic reprogramming and therapy resistance.</a></div>
+      <div class="card-title-zh">空间组学在癌症中的应用：解析肿瘤异质性、代谢重编程与治疗抵抗</div>
+      <div class="news">为克服传统测序技术丢失肿瘤空间信息的局限，作者系统整合空间转录组学、蛋白质组学、多重成像及代谢组学方法，揭示肿瘤异质性、代谢重编程与治疗耐药的空间组织规律，推动空间肿瘤学从描述性图谱向机制驱动的临床转化迈进。</div>
+      <div class="meta">Frontiers in cell and developmental biology · 2026-11-13</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Ma Yanpin, Xu Ziyi, Chen Wenjuan, Akram Hudabia, Gu Xinyu</div>
+<div class="meta">DOI: 10.3389/fcell.2026.1949072</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43105129/">https://pubmed.ncbi.nlm.nih.gov/43105129/</a></div>
+<div class="meta">Keywords: metabolic reprogramming、precision oncology、spatial omics、therapy resistance、tumor heterogeneity</div>
+<div class="reason"><span class="abs-label">推荐理由</span>空间多组学技术路线匹配用户工具箱，然癌症代谢重编程主题与其胚胎发育及演化兴趣距离较远。</div>
+<div class="abstract"><span class="abs-label">背景</span>肿瘤是具有空间组织结构的生态系统，其中恶性细胞、免疫细胞、基质细胞、血管、细胞外基质和代谢物在结构化的组织微环境（niche）中相互作用。传统的Bulk RNA测序和单细胞RNA测序虽能揭示癌症相关分子程序和细胞异质性，但均无法完整保留调控肿瘤侵袭、免疫逃逸、代谢竞争和治疗抵抗的解剖学关系。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>空间组学通过将分子测量与组织坐标、组织学和细胞邻域信息关联，弥补了这一空白。本综述总结了空间多组学的技术格局，涵盖空间转录组学、空间蛋白质组学、多重成像技术和空间代谢组学，并综合其在肿瘤微环境图谱绘制、细胞间通讯、三级淋巴结构、克隆演化、代谢重编程和治疗抵抗中的应用。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究重点阐述了空间代谢脆弱性，包括脂质代谢、氨基酸竞争、铁死亡（ferroptosis）相关状态以及药物在肿瘤组织中的分布；同时探讨了空间生物标志物、空间药代动力学和空间药效学在改善患者分层和指导合理联合治疗中的应用。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该领域正从描述性组织图谱绘制向机制驱动、临床可解释的空间肿瘤学转变。其转化价值将取决于稳健的多模态整合、功能验证、标准化组织流程，以及肿瘤学、病理学、生物信息学、药理学和工程学等多学科协作。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18321&amp;v=1&amp;s=39f87599595ab7eb" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18321&amp;v=2&amp;s=ed6855a29eac1096" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18321&amp;v=3&amp;s=983d32b5851642e6" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18321&amp;v=4&amp;s=a17f2d17e3dcdfd3" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18321&amp;v=5&amp;s=987d4419a8223b57" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 13 <span class="badge cat-reference">Reference</span> · 55 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.11.23.768643">Measuring and reducing segmentation-driven cell-type labeling errors in imaging spatial transcriptomics</a></div>
+      <div class="card-title-zh">成像空间转录组学中分割驱动的细胞类型标注误差的测量与降低</div>
+      <div class="news">为解决成像空间转录组学中细胞分割导致的类型标记错误问题，作者利用核标记与全细胞掩膜标记的对比方法，发现全细胞计数使T和NK细胞在多种组织中丢失23%-53%的标签，而核标记能有效恢复这些丢失的T细胞，为空间转录组学的精准细胞注释提供了优化策略。</div>
+      <div class="meta">bioRxiv · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Elgart V., Loscalzo J.</div>
+<div class="meta">DOI: 10.64898/2026.11.23.768643</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.11.23.768643">https://www.biorxiv.org/content/10.64898/2026.11.23.768643</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>针对空间转录组学中细胞分割误差的技术优化，与用户常用的spatial transcriptomics方法直接相关。</div>
+<div class="abstract"><span class="abs-label">背景</span>成像空间转录组学（imaging spatial transcriptomics）通过转录本对分割后的每个细胞进行标注，但这些转录本包含了部分邻近细胞的RNA。该研究旨在评估和减少由细胞分割策略引起的细胞类型标注错误。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者以细胞核及其完整掩膜（whole mask）在相同测序深度下分别对每个细胞进行标注，并以两个核半体（nuclear halves）作为零对照。研究在三种平台、五种组织的六个数据集以及肾细胞癌样本中进行了系统比较。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>相对于核标注，完整细胞计数将小而RNA稀少的细胞推向其较大邻近细胞的标签。在六个数据集中，T细胞和自然杀伤（NK）细胞丢失了23-53%的标签；在肾细胞癌中丢失4-9%。该仅基于标签的测量与同一细胞的蛋白质标志物在五个供体中匹配，在存在差异时低估了损失。在肠道中，仅标签测量显示上皮细胞中T细胞损失达58%，而固有层中为24%。该错误主要通过移除T细胞降低了免疫接触计数；而随机重标注（random relabeling）这一常见稳健性检验反而提高了接触计数。在核内RNA计数足够时，核标注可恢复许多丢失的T细胞。成像的细胞核也携带部分邻近RNA，而分离的核则无，表明这些损失为下限值。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了细胞分割策略对空间转录组学细胞类型标注准确性的重要影响，特别是对小而RNA稀少细胞（如T细胞和NK细胞）的误标注问题。研究提出核标注可作为降低此类误差的有效策略，并警示随机重标注作为稳健性检验可能产生误导性结果，为空间转录组学数据分析和方法优化提供了重要参考。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18323&amp;v=1&amp;s=c3345667e56fca76" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18323&amp;v=2&amp;s=254843c2e8c3b9da" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18323&amp;v=3&amp;s=3b32288b4bee451d" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18323&amp;v=4&amp;s=cf6f2d0c27aadeaa" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18323&amp;v=5&amp;s=345a80cf328f1f88" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 14 <span class="badge cat-reference">Reference</span> · 54 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43106823/">Lineage tracing and spatial transcriptomic analysis reveal reparative Prrx1-lineage cells and their conserved tenogenic program during Achilles tendon healing.</a></div>
+      <div class="card-title-zh">谱系示踪和空间转录组学分析揭示跟腱愈合过程中具有修复作用的Prrx1谱系细胞及其保守的腱源性程序</div>
+      <div class="news">为阐明成人肌腱损伤后空间修复异质性及内源性基质谱系的功能角色，作者整合空间转录组学、单细胞测序与谱系示踪技术，发现Prrx1谱系细胞是桥接区域的核心修复贡献者，其遗传消融将损害胶原组织与力学恢复，为靶向内源性肌腱修复提供了新靶点。</div>
+      <div class="meta">Journal of orthopaedic translation · 2026-11-18</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Wei Keyu, Kang Xinyi, Jiang Weiqian, Ouyang Lixiao, Yu Sai, Zhang Kaiming, Zou Fuzheng, Mou Yuexi, Cheng Xiangjun, Zhao Mingming, Awad Hani A, Deng Xiang-Hua, Deng Zhong-Liang, Sun Xianding, Nie Mao</div>
+<div class="meta">DOI: 10.1016/j.jot.2026.101264</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43106823/">https://pubmed.ncbi.nlm.nih.gov/43106823/</a></div>
+<div class="meta">Keywords: Achilles tendon repair、Intrinsic repair niche、Lineage tracing、Prrx1-lineage cells、Single-cell sequencing、Spatial transcriptomics</div>
+<div class="reason"><span class="abs-label">推荐理由</span>空间转录组与谱系追踪技术契合用户方法库，但聚焦肌腱修复而非用户关注的胚胎发育或器官演化。</div>
+<div class="abstract"><span class="abs-label">背景</span>成年肌腱损伤通常通过纤维化瘢痕形成而非有序且机械性能良好的肌腱基质修复来完成愈合。尽管肌腱驻留祖细胞和基质细胞群体被认为参与修复，但它们的空间起源、微环境依赖性和功能贡献尚不完全清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>采用大鼠跟腱横断模型，通过空间转录组学和单细胞RNA测序分析稳态和损伤后修复过程；利用多种可诱导CreERT2谱系示踪小鼠模型评估驻留基质细胞谱系的区域贡献；对Prrx1谱系细胞进行纵向示踪、增殖分析、Scx报告基因验证和可诱导基因消融，并结合组织学、步态和生物力学评估。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>空间转录组学揭示了跟腱修复过程中显著的区域异质性，MTJ-Bridge-BTJ轴比腱鞘相关区域表现出更强的内在修复特征，其中Bridge区域富集腱源性和细胞外基质组织程序。发育潜能推断和多种谱系示踪鉴定出Prrx1谱系细胞是修复性Bridge区域的主要贡献者。Prrx1+腱源性基质群体表现出激活的基质转录特征，Scx和Tnmd表达随愈合进程增加，并具有显著的FN1信号以及EGF/POSTN发送活性。纵向示踪显示Prrx1谱系细胞在早期修复中扩增，在重塑期持续存在，并逐渐获得Scx阳性腱源性身份。Prrx1谱系细胞的基因消融导致胶原组织紊乱、基质成熟降低、机械性能减弱和运动功能恢复受损。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究将成年肌腱修复定义为空间上有组织的过程，并将Bridge区域确定为内在修复微环境。Prrx1谱系细胞是具有重要功能的肌腱驻留基质谱系，支持损伤后有序基质成熟和机械恢复。研究将转化视角从广泛的祖细胞刺激转向微环境引导的内源性肌腱修复增强，为改善跟腱损伤后的胶原组织和机械恢复提供了框架。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18222&amp;v=1&amp;s=c7149b8ddb4a2919" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18222&amp;v=2&amp;s=bd4a0d1c6ea54667" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18222&amp;v=3&amp;s=86078cb2a4b9ffb1" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18222&amp;v=4&amp;s=76eed3de9876e9d3" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18222&amp;v=5&amp;s=0d53ebc1a5eb3e86" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 15 <span class="badge cat-reference">Reference</span> · 54 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43104532/">Identification of spatially segregated immune subsets with prognostic implications using single-cell transcriptomics with spatial mapping in bladder cancer.</a></div>
+      <div class="card-title-zh">利用单细胞转录组学联合空间定位技术鉴定膀胱癌中具有预后意义的空间分隔免疫亚群</div>
+      <div class="news">为解析膀胱癌免疫检查点抑制剂应答率有限的机制，作者整合单细胞RNA测序与Xenium空间原位技术构建肿瘤免疫微环境空间图谱，发现富含成熟调节性树突状细胞与调节性T细胞的免疫聚集体，以及富集于肿瘤区且与更差癌症特异性生存相关的SPP1+巨噬细胞，为理解膀胱癌免疫抑制微环境提供了空间维度的新证据。</div>
+      <div class="meta">Journal of translational medicine · 2026-11-25</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Sincic Viktor, Zadoroznyj Aymeric, Richtmann Sarah, Sjödahl Gottfrid, Ali Ashfaq, Borrebaeck Carl A K, Liedberg Fredrik, Lundberg Kristina</div>
+<div class="meta">DOI: 10.1186/s12967-026-09241-4</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43104532/">https://pubmed.ncbi.nlm.nih.gov/43104532/</a></div>
+<div class="meta">Keywords: Bladder cancer、Dendritic cells、Mature regulatory dendritic cells、Regulatory T cells、SPP1、Single-cell RNA sequencing、T cells、Xenium</div>
+<div class="reason"><span class="abs-label">推荐理由</span>结合scRNA-seq与空间转录组构建肿瘤免疫空间图谱，方法学可参考用于昆虫社会性器官或发育中的细胞互作研究。</div>
+<div class="abstract"><span class="abs-label">背景</span>免疫检查点抑制剂可为膀胱癌患者带来治疗获益，但应答率有限，这凸显了进一步理解肿瘤内免疫抑制机制的必要性。本研究旨在通过单细胞RNA测序（scRNA-seq）和空间转录组学探究膀胱癌微环境。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>从初治患者的新鲜肿瘤活检中分选CD45+细胞进行scRNA-seq，并与包含非免疫细胞的公共数据集整合；采用Xenium原位技术对鉴定出的细胞类型进行空间定位和细胞邻域表征；利用包含297例根治性膀胱切除术患者肿瘤的组织芯片研究SPP1巨噬细胞极化与疾病特异性生存的关系。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>scRNA-seq数据集共包含108,790个细胞，涵盖免疫细胞、内皮细胞、成纤维细胞和癌细胞等多种类型；鉴定出肿瘤、基质和免疫微环境三个主要细胞区域，后者形成致密免疫聚集体且在所有供体中均包含成熟调节性树突状细胞（mregDCs）；mregDC邻域与调节性T细胞（Tregs）、B细胞和GZMK+ CD8+ T细胞邻近；不同巨噬细胞亚群呈空间分隔，SPP1表达巨噬细胞在肿瘤区富集，且SPP1巨噬细胞极化与癌症特异性生存相关。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>研究构建了膀胱肿瘤免疫细胞详细空间图谱，揭示了免疫细胞间的相互作用；含mregDCs和Tregs的免疫聚集体可能在调控抗肿瘤反应中起关键作用；SPP1+巨噬细胞主要存在于肿瘤巢中，其存在与更差的癌症特异性生存相关，支持其在膀胱癌中具有促肿瘤作用的观点。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18373&amp;v=1&amp;s=e7eaed3765bcfa1a" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18373&amp;v=2&amp;s=b6776882020d8cb6" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18373&amp;v=3&amp;s=8fc055851fcefb59" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18373&amp;v=4&amp;s=553d2107ca1b6168" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18373&amp;v=5&amp;s=851c0d56852eff22" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <h2 class="module-head">其他</h2>
+    <div class="card">
+      <div class="card-head">Rank 9 <span class="badge cat-reference">Reference</span> · 59 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.11.25.769233">A hydrocarbon pheromone mediates ant group cohesion</a></div>
+      <div class="card-title-zh">一种烃类信息素介导蚂蚁群体凝聚</div>
+      <div class="news">为解决社会性昆虫群体凝聚力的信号机制不明问题，作者通过追踪克隆突袭蚁体表碳氢化合物在巢穴基质中的转移及其行为效应，发现11,15-二甲基二十七烷是介导群体聚集的关键信息素，揭示巢穴相关碳氢化合物作为物种范围信号促进社会凝聚，且蚂蚁对该信号的行为反应随年龄和生理状态变化并与离巢倾向相关，推动昆虫社会行为与化学生态学领域研究。</div>
+      <div class="meta">bioRxiv · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Rossi M., Bailly T. P. M., Millar J. G., Melendez D. O., Valdes Rodriguez S., Schmitt T., Frank E. T., Kronauer D. J. C.</div>
+<div class="meta">DOI: 10.64898/2026.11.25.769233</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.11.25.769233">https://www.biorxiv.org/content/10.64898/2026.11.25.769233</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>以蚂蚁为模型揭示信息素介导的社会凝聚力机制，契合用户eusociality、caste differentiation及Hymenoptera研究兴趣。</div>
+<div class="abstract"><span class="abs-label">背景</span>社会性昆虫蚁群是动物界中最具凝聚力的群体之一，但维持其集体统一性的信号和感觉机制尚不清楚。本研究以克隆突袭蚁（Ooceraea biroi）为对象，探究体表碳氢化合物（CHCs）在社会凝聚中的作用。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究人员检测了CHCs从体表向巢穴基质的转移及其诱导聚集的能力；比较了不同O. biroi基因型、其他蚂蚁物种及合成烃类混合物的聚集效应；分析了不同年龄和生理状态蚂蚁对巢穴相关CHCs的行为反应；并鉴定了CHC中最丰富的组分11,15-二甲基二十七烷（11,15-dimethylheptacosane）在聚集行为中的介导作用。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>CHCs从体表转移到巢穴基质后足以诱导聚集；巢穴相关CHCs在不同O. biroi基因型间均能引发聚集，表明其作为物种范围信号的功能；其他蚂蚁物种的烃类混合物或O. biroi体表不存在的合成烃类不能诱导聚集；蚂蚁对巢穴相关CHCs的行为反应随年龄和生理状态变化，并与离巢倾向相关；聚集行为特异性由11,15-二甲基二十七烷介导。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了基于信息素的群体形成与维持机制，以及克隆突袭蚁劳动分工的化学基础，为理解社会性昆虫的群体凝聚力和行为动态提供了重要见解。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18219&amp;v=1&amp;s=ef67e25a7236a0d0" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18219&amp;v=2&amp;s=a41dd6e9393f4218" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18219&amp;v=3&amp;s=1bfee5dc6c4838c4" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18219&amp;v=4&amp;s=71bb6d7e203bd2b5" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhangpei%40genomics.cn&amp;p=18219&amp;v=5&amp;s=c6d9b2f113f3c897" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+
+    <h2>今日推荐文献价值总结</h2>
+    <p class="section-sub">趋势分析层 · 今日论文整体反映出的研究方向与技术趋势</p>
+    <div class="summary-box">今日15篇论文高度集中于单细胞组学与空间组学两大方向，其中单细胞转录组学应用最为广泛，涵盖肿瘤异质性、胚胎发育、宿主-寄生虫互作、免疫衰老及组织修复等领域；空间组学作为另一核心方向，涉及空间转录组技术优化、三维组织重建及肿瘤微环境空间解析。技术层面呈现出明显的多模态整合趋势，单细胞测序与空间转录组、谱系示踪、成像技术的结合日益紧密，同时自监督对比学习等AI方法开始用于纳米尺度空间数据分析，机制驱动型计算框架受到关注。对研究者而言，这批文献提供了从实验设计到分析方法的系统参考：肿瘤研究者可关注跨癌种保守细胞群体及免疫抑制微环境的空间特征；发育与再生研究者能获取肾脏类器官优化、肌腱修复等模型的新线索；方法学层面则涵盖了RNA速度推断、空间对齐算法评估及细胞分割误差控制等实用技术要点。</div>
+
+    <h2>新增关键词</h2>
+    <p class="section-sub">有想看但没收到的方向？直接填写提交，次日检索即生效</p>
+    <div class="feedback-box">
+      <input type="text" class="kw-input" maxlength="200"
+             placeholder="如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）">
+      <button type="button" class="feedback-btn kw-submit" data-url="https://lab-feedback.2056939961.workers.dev/kw?u=zhangpei%40genomics.cn&amp;d=2026-11-30&amp;s=9b9e515f4153ffe1">提交关键词</button>
+      <span class="kw-status"></span>
+    </div>
+
+    <h2>用文献优化关键词</h2>
+    <p class="section-sub">粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效</p>
+    <div class="feedback-box">
+      <textarea class="sp-input" rows="4" maxlength="2000"
+                placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+      <button type="button" class="feedback-btn sp-submit" data-url="https://lab-feedback.2056939961.workers.dev/sp?u=zhangpei%40genomics.cn&amp;d=2026-11-30&amp;s=9b9e515f4153ffe1">提交文献</button>
+      <span class="sp-status"></span>
+    </div>
+
+    <p class="footer">Lab Literature Intelligence System · 推荐等级由个性化评分引擎（六维加权）生成</p>
+  </div>
+<script>
+// 网页版五星反馈：fetch 调用 Worker /fb（format=json + CORS），成功原地高亮并显示
+// "已记录"，失败原地提示"请重试"，均不跳页、不丢页面状态。签名 URL 由 Python 侧
+// 生成页面时逐星预算好嵌入 data-url（见 digest_builder._page_star_row）。
+(function () {
+  document.querySelectorAll(".star-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var row = btn.closest(".stars");
+      var status = row.querySelector(".stars-status");
+      status.className = "stars-status";
+      status.textContent = "记录中…";
+      fetch(btn.dataset.url + "&format=json", { headers: { "Accept": "application/json" } })
+        .then(function (resp) {
+          return resp.json().then(function (data) {
+            if (!resp.ok || !data.ok) { throw new Error("feedback rejected"); }
+            row.querySelectorAll(".star-btn").forEach(function (b) { b.classList.remove("selected"); });
+            btn.classList.add("selected");
+            status.classList.add("ok");
+            status.textContent = "已记录";
+          });
+        })
+        .catch(function () {
+          status.classList.add("err");
+          status.textContent = "记录失败，请重试";
+        });
+    });
+  });
+})();
+// 网页版新增关键词：页内直接填写提交，fetch Worker /kw（签名 URL 由 Python 侧
+// 生成页面时预算好嵌入 data-url，关键词本体提交时追加 &k=）。成功禁用输入并显示
+// "已提交"，失败原地提示可重试，均不跳页、不丢页面状态。
+(function () {
+  var btn = document.querySelector(".kw-submit");
+  if (!btn) { return; }
+  var box = btn.closest(".feedback-box");
+  var input = box.querySelector(".kw-input");
+  var status = box.querySelector(".kw-status");
+  function submit() {
+    var kw = input.value.trim();
+    if (!kw) {
+      status.className = "kw-status err";
+      status.textContent = "请先填写关键词";
+      return;
+    }
+    btn.disabled = true;
+    status.className = "kw-status";
+    status.textContent = "提交中…";
+    fetch(btn.dataset.url + "&k=" + encodeURIComponent(kw) + "&format=json",
+          { headers: { "Accept": "application/json" } })
+      .then(function (resp) {
+        return resp.json().then(function (data) {
+          if (!resp.ok || !data.ok) { throw new Error("keyword rejected"); }
+          input.disabled = true;
+          status.classList.add("ok");
+          status.textContent = "已提交，次日检索生效";
+        });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.classList.add("err");
+        status.textContent = "提交失败，请重试";
+      });
+  }
+  btn.addEventListener("click", submit);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !btn.disabled) { submit(); }
+  });
+})();
+// 网页版"用文献优化关键词"：多行粘贴 DOI（10.xxxx/... 形态）或 PMID（纯数字），
+// 每行一个、一次 ≤10 篇，前端先逐行校验，非法行原地报错不提交；合法则 fetch
+// Worker /sp（签名 URL 由 Python 侧生成页面时预算好嵌入 data-url，文献列表提交时
+// 追加 &sp=）。成功禁用输入并显示"已提交，明日生效"，失败原地提示可重试。
+(function () {
+  var btn = document.querySelector(".sp-submit");
+  if (!btn) { return; }
+  var box = btn.closest(".feedback-box");
+  var input = box.querySelector(".sp-input");
+  var status = box.querySelector(".sp-status");
+  var DOI_RE = /^10\.\d{4,9}\/\S+$/;
+  var PMID_RE = /^\d+$/;
+  btn.addEventListener("click", function () {
+    var lines = input.value.split("\n").map(function (s) { return s.trim(); })
+      .filter(function (s) { return s; });
+    if (!lines.length) {
+      status.className = "sp-status err";
+      status.textContent = "请先粘贴 DOI 或 PMID（每行一个）";
+      return;
+    }
+    if (lines.length > 10) {
+      status.className = "sp-status err";
+      status.textContent = "一次最多提交 10 篇，请删减后再试";
+      return;
+    }
+    for (var i = 0; i < lines.length; i++) {
+      if (!DOI_RE.test(lines[i]) && !PMID_RE.test(lines[i])) {
+        status.className = "sp-status err";
+        status.textContent = "第 " + (i + 1) + " 行不是合法的 DOI 或 PMID：" + lines[i];
+        return;
+      }
+    }
+    btn.disabled = true;
+    status.className = "sp-status";
+    status.textContent = "提交中…";
+    fetch(btn.dataset.url + "&sp=" + encodeURIComponent(lines.join("\n")) + "&format=json",
+          { headers: { "Accept": "application/json" } })
+      .then(function (resp) {
+        return resp.json().then(function (data) {
+          if (!resp.ok || !data.ok) { throw new Error("seed papers rejected"); }
+          input.disabled = true;
+          status.classList.add("ok");
+          status.textContent = "已提交，明日生效";
+        });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.classList.add("err");
+        status.textContent = "提交失败，请重试";
+      });
+  });
+})();
+</script>
+</body>
+</html>

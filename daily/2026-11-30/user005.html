@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Literature Intelligence Report · 2026-11-30</title>
+<style>
+  body { margin: 0; padding: 0; background: #f4f5f7; font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; color: #24292f; }
+  .container { max-width: 720px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 4px; padding-left: 10px; border-left: 4px solid #1f6feb; }
+  .section-sub { color: #57606a; font-size: 12px; margin: 0 0 10px 14px; }
+  .hello { color: #57606a; font-size: 14px; margin: 0 0 8px; }
+  .overview { background: #ffffff; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 12px; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #d0d7de; }
+  summary.detail-toggle { cursor: pointer; color: #1f6feb; font-size: 13px; font-weight: 600; padding: 8px 0 2px; display: list-item; list-style-position: inside; }
+  .title-link { color: #0969da; text-decoration: none; font-weight: 600; }
+  .news { margin-top: 6px; line-height: 1.7; }
+  .meta { color: #57606a; font-size: 12px; margin-top: 6px; word-break: break-all; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+  .cat-must { background: #ffebe9; color: #cf222e; border: 1px solid #ff818266; }
+  .cat-important { background: #fff8c5; color: #9a6700; border: 1px solid #d4a72c66; }
+  .cat-reference { background: #ddf4ff; color: #0969da; border: 1px solid #54aeff66; }
+  .cat-ignore { background: #f6f8fa; color: #57606a; border: 1px solid #d0d7de; }
+  .cat-module { background: #fbefff; color: #8250df; border: 1px solid #d8b9ff66; }
+  .cat-type { background: #f6f8fa; color: #57606a; border: 1px solid #d0d7de; }
+  h2.module-head { font-size: 14px; color: #57606a; border-left-color: #8250df; margin: 22px 0 10px; }
+  .card { background: #ffffff; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .card-head { font-size: 13px; font-weight: 600; color: #57606a; margin-bottom: 6px; }
+  .card-title { font-size: 15px; font-weight: 600; line-height: 1.5; }
+  .card-title-zh { font-size: 14px; color: #3b434d; line-height: 1.5; margin-top: 2px; }
+  .abstract { font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d0d7de; }
+  .reason { font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 10px; }
+  .abs-label { display: inline-block; font-size: 11px; font-weight: 600; color: #57606a; background: #f6f8fa; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .summary-box { background: #ffffff; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.8; }
+  .feedback-box { background: #ffffff; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.8; }
+  .feedback-btn { display: inline-block; margin-top: 10px; background: #1f6feb; color: #ffffff; font-weight: 600; font-size: 14px; border-radius: 6px; padding: 8px 18px; text-decoration: none; }
+  .stars { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d0d7de; font-size: 13px; }
+  .stars a.star { display: inline-block; margin: 0 2px; text-decoration: none; font-size: 16px; }
+  .star-btn { display: inline-block; margin: 0 2px; padding: 2px 4px; font-size: 16px; line-height: 1.2;
+              background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+  .star-btn:hover { background: #f6f8fa; border-color: #d0d7de; }
+  .star-btn.selected { background: #fff8c5; border-color: #d4a72c; }
+  .stars-hint { color: #8c959f; font-size: 11px; margin-left: 6px; }
+  .stars-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .stars-status.ok { color: #1a7f37; font-weight: 600; }
+  .stars-status.err { color: #cf222e; font-weight: 600; }
+  .kw-input { width: 100%; max-width: 420px; box-sizing: border-box; font-size: 14px;
+              padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px; }
+  .kw-input:focus { outline: none; border-color: #1f6feb; }
+  .kw-submit { border: none; cursor: pointer; }
+  .kw-submit:disabled { background: #8c959f; cursor: default; }
+  .kw-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .kw-status.ok { color: #1a7f37; font-weight: 600; }
+  .kw-status.err { color: #cf222e; font-weight: 600; }
+  .sp-input { width: 100%; max-width: 420px; box-sizing: border-box; font-size: 14px;
+              padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px;
+              font-family: inherit; resize: vertical; }
+  .sp-input:focus { outline: none; border-color: #1f6feb; }
+  .sp-submit { border: none; cursor: pointer; }
+  .sp-submit:disabled { background: #8c959f; cursor: default; }
+  .sp-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .sp-status.ok { color: #1a7f37; font-weight: 600; }
+  .sp-status.err { color: #cf222e; font-weight: 600; }
+  .footer { color: #8c959f; font-size: 12px; text-align: center; margin-top: 32px; }
+  a { color: #0969da; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daily Literature Intelligence Report · 2026-11-30</h1>
+    <p class="hello">panyunrui，你好。今日为你筛选出 15 篇论文：点击卡片"详情"展开作者、摘要与推荐理由；卡片底部可直接进行重要性反馈（点击即记录，无需跳转）。</p>
+<div class="overview">过去 3 天全库新增 838 篇 · 命中您的关键词 316 篇 · 本次推送 15 篇（必读 0 · 重要 5 · 参考 10）</div>
+
+    <h2>今日论文（15 篇）</h2>
+    <p class="section-sub">按推荐排序 · 详情默认折叠，点击展开</p>
+    <h2 class="module-head">细胞与空间生物学</h2>
+    <div class="card">
+      <div class="card-head">Rank 1 <span class="badge cat-important">Important</span> · 73 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43104101/">Mechanism-grounded RNA velocity: from kinetic models to deep learning and foundation models.</a></div>
+      <div class="card-title-zh">基于机制的RNA速率分析：从动力学模型到深度学习与基础模型</div>
+      <div class="news">针对RNA速度推断因动力学假设简化等导致的稳健性不足，该综述系统比较了从动力学模型到深度学习的主流计算策略，提出整合基因调控网络、发育轨迹约束与单细胞基础模型的机制驱动框架，有望提升转录组动态分析的准确性与生物学可解释性。</div>
+      <div class="meta">Nature methods · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Li Yawei, Wu Xin, Luo Yuan</div>
+<div class="meta">DOI: 10.1038/s41592-026-03387-1</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43104101/">https://pubmed.ncbi.nlm.nih.gov/43104101/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>系统综述RNA速度推断方法，直接契合用户常用的单细胞转录组测序和多组学研究方法。</div>
+<div class="abstract"><span class="abs-label">背景</span>单细胞RNA测序（scRNA-seq）能够以空前分辨率解析细胞状态，但仅能捕捉静态快照。RNA速率（RNA velocity）通过利用剪接和未剪接mRNA估计基因表达的瞬时变化率，从而揭示细胞转录动力学的方向。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>自RNA速率方法问世以来，研究者们已发展了多种计算框架，包括确定性常微分方程模型、概率模型以及基于深度学习的方法。近期发展进一步整合基因调控知识、发育轨迹约束、空间背景信息以及新兴的单细胞基础模型。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>目前RNA速率推断仍面临挑战，包括简化的动力学假设、对基因调控网络考虑不足以及发育轨迹约束整合不充分。基于机制的RNA速率方法通过整合多维度生物学信息，有望提升推断的准确性、稳健性和生物学可解释性。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些进展将拓展RNA速率在解析复杂组织疾病机制中的应用价值，为理解细胞命运决定和疾病发生发展提供更强大的分析工具。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18229&amp;v=1&amp;s=8a5f29d3eeffefaa" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18229&amp;v=2&amp;s=5e01772ed87512b3" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18229&amp;v=3&amp;s=0ca03b48a82c7af0" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18229&amp;v=4&amp;s=e572111e1b8a9c04" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18229&amp;v=5&amp;s=e9b8d1c3b223d06c" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 2 <span class="badge cat-important">Important</span> · 64 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43104810/">Host-Parasite Interactions of an Avian Blood Parasite Elucidated by Single-Cell Transcriptomics.</a></div>
+      <div class="card-title-zh">单细胞转录组学揭示禽类血液寄生虫的宿主-寄生虫互作</div>
+      <div class="news">为揭示非模式鸟类寄生虫与宿主的精细互作机制，研究者利用单细胞转录组学分析不同感染强度下的宿主血液，发现寄生虫通过免疫抑制而非拮抗作用操纵宿主免疫反应，且免疫细胞转录组反应与感染负荷解耦，为鸟类宿主-寄生虫协同进化研究提供了重要细胞类型特异性参考。</div>
+      <div class="meta">Molecular ecology · 2026-12-01</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Rapp Tim Maximilian, Lautwein Tobias, Peuß Robert, Kurtz Joachim, Krüger Oliver, Chakarov Nayden</div>
+<div class="meta">DOI: 10.1111/mec.70682</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43104810/">https://pubmed.ncbi.nlm.nih.gov/43104810/</a></div>
+<div class="meta">Keywords: Leucocytozoon、Plasmodium、avian malaria、host response、host–parasite interaction、immunosuppression、scRNA‐seq、transcriptomics</div>
+<div class="reason"><span class="abs-label">推荐理由</span>单细胞转录组技术解析鸟类宿主-寄生虫互作，与用户单细胞多组学方法及鸟类关注高度契合，为跨物种免疫研究提供新范式。</div>
+<div class="abstract"><span class="abs-label">背景</span>寄生虫与宿主之间存在精密的细胞和分子互作，但此前仅少数模式系统对此有深入研究。近期方法学进展使得对非模式寄生虫及其宿主的深入探索成为可能。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者对一只长寿鸟类宿主感染高、低两种强度的疟原虫相关寄生虫后的血液样本进行了单细胞RNA测序。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究鉴定了与寄生虫免疫逃逸及潜在操控禽类宿主免疫反应相关的多种转录组响应；免疫细胞的转录组响应与感染负荷解耦，提示致病性较低；免疫细胞群体变化显示适应性免疫激活程度低，如淋巴细胞的克隆扩增不明显。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究提示寄生虫可能通过免疫抑制降低毒力，从而促进宿主-寄生虫的协同适应；鉴定出的细胞类型特异性标志物为理解塑造鸟类宿主免疫力的进化力量提供了重要参考。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18234&amp;v=1&amp;s=4050102992ebc7a0" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18234&amp;v=2&amp;s=fc59c365ba73e723" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18234&amp;v=3&amp;s=6435c5c7bbe6ecd4" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18234&amp;v=4&amp;s=9f95966bbf586957" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18234&amp;v=5&amp;s=999652cfef493d7e" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 3 <span class="badge cat-important">Important</span> · 62 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43106157/">A precision acetate-producing probiotic alters brain metabolism, reduces neuroinflammation, and modifies brain gene expression in pre-symptomatic APOE4 mice.</a></div>
+      <div class="card-title-zh">一种精准产乙酸益生菌可改变症状前APOE4小鼠的脑代谢、减轻神经炎症并调控脑基因表达</div>
+      <div class="news">针对APOE4携带者早期脑代谢障碍与产乙酸菌减少的问题，研究者利用产乙酸双歧杆菌进行症状前精准干预，发现该益生菌可重塑脑代谢组、减轻神经炎症并调节海马与前额叶皮层的神经元基因表达，为无症状期降低阿尔茨海默病风险提供了微生物组干预新策略。</div>
+      <div class="meta">Gut microbes · 2026-11-28</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Aware Chetan, Rezek Marcela, Kurdi Sara, Bresette Nathan, Woods Carter, Dwivedi Alok Kumar, Govindarajan Maalavika, Ivanich Kira, Ericsson Aaron C, Coman Daniel, Hyder Fahmeed, Sanganahalli Basavaraju G, Wan Caixia, Lin Ai-Ling</div>
+<div class="meta">DOI: 10.1080/19490976.2026.2770281</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43106157/">https://pubmed.ncbi.nlm.nih.gov/43106157/</a></div>
+<div class="meta">Keywords: APOE4、Precision probiotics、acetate、alzheimer&#x27;s disease、astrocyte metabolism、gut–brain axis、metabolomics、spatial single-cell transcriptomics</div>
+<div class="reason"><span class="abs-label">推荐理由</span>直接关联gut-brain axis与microbiota-gut-brain axis核心兴趣，揭示产乙酸益生菌通过肠-脑轴改善APOE4小鼠脑代谢和神经炎症，为微生物干预AD提供精准靶点。</div>
+<div class="abstract"><span class="abs-label">背景</span>载脂蛋白E4（APOE4)等位基因是晚发性阿尔茨海默病(AD)最强的遗传风险因素，与早期脑代谢功能障碍及肠道微生物失调（尤其是产乙酸菌的耗竭）相关。APOE4携带者在出现显著认知症状前即存在脑代谢异常，但针对这一阶段的干预策略尚待探索。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究首先比较了7-8月龄APOE4与APOE3小鼠的脑代谢差异，随后从3月龄（脑代谢缺陷出现前）开始对APOE4小鼠进行干预，使用产乙酸菌株Bifidobacterium animalis subsp. lactis ATCC 27536进行精准益生菌补充，并通过代谢组学、神经免疫学及空间转录组学等方法评估其对脑代谢和神经炎症的影响。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现APOE4小鼠（尤其是雌性）存在乙酸利用减少和星形胶质细胞氧化代谢降低；益生菌补充可增加B. animalis及其他碳水化合物发酵类群的丰度，改变脑代谢物谱（以三羧酸循环相关变化为主，雌性尤为明显），降低小胶质细胞反应性，并在海马和前额叶皮层回路中引起兴奋性和抑制性神经元的转录变化。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究识别出早期星形胶质细胞代谢功能障碍是APOE4的特征性标志，证明精准益生菌可调节宿主代谢和神经免疫稳态，为APOE4携带者无症状期的干预提供了新思路。研究强调肠道来源的乙酸通路是潜在作用机制，支持通过精准微生物组干预保护脑代谢脆弱性、降低AD风险。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18341&amp;v=1&amp;s=5be3a8d89fddacf9" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18341&amp;v=2&amp;s=62d7ba8c265df985" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18341&amp;v=3&amp;s=1a72694c4c9604e4" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18341&amp;v=4&amp;s=b3c14deea70db634" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18341&amp;v=5&amp;s=e8f9dd2f5f51042d" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 4 <span class="badge cat-important">Important</span> · 62 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43103621/">Microglial heterogeneity in neuroinflammatory diseases: molecular pathways and emergings therapeutic targets.</a></div>
+      <div class="card-title-zh">神经炎症性疾病中小胶质细胞异质性：分子通路与治疗新靶点</div>
+      <div class="news">为突破广谱抗炎治疗神经炎症疾病的局限，作者系统综述单细胞转录组学与空间分析技术，揭示小胶质细胞存在动态、疾病特异性的连续状态谱，其表型由TREM2-APOE信号、NLRP3炎症小体及免疫代谢重编程等通路精密调控，为精准调控小胶质细胞功能的治疗策略转型提供关键理论依据。</div>
+      <div class="meta">Neuroscience · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Zakryś Katarzyna, Główka Alicja, Pagidela Bhavana, Formanowicz Dorota</div>
+<div class="meta">DOI: 10.1016/j.neuroscience.2026.11.047</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43103621/">https://pubmed.ncbi.nlm.nih.gov/43103621/</a></div>
+<div class="meta">Keywords: Immunometabolism、Microglia、NLRP3、Neurodegeneration、Neuroinflammation、TREM2</div>
+<div class="reason"><span class="abs-label">推荐理由</span>系统综述小胶质细胞异质性与神经炎症分子机制，精准覆盖用户关注的AD/PD、神经炎症及单细胞多组学研究方向。</div>
+<div class="abstract"><span class="abs-label">背景</span>神经炎症是阿尔茨海默病（AD）、帕金森病（PD）和多发性硬化（MS）等主要神经退行性疾病的标志，其中持续的免疫激活导致神经元功能障碍和疾病进展。小胶质细胞作为中枢神经系统的固有免疫细胞，在免疫监视、突触重塑和组织稳态中发挥核心作用。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本综述基于单细胞转录组学、空间图谱分析和功能分析等最新技术进展，系统梳理了小胶质细胞异质性的研究现状，重点关注调控小胶质细胞激活状态的分子机制，包括TREM2-APOE信号通路、NLRP3炎症小体激活、代谢重编程、氧化应激、铁代谢和自噬等分子与免疫代谢通路。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究揭示了小胶质细胞动态且疾病特异性的状态谱系，挑战了传统的M1/M2极化范式；发现了多种新兴表型，包括疾病相关小胶质细胞（DAM）、神经退行性小胶质细胞（MGnD）和脂滴积聚小胶质细胞（LDAM）等，凸显了小胶质细胞在健康和疾病中的显著可塑性。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>当前证据支持从广泛抗炎干预向精准调控小胶质细胞功能转变；深入理解小胶质细胞可塑性和免疫代谢调控有助于开发保留有益小胶质细胞活性、同时限制慢性神经炎症损伤的疾病修饰疗法，包括药理学干预、单克隆抗体、基因疗法、纳米技术递送系统和细胞疗法等新兴治疗策略。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18351&amp;v=1&amp;s=b1506a762e347c96" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18351&amp;v=2&amp;s=b3595cea366b0f53" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18351&amp;v=3&amp;s=e29ac9ec3100a4c3" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18351&amp;v=4&amp;s=c2df0156c0771caa" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18351&amp;v=5&amp;s=4b2d7cd4ba4d8e4e" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 11 <span class="badge cat-reference">Reference</span> · 51 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43099024/">Tree shrew more closely recapitulates primate spermatogenesis than the mouse in cross-species single-cell transcriptomic analyses.</a></div>
+      <div class="card-title-zh">跨物种单细胞转录组分析显示树鼩比小鼠更接近灵长类精子发生过程</div>
+      <div class="news">由于小鼠精子发生基因存在缺失或分化而难以模拟人类、灵长类模型又受伦理限制，作者整合组织学与单核RNA测序数据跨物种比较发现，树鼩晚期精子细胞的转录组景观更接近灵长类而非小鼠，且二者共享小鼠缺乏的核心基因模块，为男性不育研究提供了新的替代模型。</div>
+      <div class="meta">Nature communications · 2026-10-29</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Lin Hui-Juan, Kang Wei-Bo, Xie Lan-Ping, Hu Shuaitao, Li Yu, Bi Rui, Yao Yong-Gang, Zheng Ping</div>
+<div class="meta">DOI: 10.1038/s41467-026-77781-w</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43099024/">https://pubmed.ncbi.nlm.nih.gov/43099024/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>采用单细胞转录组跨物种比较树鼩与灵长类精子发生，方法学与用户常用单细胞RNA测序技术高度契合。</div>
+<div class="abstract"><span class="abs-label">背景</span>精子发生的快速进化限制了小鼠模型在研究人类精子发生中的实用性，因为部分基因在小鼠中缺失或存在差异。灵长类模型面临实践和伦理限制，而树鼩与灵长类亲缘关系近且适合实验室研究。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>整合人、恒河猴、小鼠和树鼩睾丸的组织学及单细胞核RNA测序（single-nucleus RNA sequencing）数据，评估树鼩作为人类精子发生模型的适用性。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>树鼩精子发生细胞，特别是晚期精子细胞（spermatids）的转录组景观更接近灵长类而非小鼠。保守性和富集分析鉴定出两个在人、恒河猴和树鼩中共享但在小鼠中不同的核心基因模块。基因表达轨迹在树鼩与灵长类之间也呈一致性，包括那些没有小鼠直系同源基因（orthologs）的基因。免疫染色和RNA-FISH验证了代表性表达模式。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些发现明确了树鼩可在何种情况下补充现有的人类精子发生和男性不育模型。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18347&amp;v=1&amp;s=487b61f93f2fd8ee" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18347&amp;v=2&amp;s=55aefa425596ad75" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18347&amp;v=3&amp;s=a19a03798c543890" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18347&amp;v=4&amp;s=c99ed7d717478237" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18347&amp;v=5&amp;s=a2375452062e7980" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <h2 class="module-head">动物适应与生理</h2>
+    <div class="card">
+      <div class="card-head">Rank 6 <span class="badge cat-reference">Reference</span> · 58 分</div>
+      <div class="card-title"><span class="badge cat-module">极端环境适应</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43102910/">An epithelium-intrinsic zinc sensor maintains gut homeostasis by regulating Paneth and tuft cell differentiation.</a></div>
+      <div class="card-title-zh">上皮细胞内源性锌感受器通过调控潘氏细胞和簇细胞分化维持肠道稳态</div>
+      <div class="news">为解析上皮锌感知如何调控肠道屏障稳态，作者通过肠上皮特异性删除锌敏感主调控因子MTF1并结合谱系示踪技术，发现MTF1依赖的锌稳态以细胞内在方式特异性调控潘氏细胞和簇细胞的分化而非谱系维持，揭示了锌信号在肠道免疫稳态中的关键作用。</div>
+      <div class="meta">Science immunology · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Yunker Rebecca, Han Geongoo, Vasquez Jorhenis, Baldaro Kellie, Zhang Li, Lee Sanghyun, Vaishnava Shipra</div>
+<div class="meta">DOI: 10.1126/sciimmunol.adv8839</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43102910/">https://pubmed.ncbi.nlm.nih.gov/43102910/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>揭示锌稳态调控肠道上皮细胞分化机制，与用户关注的肠道微生物组、神经炎症及肠道-脑轴研究密切相关。</div>
+<div class="abstract"><span class="abs-label">背景</span>锌（Zn）是细胞增殖、分化和凋亡所必需的微量营养素，但上皮细胞如何感知锌以调控不断更新的肠道屏障尚不清楚。金属反应元件结合转录因子-1（MTF1）是细胞内金属稳态的锌敏感性主调控因子。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者通过特异性删除肠上皮细胞中的MTF1（MTF1ΔIEC）来破坏锌稳态，并利用细胞类型特异性及可诱导的MTF1删除结合谱系示踪技术，以及构建MTF1ΔIEC小鼠来源的类器官进行体外研究。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>MTF1ΔIEC小鼠表现出金属稳态改变、对膳食锌敏感性增高以及炎症反应增强。MTF1的缺失导致潘氏细胞（Paneth cell）和簇细胞（tuft cell）谱系耗竭，削弱了上皮对共生菌和致病菌的防御能力。MTF1依赖的锌稳态是细胞分化所必需的，而非谱系持续存在所必需。类器官实验证实MTF1缺失以锌依赖性方式增加增殖并减少簇细胞和潘氏细胞。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了锌感知在维持肠道免疫稳态中的关键作用，阐明了MTF1介导的锌稳态通过调控潘氏细胞和簇细胞分化来保护肠道上皮屏障的分子机制，为理解肠道屏障功能及相关疾病提供了新视角。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18371&amp;v=1&amp;s=91b3bb7e28b674f6" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18371&amp;v=2&amp;s=c0a960561db9900f" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18371&amp;v=3&amp;s=397164e20e2c2eed" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18371&amp;v=4&amp;s=f350f8c315ce9b50" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18371&amp;v=5&amp;s=db386d048c600fce" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <h2 class="module-head">其他</h2>
+    <div class="card">
+      <div class="card-head">Rank 5 <span class="badge cat-important">Important</span> · 61 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43102909/">ACOD1 counteracts inflammatory programming in intestinal monocyte-derived cells during inflammatory bowel disease.</a></div>
+      <div class="card-title-zh">ACOD1在炎症性肠病期间拮抗肠道单核细胞衍生细胞的炎症编程</div>
+      <div class="news">为揭示炎症性肠病中肠道单核细胞来源细胞的异质性及调控机制，作者通过鉴定疾病中扩增的特定细胞群体，发现IFN-γ受体信号诱导ACOD1作为内在制动因子限制单核细胞过度炎症反应，为理解肠道免疫稳态调控提供新视角。</div>
+      <div class="meta">Science immunology · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Jones Gareth-Rhys, Drury Broc, Alegbe Tobi, Harris Bradley T, Krzak Monika, Thompson Elizabeth, Hegarty Lizi M, Benson Sam, Rogatti Sebastian, Iliakis Chrysante S, Maier Paul, Bejarano David A, Whelan Robert J, Cartlidge Peter, Schlitzer Andreas, Anderson C J, Raine Tim, Byrne Adam J, Anderson Carl A, Ho Gwo-Tzer, Bain Calum C</div>
+<div class="meta">DOI: 10.1126/sciimmunol.aec6061</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43102909/">https://pubmed.ncbi.nlm.nih.gov/43102909/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>发现ACOD1调控肠道单核细胞炎症程序，为理解肠道免疫稳态及微生物-肠-脑轴中的神经炎症机制提供新视角。</div>
+<div class="abstract"><span class="abs-label">背景</span>单核细胞（monocytes）不仅在健康状态下补充肠道巨噬细胞，还会在炎症性肠病（IBD）等疾病中积聚。肠道单核细胞衍生细胞的异质性及其在不同情境下的分子调控通路尚不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者鉴定了IBD患者中扩增的特定单核细胞衍生细胞群，分析其标志物表达特征；通过细胞内在干扰素-γ受体信号通路研究调控程序的诱导机制；利用Acod1基因敲除小鼠模型验证ACOD1的功能。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现CD319、CD274和CCRL2标志的特定单核细胞衍生细胞群在IBD中扩增，富含IBD易感基因并表现出过度炎症行为；该群体同时诱导了包括乌头酸脱羧酶1（aconitate decarboxylase 1, ACOD1）在内的调控特征；ACOD1通过细胞内在IFN-γ受体信号在发炎肠道局部诱导表达，抑制炎症行为；Acod1缺失导致小鼠单核细胞促炎反应增强，结肠炎易感性增加。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了IFN-γ诱导单核细胞衍生细胞同时启动促炎和调控程序，ACOD1作为内在制动因子防止过度炎症反应，为IBD治疗提供了潜在的分子靶点。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18372&amp;v=1&amp;s=85518b2f689f4f05" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18372&amp;v=2&amp;s=db3712d4c8278b9b" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18372&amp;v=3&amp;s=2762f1cc068733c6" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18372&amp;v=4&amp;s=3297276c4ff49299" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18372&amp;v=5&amp;s=904554119ec3e6f4" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 7 <span class="badge cat-reference">Reference</span> · 57 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43098435/">Neuronal mutant huntingtin dysregulates the microbiota-gut-brain axis leading to intestinal dysplasia and metabolic collapse.</a></div>
+      <div class="card-title-zh">神经元突变型亨廷顿蛋白通过扰乱微生物-肠-脑轴导致肠道发育不良和代谢崩溃</div>
+      <div class="news">为厘清亨廷顿病中肠道症状是中枢毒性的被动后果还是主动驱动因素，作者利用果蝇神经特异性表达突变亨廷蛋白模型，发现中枢神经蛋白毒性通过神经源性分子中继触发非细胞自主性反应，导致区域性肠道病理、菌群失调及系统性代谢崩溃，而调控肠道菌群比例可显著延长模型寿命，为肠-脑轴参与神经退行性疾病进展提供了新证据。</div>
+      <div class="meta">Neurobiology of disease · 2026-11-26</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Speranza Jasmine, Cuthbertson Leah, Ketley Julian, Giorgini Flaviano</div>
+<div class="meta">DOI: 10.1016/j.nbd.2026.107697</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43098435/">https://pubmed.ncbi.nlm.nih.gov/43098435/</a></div>
+<div class="meta">Keywords: Fecal microbiota transplantation、Gut microbiota、Gut physiology、Huntington&#x27;s disease、Neurodegeneration</div>
+<div class="reason"><span class="abs-label">推荐理由</span>直接聚焦微生物-肠-脑轴在亨廷顿病中的作用机制，揭示神经退行性疾病中肠道菌群失调与系统性代谢崩溃的因果关系，完美契合用户核心研究兴趣。</div>
+<div class="abstract"><span class="abs-label">背景</span>亨廷顿病（HD）是一种以进行性神经退行性变和全身生理功能衰退为特征的限制生命的疾病。临床证据表明HD患者存在胃肠道（GI）功能障碍，且肠道微生物组（GM）在HD中发挥新兴作用，但这些外周症状是中枢蛋白毒性的远端后果还是疾病进展的主动驱动因素尚不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究利用在神经系统中表达突变型亨廷蛋白片段（mHTT）的黑腹果蝇（Drosophila melanogaster），检测神经元退行性变对肠-脑-微生物轴的非细胞自主性效应；并通过体内肠道表型分析、脑和肠道组织转录组分析，以及开发新型同居式粪便微生物群移植（FMT）方案来评估微生物群变化的功能影响。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>全神经元mHTT表达导致严重的早发性肠道病理，包括通透性增加、转运时间延长和显著体重减轻；伴随区域性肠道结构破坏，如前中肠肠道干细胞过度增殖、内分泌细胞耗竭和后中肠形态计量学扩张。转录组分析发现与保守发育信号通路失调、激素失衡、广泛代谢重编程和免疫应答改变相关的全身稳态崩溃。mHTT表达还促进了以乳杆菌科（Lactobacillaceae）和醋杆菌科（Acetobacteraceae）富集为特征的肠道菌群失调，而通过FMT调节醋杆菌/乳杆菌比值可显著延长mHTT果蝇的寿命和中位生存期。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究证实中枢神经系统定位的蛋白毒性可触发非细胞自主性的神经源性分子级联反应，驱动全身性崩溃，表明胃肠道是参与HD进展的关键、区域敏感性感应器官，为HD治疗提供了潜在的微生物组干预靶点。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18360&amp;v=1&amp;s=5cd8f225f86618f9" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18360&amp;v=2&amp;s=86f14cf4f23cf08b" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18360&amp;v=3&amp;s=1ec1924a42ff3bc4" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18360&amp;v=4&amp;s=1bfdeed970716a7a" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18360&amp;v=5&amp;s=c59b005e3af5df3b" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 8 <span class="badge cat-reference">Reference</span> · 54 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.11.26.769213">The degree of Amyloid β pathology determines the impact of autophagy deficiency</a></div>
+      <div class="card-title-zh">Aβ病理程度决定自噬缺乏的影响</div>
+      <div class="news">为厘清自噬缺陷如何影响阿尔茨海默病进程，作者利用神经元特异性Atg7敲除与App敲入小鼠杂交模型，发现自噬缺陷虽减少细胞外Aβ斑块负荷，但Aβ病理严重程度决定其最终后果，较轻病理可通过改善细胞运输等机制抵消多种有害影响，揭示自噬调控作为阿尔茨海默病治疗靶点具有病理依赖性。</div>
+      <div class="meta">bioRxiv · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Jiang R., Johansson L., Tambaro S., Isla A. G., Sackmann V., Dunca D.-D., Guo Y., Roos T., Haytural H., Widgren A., Shimozawa M., Chu F., Arroyo Garcia L. E., Balleza-Tapia H., Sekiguchi M., Matsuba Y., Saito T., Sado T. C., Bergquist J., Fisahn A., Gouras G. K., Hallbeck M., Nilsson P.</div>
+<div class="meta">DOI: 10.64898/2026.11.26.769213</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.11.26.769213">https://www.biorxiv.org/content/10.64898/2026.11.26.769213</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>揭示自噬缺陷与Aβ病理的剂量依赖性关系，为阿尔茨海默病治疗靶点提供情境化依据，契合用户淀粉样蛋白研究焦点。</div>
+<div class="abstract"><span class="abs-label">背景</span>阿尔茨海默病（AD）以淀粉样蛋白β（Aβ）沉积、tau蛋白聚集和蛋白质稳态受损（包括自噬功能障碍）为特征。然而，自噬缺乏如何影响Aβ病理和疾病进展仍不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者将兴奋性神经元特异性Atg7敲除小鼠与App敲入小鼠（AppNL-F/NL-F和AppNL-G-F/NL-G-F）杂交，评估了Aβ病理、细胞外囊泡（EV）释放、认知功能、γ振荡活动、细胞死亡、脑萎缩和蛋白质组学变化。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>自噬缺乏减少了细胞外Aβ斑块负荷，尽管含Aβ的EV释放增加。值得注意的是，Arctic-Aβ病理与自噬缺乏联合损害了γ振荡活动、行为和记忆，激活了细胞死亡信号并缩短了寿命。CA1区蛋白质组学鉴定出一种在Atg7缺失后显著增加的电压门控钾通道亚基。较轻微的Aβ病理反而抵消了多种有害效应，可能通过改善细胞运输和减少蛋白质翻译实现。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些发现揭示了自噬调控Aβ代谢，且Aβ病理严重程度决定了自噬缺乏的后果，强调自噬调节是AD中情境依赖性的治疗靶点。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18358&amp;v=1&amp;s=31509280340d77c1" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18358&amp;v=2&amp;s=1a2c3f2c20c55c4c" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18358&amp;v=3&amp;s=a9716fe4cf3047ef" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18358&amp;v=4&amp;s=7e0d3a4e775eb485" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18358&amp;v=5&amp;s=5ad764e5b9ccb993" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 9 <span class="badge cat-reference">Reference</span> · 53 分</div>
+      <div class="card-title"><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43101688/">Immune cells and inflammation as mechanisms underlying cognitive dysfunction and Alzheimer&#x27;s disease-related dementia.</a></div>
+      <div class="card-title-zh">免疫细胞与炎症作为认知功能障碍和阿尔茨海默病相关痴呆的机制</div>
+      <div class="news">针对阿尔茨海默病及相关痴呆症治疗手段有限且抗淀粉样蛋白抗体临床获益不足的问题，作者系统综述了神经炎症与免疫失调在疾病中的作用，发现外周免疫细胞浸润、小胶质细胞活化、星形胶质细胞反应性及血脑屏障功能障碍等神经免疫机制可作为独立于淀粉样蛋白的疾病修饰治疗靶点，为开发神经免疫和神经血管方向的干预策略提供了新思路。</div>
+      <div class="meta">Frontiers in aging neuroscience · 2026-11-04</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Gowru Srivani, Fasina Opeyemi Babatunde, Sunusi Usman, Singh Asem Surindro, Hyacinth Hyacinth Idu, Gbotosho Oluwabukola Temitope</div>
+<div class="meta">DOI: 10.3389/fnagi.2026.1903756</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43101688/">https://pubmed.ncbi.nlm.nih.gov/43101688/</a></div>
+<div class="meta">Keywords: Alzheimer’s disease and related dementia (ADRD)、blood-brain barrier dysfunction、cerebral small vessel disease (CSVD)、cerebrovascular dysfunction、cognitive dyfunctions、immune cells、neuroinflammation</div>
+<div class="reason"><span class="abs-label">推荐理由</span>聚焦阿尔茨海默病神经炎症机制，系统阐述小胶质细胞、星形胶质细胞及血脑屏障在AD中的作用，与用户neuroinflammation和neurodegeneration研究方向高度契合。</div>
+<div class="abstract"><span class="abs-label">背景</span>阿尔茨海默病相关痴呆（ADRD）是全球最常见的痴呆病因，目前治疗手段有限。近期抗淀粉样蛋白单克隆抗体的临床效果有限，促使研究转向淀粉样蛋白积累以外的疾病修饰策略。神经炎症和免疫失调已成为ADRD发病的关键 contributors。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本综述考察了可能独立或协同作用于已确立ADRD危险因素的分子和细胞机制，包括外周免疫细胞信号传导与中枢神经系统（CNS）浸润、神经血管功能障碍、小胶质细胞活化、星形胶质细胞反应性以及血脑屏障（BBB）通透性增加。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现，中枢神经系统驻留免疫细胞（如小胶质细胞和星形胶质细胞）以及外周免疫细胞通过持续的炎症信号传导、改变的免疫监视和病理蛋白清除受损来驱动疾病发生和进展。神经血管单位功能障碍（包括血脑屏障破坏和血管炎症）进一步加剧免疫细胞浸润、促进神经炎症级联反应并加速神经元损伤。多种炎症细胞因子和信号通路（包括IL-1β、IL-6和NLRP3）代表潜在的可修饰治疗靶点。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>阐明这些相互关联的通路有助于推进对ADRD病理生理学的理解，并支持在大量淀粉样蛋白积累之前开发神经免疫和神经血管疾病修饰疗法。尽管FDA批准的IL-6和IL-1抑制剂可用于ADRD的 repurposing，但其在复杂的中枢神经系统和全身过程中的参与可能限制其应用。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18340&amp;v=1&amp;s=ff38e0a1fc4af7f4" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18340&amp;v=2&amp;s=b5f61744337a2c71" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18340&amp;v=3&amp;s=5847949a3b6ce831" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18340&amp;v=4&amp;s=0fc615251bc26a5c" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18340&amp;v=5&amp;s=96bd0c91a3116bb8" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 10 <span class="badge cat-reference">Reference</span> · 52 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.11.23.768482">PICALM deficiency exacerbates amyloid pathology in murine and nematode Alzheimers disease models</a></div>
+      <div class="card-title-zh">PICALM缺失加剧小鼠和线虫阿尔茨海默病模型中的淀粉样病理</div>
+      <div class="news">为明确神经元中CALM蛋白调控阿尔茨海默病病理的机制，作者利用神经元特异性CALM缺失的AD小鼠和线虫模型，发现CALM通过ANTH结构域的分子伴侣样活性抑制Aβ聚集，并通过调控VAMP8周转促进自噬-溶酶体途径清除聚集蛋白，揭示了神经元CALM在AD中的神经保护机制。</div>
+      <div class="meta">bioRxiv · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Tehran D. A., Kochlamazashvili G., Gallrein C., Sleiman M., Mariscal S. A., Shergill J. K., Gharat K., Konkel K., Ruwolt M., Stephanowitz H., Wu M., Bahnik C., Löwe D., Carai G., Liu F., Kirstein J., Haucke V., Maritzen T.</div>
+<div class="meta">DOI: 10.64898/2026.11.23.768482</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.11.23.768482">https://www.biorxiv.org/content/10.64898/2026.11.23.768482</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>揭示PICALM/CALM在神经元中通过自噬-溶酶体途径抑制Aβ聚集的新机制，拓展了AD遗传风险因子的功能认知，与用户amyloid和neurodegeneration研究兴趣紧密相关。</div>
+<div class="abstract"><span class="abs-label">背景</span>阿尔茨海默病（Alzheimer&#x27;s disease, AD）是一种以淀粉样β-肽（Aβ）斑块沉积为特征的渐进性年龄相关神经退行性疾病，影响全球超过3500万人。PICALM基因是高度验证的AD风险因子，其编码的内吞衔接蛋白CALM对内皮细胞Aβ清除和小胶质细胞Aβ吞噬至关重要，但神经元表达的CALM如何调控AD发病机制尚存在争议。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究利用AD小鼠模型、表达荧光标记Aβ的秀丽隐杆线虫（C. elegans）模型，结合体外实验，通过基因敲除和神经元特异性过表达等手段，探究CALM在AD中的作用机制。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现，神经元CALM缺失加速Aβ斑块形成并损害神经传递；CALM缺失导致内溶酶体SNARE蛋白VAMP8表面水平升高，提示CALM通过自噬/溶酶体途径促进聚集蛋白周转；线虫中CALM缺失促进Aβ聚集，而神经元特异性过表达CALM减少Aβ聚集；CALM的ANTH结构域具有类似分子伴侣的活性，可在体外抑制Aβ聚集。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了神经元CALM通过抑制Aβ聚集和维护内溶酶体SNARE转运来对抗AD进展的保护性作用，为理解PICALM作为AD风险基因的分子机制提供了新见解，并为AD治疗策略开发提供了潜在靶点。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18343&amp;v=1&amp;s=2bcab757a71bf873" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18343&amp;v=2&amp;s=139b7a84fdcdb78e" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18343&amp;v=3&amp;s=c60d7a632d62eeb6" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18343&amp;v=4&amp;s=af8ba7c0eb626b44" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18343&amp;v=5&amp;s=432c88452d085153" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 12 <span class="badge cat-reference">Reference</span> · 50 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.11.25.769060">Human lipidomics guides brain-inspired lipoprotein particle approach to ameliorate Alzheimer&#x27;s disease pathology</a></div>
+      <div class="card-title-zh">人类脂质组学指导的脑启发型脂蛋白颗粒策略用于改善阿尔茨海默病病理</div>
+      <div class="news">为阐明阿尔茨海默病脂质失调机制，作者基于人类及人源化APOE小鼠的脑脊液脂质组学特征，设计出脑启发型重组脂蛋白纳米颗粒，发现该颗粒可促进胆固醇外排、减少脂质积累并增强淀粉样蛋白清除，从而改善认知功能。</div>
+      <div class="meta">bioRxiv · 2026-11-27</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Pinals R. L., Koh Y., Ke Z., Tuyeras A., Lozano Cruz C. F., Gajarski I., Burman A., Yang C.-Y., Ngo A., Choy L. B., Weiss J., Balachundhar P., Leible D., Hurt R., Choi A., Chen I., Kang E., von Maydell D., Akay L., Rodrigues-Amorim D., McNamara E., Galani K., Cameron J., Liang F., Deik A. A. A., Pierce K., Yun D., Bennett D. A., Clish C. B., Tsai L.-H.</div>
+<div class="meta">DOI: 10.64898/2026.11.25.769060</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.11.25.769060">https://www.biorxiv.org/content/10.64898/2026.11.25.769060</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>整合人源脂质组学与APOE4风险机制，创新性地工程化脑源脂蛋白颗粒改善AD病理，为脂质代谢紊乱与神经退行性疾病的交叉研究提供新策略。</div>
+<div class="abstract"><span class="abs-label">背景</span>APOE编码大脑中主要的脂质转运蛋白，脂质失调越来越多地被牵涉到阿尔茨海默病（AD）的发病机制中。APOE4等位基因、高龄和女性性别是晚发性AD的主要危险因素，但这些危险因素如何相互作用以重塑大脑中的脂质组成和转运尚不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者对AD患者和非AD个体的脑、脑脊液（CSF）和血液进行了脂质组学分析，同时分析了表达人源化APOE的小鼠。基于这些发现，研究者设计了脑启发型重组脂蛋白颗粒（rLPs），并在体外用人诱导多能干细胞来源的APOE4星形胶质细胞以及在体AD小鼠模型（5xFAD）中进行了验证。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究鉴定了与AD相关的人脑脂质组学改变，包括高度不饱和脂质的相对耗竭，其中许多变化与APOE4单独相关的情况相似。AD患者CSF中脂蛋白颗粒（LP）相关脂质丰度显著降低；人源化APOE4小鼠相对于APOE3小鼠表现出CSF LP相关脂质丰度的年龄依赖性缺陷。rLPs可在体外促进APOE4星形胶质细胞的胆固醇外流，在AD小鼠模型中减少脂质滴积累、促进β-淀粉样蛋白清除、增强突触完整性并改善认知功能。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究提供了映射阿尔茨海默病风险三联征（APOE4、高龄、女性）脂质组学变化的资源，并证明工程化rLPs能够对抗脑内脂质积累及相关病理和认知缺陷，为AD治疗提供了新的策略。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18344&amp;v=1&amp;s=99ebe30590acd781" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18344&amp;v=2&amp;s=c95f6b01d490c9f1" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18344&amp;v=3&amp;s=49865f3f74cc4264" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18344&amp;v=4&amp;s=e1585b46536bd445" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18344&amp;v=5&amp;s=8150d53efa037aef" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 13 <span class="badge cat-reference">Reference</span> · 50 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43104980/">Peripheral T- and B-cell immune signatures in early Alzheimer&#x27;s disease.</a></div>
+      <div class="card-title-zh">早期阿尔茨海默病中外周T细胞和B细胞免疫特征</div>
+      <div class="news">为明确阿尔茨海默病最早期的外周免疫改变是否可检测，作者利用多参数流式细胞术对生物标志物定义的早期患者进行前瞻性免疫表型分析，发现外周T细胞和B细胞免疫特征与认知主诉者相比无显著差异，提示显性外周免疫激活尚未在该阶段建立，为理解神经免疫在疾病连续体中的时序演变提供了重要依据。</div>
+      <div class="meta">Frontiers in immunology · 2026-11-13</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Cabanero-Navalon Marta Dafne, Díaz-Luna María Mercedes, Boigues Marc, Garcia-Bustos Victor, Balastegui Martín Héctor, Panos-Rubio Hernán, Baquero Miguel, Álvarez-Sánchez Lourdes, Cháfer-Pericás Consuelo</div>
+<div class="meta">DOI: 10.3389/fimmu.2026.2005691</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43104980/">https://pubmed.ncbi.nlm.nih.gov/43104980/</a></div>
+<div class="meta">Keywords: Alzheimer’s disease、Th9-like cells、double-negative T cells、flow cytometry、immunophenotyping、neurodegeneration biomarkers、peripheral adaptive immunity、regulatory T cells</div>
+<div class="reason"><span class="abs-label">推荐理由</span>聚焦阿尔茨海默病早期外周免疫特征，直接关联用户关注的AD、神经炎症及生物标志物研究，但阴性结果限制了新颖性。</div>
+<div class="abstract"><span class="abs-label">背景</span>神经炎症和外周适应性免疫失调被认为与阿尔茨海默病（AD）有关，但外周免疫改变是否能在最早的生物标志物定义阶段被检测到尚不明确。既往多数免疫表型研究纳入的是临床显性痴呆患者，缺乏生物标志物确认。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究开展了一项前瞻性、观察性、单中心研究，纳入认知正常或轻度认知障碍（MMSE&gt;22；CDR 0-0.5）的连续成年受试者。根据脑脊液和血液生物标志物将参与者分为生物标志物定义的AD、其他痴呆（OD）和非退行性认知主诉（NDC）三组。采用多参数流式细胞术进行外周血表面标志物免疫表型分析，鉴定B细胞和T细胞区室，包括调节性T细胞、常规辅助性T细胞、滤泡辅助性T细胞和双阴性T细胞亚群。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>共纳入79名参与者（AD 43例，OD 18例，NDC 18例）。经多重检验校正后，生物标志物定义的AD与NDC之间任何淋巴细胞群体均无显著差异。AD与OD之间存在最清晰但适度的多变量分离，由OD中名义上较高的Th17样调节性T细胞和Th9样细胞频率驱动，但除年龄和性别校正的AD与OD比较中的Th17样调节性T细胞外，其余均未通过校正。AD的双阴性γδ T细胞数量低于NDC，但无统计学意义。包含双阴性T细胞亚群的探索性逻辑模型实现了中等区分度（AUC 0.743），但未进行外部验证。免疫亚群与AD生物标志物之间的相关性较弱；最明显的是Th17样调节性T细胞与脑脊液神经丝轻链的相关性，而非与淀粉样蛋白-β或tau的相关性。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>生物标志物定义的早期AD与NDC之间未检测到外周适应性免疫特征的显著差异，提示在阿尔茨海默病连续谱的最早阶段，明显的外周免疫激活尚未建立。AD与OD之间的探索性差异涉及Th17样调节性T细胞和Th9样细胞，可能反映了活动性神经退行性变中调节性T细胞的可塑性和IL-9轴激活，有待功能验证。这些特征不应被视为早期AD检测的候选生物标志物。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18349&amp;v=1&amp;s=c84eb785f9a0b002" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18349&amp;v=2&amp;s=1f3b19ec17b00e2d" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18349&amp;v=3&amp;s=74d458f35236b4d0" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18349&amp;v=4&amp;s=61e9d0fb04e5ddb7" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18349&amp;v=5&amp;s=d53ad5c4108d4995" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 14 <span class="badge cat-reference">Reference</span> · 50 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43106604/">PSD-95 activity restores TrkB signaling to mitigate cognitive deficits in a mouse model of Alzheimer&#x27;s disease.</a></div>
+      <div class="card-title-zh">PSD-95活性恢复TrkB信号以减轻阿尔茨海默病小鼠模型的认知缺陷</div>
+      <div class="news">针对阿尔茨海默病中BDNF-TrkB信号通路失调导致突触损伤与认知障碍的问题，研究者开发了一种靶向PSD-95的环肽模拟物D-Syn3，发现其通过抑制GSK-3β过度活性，同步减少Aβ产生、Tau病理和神经炎症，从而恢复5xFAD小鼠的突触功能与认知能力。</div>
+      <div class="meta">EMBO molecular medicine · 2026-11-28</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Xu Chen-Yang, Chai Jin-Long, Wang Hui, Shan Hua-Jian, Li Jin-Lu, Liu Yuan-Yuan, Ge Ming-Yu, Cao Jia-Yu, Qu Ming-Hui, Ji Hai-Bo, Zhang Zhi-Qing, Cao Cong, Marshall John, Shi Xin</div>
+<div class="meta">DOI: 10.1038/s44321-026-00563-w</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43106604/">https://pubmed.ncbi.nlm.nih.gov/43106604/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>直接关联阿尔茨海默病、Aβ病理及神经炎症，且涉及小胶质细胞活化机制，高度契合用户神经退行性疾病研究兴趣。</div>
+<div class="abstract"><span class="abs-label">背景</span>在阿尔茨海默病（Alzheimer&#x27;s Disease, AD）中，脑源性神经营养因子（BDNF）-TrkB信号通路失调导致突触丢失和认知功能下降。AD相关的APP突变通过病理性APP-PSD-95关联干扰TrkB信号。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究评估了一种新型神经保护性免疫调节环肽模拟物D-Syn3的治疗潜力，该药物通过结合PSD-95以增强突触处的BDNF信号；在5xFAD小鼠模型中进行研究，并采用蛋白质组学分析。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>D-Syn3改变APP的细胞转运和加工，抑制淀粉样蛋白生成通路，减少Aβ产生和淀粉样斑块数量；D-Syn3阻止TrkB切割，减轻Tau病理进展，降低GSK-3β过度活性，使tau磷酸化正常化，挽救行为缺陷和突触损伤；D-Syn3降低与小胶质细胞炎症相关的CD14和CD44受体表达，显著抑制释放促炎细胞因子的活化小胶质细胞。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>D-Syn3通过降低连接淀粉样蛋白生成与tau异常的GSK-3β过度活性，为AD治疗提供了一种新的多靶点干预策略，同时改善神经炎症、突触功能和认知行为。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18354&amp;v=1&amp;s=a3ac1e825fa24d31" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18354&amp;v=2&amp;s=07751e106cc2ba5e" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18354&amp;v=3&amp;s=d496718a3a9bd6db" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18354&amp;v=4&amp;s=bac4f24e9d4f998e" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18354&amp;v=5&amp;s=3ea998d99045211f" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 15 <span class="badge cat-reference">Reference</span> · 49 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43100962/">Luteolin ameliorates neurological deficits and dopaminergic neuronal damage in MPTP-induced Parkinson&#x27;s disease mice via regulating the AKT/BNIP3 mitophagy signaling axis.</a></div>
+      <div class="card-title-zh">木犀草素通过调控AKT/BNIP3线粒体自噬信号轴改善MPTP诱导的帕金森病小鼠神经功能缺损及多巴胺能神经元损伤</div>
+      <div class="news">针对木犀草素在帕金森病中的分子靶点与调控机制不明的问题，作者整合网络药理学预测与MPTP小鼠模型验证，发现木犀草素通过抗炎、抗氧化应激及激活AKT/BNIP3线粒体自噬信号轴，显著保护多巴胺能神经元并改善运动障碍，为天然黄酮类化合物干预帕金森病提供了分子机制依据。</div>
+      <div class="meta">Frontiers in pharmacology · 2026-11-12</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Ma Jing, Gu Yunchang, Wang Ying, Xi Fuqiang, Hao Jinqi</div>
+<div class="meta">DOI: 10.3389/fphar.2026.1993520</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43100962/">https://pubmed.ncbi.nlm.nih.gov/43100962/</a></div>
+<div class="meta">Keywords: BNIP3、Parkinson’s disease、dopaminergic neurons、luteolin、mitophagy signaling、neuroprotection</div>
+<div class="reason"><span class="abs-label">推荐理由</span>直接聚焦帕金森病多巴胺能神经元损伤与神经保护机制，与用户神经退行性疾病核心研究兴趣高度一致。</div>
+<div class="abstract"><span class="abs-label">背景</span>帕金森病（PD）是一种以黑质致密部（SNpc）多巴胺能神经元丢失为特征的进行性神经退行性疾病。木犀草素是一种天然膳食黄酮类单体，具有神经保护潜力，但其在PD中的分子靶点和调控机制尚需进一步探索。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究采用网络药理学预测木犀草素抗PD的潜在靶点，随后建立亚急性MPTP诱导的PD小鼠模型，以不同剂量木犀草素（20、40、100 mg/kg）进行干预，并以左旋多巴/苄丝肼作为症状性药理对照。系统评估了运动功能、血清生物安全性指标、促炎细胞因子、氧化应激标志物、TH阳性神经元存活率及AKT/BNIP3/LC3通路蛋白表达。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>网络分析确定AKT1为连接木犀草素与PD病理的关键枢纽靶点。体内实验显示，MPTP中毒导致严重运动障碍、SNpc区TH阳性神经元大量丢失（仅剩43.1%）、氧化应激升高及TH、p-AKT/AKT、BNIP3和LC3-II/I表达降低。木犀草素中、高剂量显著减轻氧化应激和中枢炎症，保护TH阳性神经元（高剂量保留93.1%），上调p-AKT/AKT和BNIP3蛋白水平，且肝肾功能血清生化参数均在生理基线范围内。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>木犀草素对MPTP神经毒性具有显著神经保护作用，该作用与其抗炎活性、减轻氧化应激及正向调控AKT/BNIP3线粒体自噬相关信号蛋白密切相关，为PD的防治提供了潜在的天然候选药物。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18357&amp;v=1&amp;s=5f0bde6271cff86b" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18357&amp;v=2&amp;s=c511d02731b5f6ce" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18357&amp;v=3&amp;s=2fc5cf24d2fe7acc" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18357&amp;v=4&amp;s=559d53669bf56c38" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=panyunrui%40genomics.cn&amp;p=18357&amp;v=5&amp;s=a4bb07350c5ad163" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+
+    <h2>今日推荐文献价值总结</h2>
+    <p class="section-sub">趋势分析层 · 今日论文整体反映出的研究方向与技术趋势</p>
+    <div class="summary-box">今日15篇论文主要集中于神经退行性疾病机制与干预策略、单细胞与空间多组学技术、以及肠道-免疫-脑轴调控三大方向。其中阿尔茨海默病相关研究占比最高，涵盖Aβ病理、自噬功能、脂质代谢、神经免疫及突触信号等维度；小胶质细胞异质性、RNA速度算法等单细胞分析方法学亦有涉及。技术层面，单细胞转录组学与空间组学成为解析细胞异质性与组织微环境的核心手段，多组学整合（如转录组-代谢组-脂质组联用）趋势明显；AI与深度学习主要体现于RNA速度计算的方法学综述中，尚未成为主流应用。对研究者而言，该批文献系统呈现了AD从分子病理到干预策略的多层次研究进展，尤其为关注神经免疫调控、肠脑轴干预及精准益生菌/纳米递送等转化方向的研究者提供了机制参考与实验设计依据，同时树鼩精子发生模型等跨物种比较研究也为模式动物选择提供了新视角。</div>
+
+    <h2>新增关键词</h2>
+    <p class="section-sub">有想看但没收到的方向？直接填写提交，次日检索即生效</p>
+    <div class="feedback-box">
+      <input type="text" class="kw-input" maxlength="200"
+             placeholder="如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）">
+      <button type="button" class="feedback-btn kw-submit" data-url="https://lab-feedback.2056939961.workers.dev/kw?u=panyunrui%40genomics.cn&amp;d=2026-11-30&amp;s=19bc732a11aa31a8">提交关键词</button>
+      <span class="kw-status"></span>
+    </div>
+
+    <h2>用文献优化关键词</h2>
+    <p class="section-sub">粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效</p>
+    <div class="feedback-box">
+      <textarea class="sp-input" rows="4" maxlength="2000"
+                placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+      <button type="button" class="feedback-btn sp-submit" data-url="https://lab-feedback.2056939961.workers.dev/sp?u=panyunrui%40genomics.cn&amp;d=2026-11-30&amp;s=19bc732a11aa31a8">提交文献</button>
+      <span class="sp-status"></span>
+    </div>
+
+    <p class="footer">Lab Literature Intelligence System · 推荐等级由个性化评分引擎（六维加权）生成</p>
+  </div>
+<script>
+// 网页版五星反馈：fetch 调用 Worker /fb（format=json + CORS），成功原地高亮并显示
+// "已记录"，失败原地提示"请重试"，均不跳页、不丢页面状态。签名 URL 由 Python 侧
+// 生成页面时逐星预算好嵌入 data-url（见 digest_builder._page_star_row）。
+(function () {
+  document.querySelectorAll(".star-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var row = btn.closest(".stars");
+      var status = row.querySelector(".stars-status");
+      status.className = "stars-status";
+      status.textContent = "记录中…";
+      fetch(btn.dataset.url + "&format=json", { headers: { "Accept": "application/json" } })
+        .then(function (resp) {
+          return resp.json().then(function (data) {
+            if (!resp.ok || !data.ok) { throw new Error("feedback rejected"); }
+            row.querySelectorAll(".star-btn").forEach(function (b) { b.classList.remove("selected"); });
+            btn.classList.add("selected");
+            status.classList.add("ok");
+            status.textContent = "已记录";
+          });
+        })
+        .catch(function () {
+          status.classList.add("err");
+          status.textContent = "记录失败，请重试";
+        });
+    });
+  });
+})();
+// 网页版新增关键词：页内直接填写提交，fetch Worker /kw（签名 URL 由 Python 侧
+// 生成页面时预算好嵌入 data-url，关键词本体提交时追加 &k=）。成功禁用输入并显示
+// "已提交"，失败原地提示可重试，均不跳页、不丢页面状态。
+(function () {
+  var btn = document.querySelector(".kw-submit");
+  if (!btn) { return; }
+  var box = btn.closest(".feedback-box");
+  var input = box.querySelector(".kw-input");
+  var status = box.querySelector(".kw-status");
+  function submit() {
+    var kw = input.value.trim();
+    if (!kw) {
+      status.className = "kw-status err";
+      status.textContent = "请先填写关键词";
+      return;
+    }
+    btn.disabled = true;
+    status.className = "kw-status";
+    status.textContent = "提交中…";
+    fetch(btn.dataset.url + "&k=" + encodeURIComponent(kw) + "&format=json",
+          { headers: { "Accept": "application/json" } })
+      .then(function (resp) {
+        return resp.json().then(function (data) {
+          if (!resp.ok || !data.ok) { throw new Error("keyword rejected"); }
+          input.disabled = true;
+          status.classList.add("ok");
+          status.textContent = "已提交，次日检索生效";
+        });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.classList.add("err");
+        status.textContent = "提交失败，请重试";
+      });
+  }
+  btn.addEventListener("click", submit);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !btn.disabled) { submit(); }
+  });
+})();
+// 网页版"用文献优化关键词"：多行粘贴 DOI（10.xxxx/... 形态）或 PMID（纯数字），
+// 每行一个、一次 ≤10 篇，前端先逐行校验，非法行原地报错不提交；合法则 fetch
+// Worker /sp（签名 URL 由 Python 侧生成页面时预算好嵌入 data-url，文献列表提交时
+// 追加 &sp=）。成功禁用输入并显示"已提交，明日生效"，失败原地提示可重试。
+(function () {
+  var btn = document.querySelector(".sp-submit");
+  if (!btn) { return; }
+  var box = btn.closest(".feedback-box");
+  var input = box.querySelector(".sp-input");
+  var status = box.querySelector(".sp-status");
+  var DOI_RE = /^10\.\d{4,9}\/\S+$/;
+  var PMID_RE = /^\d+$/;
+  btn.addEventListener("click", function () {
+    var lines = input.value.split("\n").map(function (s) { return s.trim(); })
+      .filter(function (s) { return s; });
+    if (!lines.length) {
+      status.className = "sp-status err";
+      status.textContent = "请先粘贴 DOI 或 PMID（每行一个）";
+      return;
+    }
+    if (lines.length > 10) {
+      status.className = "sp-status err";
+      status.textContent = "一次最多提交 10 篇，请删减后再试";
+      return;
+    }
+    for (var i = 0; i < lines.length; i++) {
+      if (!DOI_RE.test(lines[i]) && !PMID_RE.test(lines[i])) {
+        status.className = "sp-status err";
+        status.textContent = "第 " + (i + 1) + " 行不是合法的 DOI 或 PMID：" + lines[i];
+        return;
+      }
+    }
+    btn.disabled = true;
+    status.className = "sp-status";
+    status.textContent = "提交中…";
+    fetch(btn.dataset.url + "&sp=" + encodeURIComponent(lines.join("\n")) + "&format=json",
+          { headers: { "Accept": "application/json" } })
+      .then(function (resp) {
+        return resp.json().then(function (data) {
+          if (!resp.ok || !data.ok) { throw new Error("seed papers rejected"); }
+          input.disabled = true;
+          status.classList.add("ok");
+          status.textContent = "已提交，明日生效";
+        });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.classList.add("err");
+        status.textContent = "提交失败，请重试";
+      });
+  });
+})();
+</script>
+</body>
+</html>

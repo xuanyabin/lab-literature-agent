@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Literature Intelligence Report · 2026-12-07</title>
+<style>
+  body { margin: 0; padding: 0; background: #f4f5f7; font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; color: #24292f; }
+  .container { max-width: 720px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 4px; padding-left: 10px; border-left: 4px solid #1f6feb; }
+  .section-sub { color: #57606a; font-size: 12px; margin: 0 0 10px 14px; }
+  .hello { color: #57606a; font-size: 14px; margin: 0 0 8px; }
+  .overview { background: #ffffff; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 12px; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #d0d7de; }
+  summary.detail-toggle { cursor: pointer; color: #1f6feb; font-size: 13px; font-weight: 600; padding: 8px 0 2px; display: list-item; list-style-position: inside; }
+  .title-link { color: #0969da; text-decoration: none; font-weight: 600; }
+  .news { margin-top: 6px; line-height: 1.7; }
+  .meta { color: #57606a; font-size: 12px; margin-top: 6px; word-break: break-all; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+  .cat-must { background: #ffebe9; color: #cf222e; border: 1px solid #ff818266; }
+  .cat-important { background: #fff8c5; color: #9a6700; border: 1px solid #d4a72c66; }
+  .cat-reference { background: #ddf4ff; color: #0969da; border: 1px solid #54aeff66; }
+  .cat-ignore { background: #f6f8fa; color: #57606a; border: 1px solid #d0d7de; }
+  .cat-module { background: #fbefff; color: #8250df; border: 1px solid #d8b9ff66; }
+  .cat-type { background: #f6f8fa; color: #57606a; border: 1px solid #d0d7de; }
+  h2.module-head { font-size: 14px; color: #57606a; border-left-color: #8250df; margin: 22px 0 10px; }
+  .card { background: #ffffff; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .card-head { font-size: 13px; font-weight: 600; color: #57606a; margin-bottom: 6px; }
+  .card-title { font-size: 15px; font-weight: 600; line-height: 1.5; }
+  .card-title-zh { font-size: 14px; color: #3b434d; line-height: 1.5; margin-top: 2px; }
+  .abstract { font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d0d7de; }
+  .reason { font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 10px; }
+  .abs-label { display: inline-block; font-size: 11px; font-weight: 600; color: #57606a; background: #f6f8fa; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .summary-box { background: #ffffff; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.8; }
+  .feedback-box { background: #ffffff; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.8; }
+  .feedback-btn { display: inline-block; margin-top: 10px; background: #1f6feb; color: #ffffff; font-weight: 600; font-size: 14px; border-radius: 6px; padding: 8px 18px; text-decoration: none; }
+  .stars { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d0d7de; font-size: 13px; }
+  .stars a.star { display: inline-block; margin: 0 2px; text-decoration: none; font-size: 16px; }
+  .star-btn { display: inline-block; margin: 0 2px; padding: 2px 4px; font-size: 16px; line-height: 1.2;
+              background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+  .star-btn:hover { background: #f6f8fa; border-color: #d0d7de; }
+  .star-btn.selected { background: #fff8c5; border-color: #d4a72c; }
+  .stars-hint { color: #8c959f; font-size: 11px; margin-left: 6px; }
+  .stars-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .stars-status.ok { color: #1a7f37; font-weight: 600; }
+  .stars-status.err { color: #cf222e; font-weight: 600; }
+  .kw-input { width: 100%; max-width: 420px; box-sizing: border-box; font-size: 14px;
+              padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px; }
+  .kw-input:focus { outline: none; border-color: #1f6feb; }
+  .kw-submit { border: none; cursor: pointer; }
+  .kw-submit:disabled { background: #8c959f; cursor: default; }
+  .kw-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .kw-status.ok { color: #1a7f37; font-weight: 600; }
+  .kw-status.err { color: #cf222e; font-weight: 600; }
+  .sp-input { width: 100%; max-width: 420px; box-sizing: border-box; font-size: 14px;
+              padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px;
+              font-family: inherit; resize: vertical; }
+  .sp-input:focus { outline: none; border-color: #1f6feb; }
+  .sp-submit { border: none; cursor: pointer; }
+  .sp-submit:disabled { background: #8c959f; cursor: default; }
+  .sp-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .sp-status.ok { color: #1a7f37; font-weight: 600; }
+  .sp-status.err { color: #cf222e; font-weight: 600; }
+  .footer { color: #8c959f; font-size: 12px; text-align: center; margin-top: 32px; }
+  a { color: #0969da; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daily Literature Intelligence Report · 2026-12-07</h1>
+    <p class="hello">zhouhao，你好。今日为你筛选出 15 篇论文：点击卡片"详情"展开作者、摘要与推荐理由；卡片底部可直接进行重要性反馈（点击即记录，无需跳转）。</p>
+<div class="overview">过去 3 天全库新增 830 篇 · 命中您的关键词 148 篇 · 本次推送 15 篇（必读 2 · 重要 2 · 参考 11）</div>
+
+    <h2>今日论文（15 篇）</h2>
+    <p class="section-sub">按推荐排序 · 详情默认折叠，点击展开</p>
+    <h2 class="module-head">基因组演化与多样性</h2>
+    <div class="card">
+      <div class="card-head">Rank 1 <span class="badge cat-must">Must Read</span> · 78 分</div>
+      <div class="card-title"><span class="badge cat-module">比较基因组学</span><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43139907/">Diversity and evolution of three-dimensional genome organization across the tree of life.</a></div>
+      <div class="card-title-zh">生命之树中三维基因组组织的多样性与演化</div>
+      <div class="news">为弥补三维基因组组织在演化基因组学中的研究空白，作者系统整合多尺度基因组架构与调控机制，发现3D染色质组织的多样性贯穿生命树，并将重塑对基因组可塑性、适应及物种形成的理解。</div>
+      <div class="meta">Nature ecology &amp; evolution · 2026-12-04</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Marín-Gual Laia, Álvarez-González Lucía, Ruiz-Herrera Aurora</div>
+<div class="meta">DOI: 10.1038/s41559-026-03240-w</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43139907/">https://pubmed.ncbi.nlm.nih.gov/43139907/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>三维基因组组织演化与用户关注的染色体结构、基因组可塑性高度相关，为T2T组装后的功能解读提供新维度。</div>
+<div class="abstract"><span class="abs-label">背景</span>基因组组织在生命之树的深层分支中具有高度多样性。基因组大小和结构在不同物种间差异显著，受染色体重排、生态压力和演化历史的影响。虽然基因组演化通常通过线性DNA序列变异来研究，但基因调控实际上是在三维（3D）核环境中进行的。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本综述综合了目前关于生命之树中3D染色质组织多样性与演化的知识，整合了基因组结构与调控的多个尺度。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>长距离染色质相互作用影响调控网络和基因组稳定性，但3D空间维度仍是基因组演化中一个尚未充分探索的方面。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>将3D基因组生物学纳入演化基因组学，将重新构建我们对基因组可塑性、适应和物种形成的理解。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19257&amp;v=1&amp;s=83de2a77ad9c1a54" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19257&amp;v=2&amp;s=298019a26bd55b67" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19257&amp;v=3&amp;s=e26fc75ca5fc7267" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19257&amp;v=4&amp;s=6cdf2ef04131ebc7" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19257&amp;v=5&amp;s=901984effa66246c" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 2 <span class="badge cat-must">Must Read</span> · 76 分</div>
+      <div class="card-title"><span class="badge cat-module">比较基因组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43139034/">Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres.</a></div>
+      <div class="card-title-zh">家系T2T基因组揭示人类着丝粒的稳定性与表观遗传可塑性</div>
+      <div class="news">由于人类着丝粒高度重复而难以解析其表观动态与遗传稳定性，作者整合三代家系T2T二倍体基因组与多种细胞类型的长读长表观组测序，发现着丝粒凹陷区位置稳定但表观可塑性强：重编程削弱其低甲基化，而分化可恢复甲基化架构及染色质可及性、核小体组织和CENP-A占据，为着丝粒表观遗传调控研究建立了单倍型分辨率的分析框架。</div>
+      <div class="meta">Cell · 2026-12-03</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Dong Shihua, Xing Xiaoyun, Cechova Monika, Loucks Hailey, Vijayalingam Selvamani, Neilson Amber, Sentmanat Monica, Zhang Ling, Tufan Turan, Markovic Christopher, Macias-Velasco Juan F, Seng Chanrung, Liu Tianjie, Dong Zheng, Miao Benpeng, Zhang Wenjin, Tomlinson Chad, Schmidt Heather, Shang Renjie, Belter Edward A, Hu Ming, Li Daofeng, Fronick Catrina, Fulton Robert, McNeill Helen, Shen Mengcheng, Cui Xiaoxia, Stitziel Nathan O, Miga Karen H, Wang Ting</div>
+<div class="meta">DOI: 10.1016/j.cell.2026.11.010</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43139034/">https://pubmed.ncbi.nlm.nih.gov/43139034/</a></div>
+<div class="meta">Keywords: DNA methylation、Fiber-seq、X chromosome inactivation、centromere、centromeric dip region、iPSCs、neural differentiation、telomere-to-telomere</div>
+<div class="reason"><span class="abs-label">推荐理由</span>T2T基因组揭示着丝粒稳定性与表观可塑性，直接契合用户T2T组装和着丝粒研究兴趣。</div>
+<div class="abstract"><span class="abs-label">背景</span>着丝粒（centromere）对染色体忠实分离至关重要，但由于其重复序列结构，仍是人类基因组中研究最少的区域之一。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者整合了一个三代家系的完全定相端粒到端粒（T2T）二倍体基因组组装，以及与之匹配的外周血单个核细胞、诱导多能干细胞（iPSCs）和分化细胞类型的长读长表观基因组分析，构建了跨遗传、重编程和分化的等位基因分辨率着丝粒组织图谱。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现着丝粒凹陷区（CDRs）位置保持稳定，但经历广泛的表观遗传重塑；重编程显著减弱CDR低甲基化，而分化则恢复CDR甲基化结构以及染色质可及性、核小体组织和CENP-A占位；着丝粒重塑在很大程度上与X染色体表观遗传状态绝缘，且iPSC基因组中检测到的从头变异在着丝粒卫星DNA中富集，但在功能性着丝粒核心区域中耗竭。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究建立了一个单倍型分辨的框架，用于研究人类着丝粒表观基因组动态变化。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19245&amp;v=1&amp;s=7f07138bd6f9a125" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19245&amp;v=2&amp;s=37a2b916929b6c46" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19245&amp;v=3&amp;s=b65f2a1c249584a0" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19245&amp;v=4&amp;s=51bb1f0984159909" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19245&amp;v=5&amp;s=3c911442f0e05780" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 3 <span class="badge cat-important">Important</span> · 69 分</div>
+      <div class="card-title"><span class="badge cat-module">群体基因组学</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43132868/">A T2T-CHM13 recombination map and globally diverse haplotype reference panel improve phasing and imputation.</a></div>
+      <div class="card-title-zh">T2T-CHM13重组图谱及全球多样性单倍型参考面板改善定相与基因型填充</div>
+      <div class="news">为明确T2T-CHM13完整参考基因组对统计分相和基因型填补的效益，作者基于1000 Genomes Project的3,202个样本构建了T2T-CHM13重组图谱与分相单倍型参考面板，发现该面板较GRCh38降低38%的基因分型错误和16%的分相切换错误，并将SNP填补准确率提高6.3%，尤其在X染色体和疾病相关拷贝数变异旁区域改善显著，为跨群体遗传学研究提供了更精准的参考资源。</div>
+      <div class="meta">Nature genetics · 2026-12-03</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Lalli Joseph L, Bortvin Andrew N, McCoy Rajiv C, Werling Donna M</div>
+<div class="meta">DOI: 10.1038/s41588-026-02860-z</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43132868/">https://pubmed.ncbi.nlm.nih.gov/43132868/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>T2T-CHM13参考基因组提升分相与填补精度，为用户T2T基因组研究提供重要方法学参考。</div>
+<div class="abstract"><span class="abs-label">背景</span>T2T-CHM13完整人类参考基因组包含约2亿碱基对先前未能解析的序列，与GRCh38相比可改善读段比对和变异检测。然而，T2T-CHM13在定相（phasing）和基因型填充（imputation）方面的优势尚不明确。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究基于1000 Genomes Project的3,202份样本，构建了T2T-CHM13参考重组图谱和定相单倍型面板，并以已发表的长读长测序组装作为金标准，与先前发布的GRCh38 1KGP面板进行比较。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>与GRCh38 1KGP面板相比，T2T-CHM13比对使基因分型错误率降低38%，定相转换错误率降低16%，在X染色体和疾病相关拷贝数变异侧翼位点改善最为显著。对于Simons Genome Diversity Project的降采样基因组，使用T2T-CHM13面板进行SNP基因型填充的准确率较GRCh38 1KGP面板提高6.3%。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究表明，基于T2T-CHM13构建的资源可改善来自不同人类群体样本的统计定相和基因型填充效果。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19423&amp;v=1&amp;s=9717f68ad658fc8b" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19423&amp;v=2&amp;s=99db1bf766026384" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19423&amp;v=3&amp;s=cfa25abdf4364ab3" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19423&amp;v=4&amp;s=809986337a9fa5b6" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19423&amp;v=5&amp;s=8f40262d3a3eccc2" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 4 <span class="badge cat-important">Important</span> · 62 分</div>
+      <div class="card-title"><span class="badge cat-module">泛基因组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.12.02.770714">Massive satellite arrays drive 20 million years of chromosome-end restructuring across the Pistacia super-pangenome</a></div>
+      <div class="card-title-zh">大规模卫星阵列驱动黄连木属（Pistacia）超级泛基因组中长达2000万年的染色体末端重塑</div>
+      <div class="news">为揭示卫星重复序列在染色体进化中的作用，研究团队基于开心果超级泛基因组，在单体分辨率上解析了368个染色体末端卫星重复阵列的结构，发现一类起源于约2000万年前的兆碱基级卫星阵列通过局部串联扩增和长距离反向重复两种模式驱动染色体末端结构的长期重塑。</div>
+      <div class="meta">bioRxiv · 2026-12-05</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Lee C., Carbonell-Bejerano P., Davis M. W., Oya S., Ahn V., Thongsima N., Dey K. K., Lewis F., Mena-Morales A., Marchese A., Giovino A., Burgos E. M., Marra F. P., Cuevas L. M., Comai L., Michelmore R., Brown P. J., Monroe J. G.</div>
+<div class="meta">DOI: 10.64898/2026.12.02.770714</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.12.02.770714">https://www.biorxiv.org/content/10.64898/2026.12.02.770714</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>揭示卫星重复驱动染色体末端结构重塑机制，直接契合用户关注的端粒、染色体进化及基因组组装研究。</div>
+<div class="abstract"><span class="abs-label">背景</span>卫星重复序列（satellite repeats）影响基因组稳定性和染色体进化，但其多样性和突变动态仍知之甚少。本研究在开心果（Pistacia spp.）中发现了一类新型兆碱基级染色体末端卫星阵列。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者解析了38个栽培开心果和野生黄连木属单倍型中的368个卫星阵列（超过800万个单体），这些阵列由串联重复的~178-bp单体组成。通过单体分辨率的结构分析，揭示了其包含反向重复块和退化间质端粒序列的镶嵌结构。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>这些卫星阵列在染色体末端单侧累积，可占一条染色体的38%，且与CENH3定义的着丝粒不同。其共有序列保守良好，起源可追溯至约2000万年前。研究鉴定出两种主要扩张模式：局部串联扩增的多单体块和长距离反向重复，且重复序列可在染色体和物种间交换。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些发现揭示了古老的卫星重复家族如何在深进化时间尺度上产生广泛的染色体末端结构多样性，其持续存在可能反映了反复扩增、适应性功能或传递优势。该研究为理解卫星重复序列驱动染色体末端重塑的机制提供了重要见解。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19286&amp;v=1&amp;s=83c9a1ff86b825a5" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19286&amp;v=2&amp;s=29ee321be66f9f5f" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19286&amp;v=3&amp;s=4992b4aa3017cc41" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19286&amp;v=4&amp;s=03d2a9a4326697cd" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19286&amp;v=5&amp;s=f01d9bd89f3b4381" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 5 <span class="badge cat-reference">Reference</span> · 54 分</div>
+      <div class="card-title"><span class="badge cat-module">泛基因组学</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43143491/">A camel immune pangenome graph reveals candidate genetic determinants associated with camel pox resistance.</a></div>
+      <div class="card-title-zh">骆驼免疫泛基因组图揭示与骆驼痘抗性相关的候选遗传决定因素</div>
+      <div class="news">针对骆驼免疫遗传学研究匮乏且线性参考基因组掩盖免疫位点变异的问题，研究者基于10个高连续性基因组组装构建首个骆驼免疫泛基因组图，发现IFIT和TRIM抗病毒家族中存在骆驼特异性基因扩张，为解析骆驼痘抗性机制提供了可查询的图基因组资源与新候选靶点。</div>
+      <div class="meta">Mammalian genome : official journal of the International Mammalian Genome Society · 2026-12-05</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Abdel-Aziem Sekena H</div>
+<div class="meta">DOI: 10.1007/s00335-026-10293-6</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43143491/">https://pubmed.ncbi.nlm.nih.gov/43143491/</a></div>
+<div class="meta">Keywords: Camel pox、Disease resistance、Immunogenomics、Machine learning、Pangenome graph、Structural variation</div>
+<div class="reason"><span class="abs-label">推荐理由</span>基于图的泛基因组构建方法可借鉴，但物种为骆驼且未涉及端粒到端粒组装，与用户核心兴趣有距离。</div>
+<div class="abstract"><span class="abs-label">背景</span>骆驼痘由骆驼痘病毒（CMLV）引起，在干旱游牧系统中造成严重经济损失，但个体间临床结局差异显著，提示宿主遗传成分的重要作用。然而骆驼免疫遗传学研究尚处于起步阶段，且现有研究均依赖线性参考基因组，系统性地掩盖了免疫位点的结构变异和单倍型多样性。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究从18个公开的单峰驼、双峰驼和野生骆驼基因组组装中筛选出10个高连续性组装，首次在计算机上构建了基于图结构的骆驼免疫泛基因组图（Camel Immune Pangenome Graph）。基于公开的长读长和短读长组装数据，研究者依据明确的基因本体（Gene Ontology）术语规则并结合人工筛选的关键词搜索，从CamDro3参考注释中确定了涵盖六大功能类别的438个免疫基因，提取其±50 kb侧翼区域形成276个合并窗口。随后构建了锚定参考的十基因组概念验证图。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>该泛基因组图在CamDro3参考的1.44 Mb区域内解析了12,395个气泡位点，携带13,852个等位基因变异（最长替代等位基因438 bp），捕获了SNP和短indel水平的序列变异。与牛、人和蝙蝠直系同源基因的比较基因组学分析鉴定出骆驼IFIT和TRIM抗病毒家族中的候选骆驼特异性扩张。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>本研究提供了一个可开放查询的免疫泛基因组资源及可转移的计算框架，证明图基因组学对于解析非模式家畜疾病抗性至关重要。全基因组结构变异发现、抗性代理关联检验和预测建模将在未来基于经验证的、具有品种标签的队列的Minigraph-Cactus构建中开展。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19279&amp;v=1&amp;s=8d16601842a9ea76" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19279&amp;v=2&amp;s=fb8aa976fc4fc812" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19279&amp;v=3&amp;s=dad7eb4d27819b3e" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19279&amp;v=4&amp;s=844c92ed8683eaba" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19279&amp;v=5&amp;s=d72890f4174ab7ff" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 6 <span class="badge cat-reference">Reference</span> · 52 分</div>
+      <div class="card-title"><span class="badge cat-module">系统发育基因组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43139038/">Parallel evolution of TERT promoter mutations in human hematopoietic stem cells.</a></div>
+      <div class="card-title-zh">TERT启动子突变在人类造血干细胞中的平行进化</div>
+      <div class="news">为阐明极短端粒威胁造血干细胞存活的演化应对机制，作者通过系统发育重建追踪遗传性端粒酶突变个体的克隆性造血动态，发现TERT启动子功能获得性突变可在短端粒背景下反复独立演化，通过恢复端粒长度延长干细胞寿命近十年，却 paradoxically 降低髓系恶性肿瘤风险82%，揭示生殖系基因组以单核苷酸精度塑造造血干细胞景观的规律。</div>
+      <div class="meta">Cell stem cell · 2026-12-04</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Schratz Kristen E, Tassia Michael G, Iyer Sheila, Liu Eric D, Yan Stephanie, Biddanda Arjun, Blackford Amanda L, McCoy Rajiv C, Armanios Mary</div>
+<div class="meta">DOI: 10.1016/j.stem.2026.11.011</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43139038/">https://pubmed.ncbi.nlm.nih.gov/43139038/</a></div>
+<div class="meta">Keywords: acute myeloid leukemia、aging、cancer、evolution、long telomere syndrome、myelodysplastic syndrome、phylogenetic reconstruction、short telomere syndrome、stochastic character mapping、telomerase</div>
+<div class="reason"><span class="abs-label">推荐理由</span>涉及端粒长度调控机制，与用户关注的telomere-to-telomere基因组中端粒研究有一定关联，但侧重人类造血干细胞的体细胞突变而非基因组组装。</div>
+<div class="abstract"><span class="abs-label">背景</span>极短的端粒会威胁造血干细胞的存续。在遗传性端粒酶突变携带者中，获得性功能的TERT启动子突变是克隆性造血最常见的形式，但却 paradoxically 与减少82%的髓系恶性肿瘤相关。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>通过系统发育重建分析TERT启动子突变的进化模式，研究其在不同造血干祖细胞中的平行演化，并评估其与端粒长度、疾病背景的关联。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>TERT启动子突变在同一生命期内反复在不同造血干祖细胞中平行进化，且常发生在同一TERTp-124C核苷酸位点；这些突变能够恢复端粒长度，将干祖细胞寿命延长近十年。该突变是人群中最常见的克隆性造血位点之一，但仅特异性出现于短端粒背景及肺纤维化等端粒长度缩短相关疾病中。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了种系基因组如何在单核苷酸分辨率上塑造造血干细胞景观，为理解端粒生物学与克隆性造血的关系提供了重要范例，并阐明了突变适应度与突变率共同驱动体细胞进化的机制。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19302&amp;v=1&amp;s=7b9ee75a9166cddb" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19302&amp;v=2&amp;s=6f62accc73a053f5" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19302&amp;v=3&amp;s=dd1a72fc5f910078" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19302&amp;v=4&amp;s=030a252de799d7cf" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19302&amp;v=5&amp;s=17e96cd213a74501" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 8 <span class="badge cat-reference">Reference</span> · 35 分</div>
+      <div class="card-title"><span class="badge cat-module">比较基因组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.12.04.770833">A horizontally acquired D-lactate dehydrogenase influences metabolism and host-associated phenotypes in Cryptococcus neoformans</a></div>
+      <div class="card-title-zh">水平获得型D-乳酸脱氢酶影响新型隐球菌的代谢及宿主相关表型</div>
+      <div class="news">为厘清水平基因转移获得的基因如何影响真菌生理与致病性，作者结合结构生物学、生化分析与多模型宿主感染实验，发现新生隐球菌通过水平获得的Dld1酶调控碳源依赖性代谢、细胞表面特性及宿主互作，但该酶并非普适性毒力因子，为理解病原真菌代谢适应性演化提供了新视角。</div>
+      <div class="meta">bioRxiv · 2026-12-05</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">David-Palma M., Patino-Medina J. A., Yang T.-H., Wang P.-H., Yurkov A. M., Coelho M. A., Chang C.-W. M., Casadevall A., Heitman J.</div>
+<div class="meta">DOI: 10.64898/2026.12.04.770833</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.12.04.770833">https://www.biorxiv.org/content/10.64898/2026.12.04.770833</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>涉及比较基因组学和水平基因转移分析，但研究对象为真菌致病性，与用户关注的T2T组装、线虫染色体进化关联较弱。</div>
+<div class="abstract"><span class="abs-label">背景</span>水平基因转移（HGT）可扩展真菌的代谢能力，但获得基因的生理后果往往尚不清楚。比较基因组学此前鉴定出一个水平获得基因DLD1（CNAG_00832），该基因仅存在于致病性隐球菌分支中，预测编码D-乳酸脱氢酶。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究解析了Dld1的晶体结构（包括与NADH结合以及单独或与草氨酸结合的构象），通过体外酶活实验测定其催化特性，并在新型隐球菌（Cryptococcus neoformans）中构建DLD1缺失突变体，系统评估其在应激耐受、黑色素化、有性生殖、碳源利用、细胞表面特性、巨噬细胞互作及两种动物感染模型（大蜡螟Galleria mellonella和小鼠吸入模型）中的表型。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>Dld1具有保守的催化结构域和一个此前未表征的、对其活性必需的环状结构；该酶催化丙酮酸与D-乳酸的NAD(H)依赖性相互转化，但更倾向于丙酮酸还原反应。DLD1缺失不影响菌株的应激耐受、黑色素化、交配能力及竞争适应性，但导致D-乳酸上生长延迟、丙酮酸上最终产量降低；葡萄糖条件下突变体荚膜变小、壳聚糖含量增加、生物膜形成适度减少。经D-乳酸或丙酮酸预培养后，突变体虽被巨噬细胞吞噬率更高，但仅在D-乳酸或丙酮酸预培养后存活能力下降。在大蜡螟中突变体毒力减弱，但在小鼠吸入模型中未检测到毒力缺陷。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了这一致病隐球菌特有的水平获得酶参与碳源依赖性生理代谢、细胞表面特性及宿主互作，但并非毒力的普适必需因子，为理解水平基因转移在病原真菌适应性进化中的作用提供了重要见解。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19288&amp;v=1&amp;s=326ef510503a3d90" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19288&amp;v=2&amp;s=827f057760202db5" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19288&amp;v=3&amp;s=2438f13f8e581405" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19288&amp;v=4&amp;s=4281bc35f4ad6bfd" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19288&amp;v=5&amp;s=112c578db873769f" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 14 <span class="badge cat-reference">Reference</span> · 32 分</div>
+      <div class="card-title"><span class="badge cat-module">比较基因组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43131352/">A structure-selective endonuclease drives uniparental mitochondrial DNA inheritance.</a></div>
+      <div class="card-title-zh">一种结构选择性核酸内切酶驱动单亲线粒体DNA遗传</div>
+      <div class="news">为揭示母系遗传阻断父系线粒体DNA传递的机制，作者鉴定出新型GIY-YIG核酸内切酶Hotaru，发现其通过识别mtDNA控制区十字形结构而非序列基序进行选择性切割，从而在精子发生过程中消除父系mtDNA，阐明了结构依赖性降解驱动单亲遗传的分子基础。</div>
+      <div class="meta">Science (New York, N.Y.) · 2026-12-03</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Shimomura Mayu, Yun Hwa Young, Zuzarte Philip C, Simpson Jared T, Wyatt Haley D M, Hurd Thomas R</div>
+<div class="meta">DOI: 10.1126/science.aei0263</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43131352/">https://pubmed.ncbi.nlm.nih.gov/43131352/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>揭示DNA结构选择性切割机制，虽涉及基因组稳定性，但物种与方法均不匹配用户画像。</div>
+<div class="abstract"><span class="abs-label">背景</span>母系遗传（maternal inheritance）是真核生物线粒体DNA（mtDNA）遗传的普遍模式，但阻止父系mtDNA遗传的机制尚不清楚。在果蝇（Drosophila）和人类中，mtDNA在精子发生过程中被主动清除，使成熟精子的线粒体不含基因组。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究人员鉴定了一种此前未表征的GIY-YIG核酸内切酶Hotaru，分析其在果蝇精子发生过程中的表达模式、亚细胞定位及功能；并通过构建hotaru突变体，研究其对精子mtDNA保留及父系遗传的影响，同时体外验证Hotaru对mtDNA控制区十字形结构的切割活性。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>Hotaru在延长中的精子细胞（elongated spermatids）中表达并定位于线粒体基质。hotaru突变体的精子保留mtDNA，并将父系mtDNA传递给胚胎。Hotaru选择性切割mtDNA控制区内的十字形（cruciform）结构，表明mtDNA的这一意外结构特征决定了其被降解的命运。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了Hotaru作为父系mtDNA清除的核心因子，通过识别DNA结构而非序列基序来介导mtDNA降解，这一机制因其不依赖序列而 inherently 能够抵御mtDNA的高突变率，为理解单亲遗传的分子基础提供了重要见解。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19300&amp;v=1&amp;s=5614342a47b11206" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19300&amp;v=2&amp;s=b5aaa37bc73c88a1" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19300&amp;v=3&amp;s=cca72e8ac7a0c4c1" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19300&amp;v=4&amp;s=7e8e8d4afac519ed" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19300&amp;v=5&amp;s=12380d40c9483e9f" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <h2 class="module-head">细胞与空间生物学</h2>
+    <div class="card">
+      <div class="card-head">Rank 7 <span class="badge cat-reference">Reference</span> · 35 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43144337/">Identification of a Novel circRNA-Mediated ceRNA Network and Diagnostic Hub Genes in Abdominal Aortic Aneurysm via WGCNA and Single-Cell Transcriptomics.</a></div>
+      <div class="card-title-zh">基于WGCNA和单细胞转录组学鉴定腹主动脉瘤中新型circRNA介导的ceRNA网络及诊断枢纽基因</div>
+      <div class="news">针对腹主动脉瘤缺乏有效药物治疗的临床困境，作者整合WGCNA、ceRNA网络构建和单细胞转录组学，发现mmu_circ_44275/miR-376b-3p/NMES1新型调控轴及F3等关键诊断基因，为腹主动脉瘤的分子机制研究和靶向治疗提供了新靶点。</div>
+      <div class="meta">Vascular health and risk management · 2026-12-01</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Jiang Tian, Ma Changhan, Wang Luyang, Yang Siyuan, Han Yanshuo, Liu Kun</div>
+<div class="meta">DOI: 10.2147/VHRM.S628329</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43144337/">https://pubmed.ncbi.nlm.nih.gov/43144337/</a></div>
+<div class="meta">Keywords: MicroRNA、abdominal aortic aneurysm、circular RNA、competing endogenous rna、immune infiltration、key genes</div>
+<div class="reason"><span class="abs-label">推荐理由</span>虽用到单细胞测序技术，但聚焦人类心血管疾病，与用户基因组组装、线虫演化方向不符。</div>
+<div class="abstract"><span class="abs-label">背景</span>腹主动脉瘤（abdominal aortic aneurysm, AAA）是一种高死亡率的心血管疾病，以局限性主动脉扩张和不可预测的破裂为特征。由于缺乏有效的药物治疗手段，鉴定新型诊断生物标志物和治疗靶点至关重要。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究整合加权基因共表达网络分析（Weighted Gene Co-expression Network Analysis, WGCNA）、差异表达分析和竞争性内源RNA（competitive endogenous RNA, ceRNA）网络构建，利用多个GEO数据集进行分析。通过LASSO Cox回归鉴定关键基因，并使用ROC曲线进行验证。研究还进行了免疫浸润分析，并利用单细胞RNA测序（scRNA-seq）、人AAA标本以及血管紧张素II诱导的小鼠模型进行验证，功能验证在小鼠主动脉内皮细胞（MAECs）中进行。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>三个关键基因NMES1（AA467197）、BC055324和F3（组织因子，Tissue Factor）显示出较高的诊断生物标志物价值。scRNA-seq揭示了重塑的细胞景观，发现F3在巨噬细胞中上调、NMES1在内皮细胞中上调。免疫浸润分析证实AAA中B细胞和巨噬细胞显著增加，且F3表达与巨噬细胞丰度呈正相关。药物-基因相互作用分析鉴定出辛伐他汀（Simvastatin）为靶向F3的潜在药物。实验验证证实NMES1蛋白在小鼠和人AAA中均保守性上调。机制研究表明，在MAECs中沉默mmu_circ_44275可上调mmu-miR-376b-3p并下调NMES1，显著抑制细胞迁移和增殖。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>本研究建立了mmu_circ_44275/miR-376b-3p/NMES1轴作为新型治疗靶点，为AAA发病的免疫分子机制提供了新见解。尽管这些枢纽基因在样本内具有较强的预测能力，但其临床诊断价值仍需在独立人队列中进一步验证。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19210&amp;v=1&amp;s=bb87d63908c31f1d" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19210&amp;v=2&amp;s=8d5033949e1bc410" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19210&amp;v=3&amp;s=fd7e053802bbd8a7" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19210&amp;v=4&amp;s=25a633db5ccf19cd" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19210&amp;v=5&amp;s=3670e937faa0c5c5" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 9 <span class="badge cat-reference">Reference</span> · 34 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43139028/">Multi-lineage evolution of drug resistance via a keratin 17+ aberrant basaloid drug-tolerant persister population in EGFR-mutant NSCLC.</a></div>
+      <div class="card-title-zh">EGFR突变非小细胞肺癌中药物耐受持续细胞通过KRT17+异常基底样细胞群实现多谱系耐药进化</div>
+      <div class="news">为揭示靶向治疗早期耐药机制，作者利用单细胞测序鉴定出EGFR突变肺癌中KRT17+异常基底样药物耐受持续细胞群体，发现其作为多能祖细胞可通过多种机制介导耐药，且该现象在ALK融合、RET融合及KRAS突变肺癌中同样存在，为理解肿瘤适应性耐药提供了新视角。</div>
+      <div class="meta">Cancer cell · 2026-12-04</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Morris Benjamin B, Nilsson Monique B, Earlie Ethan M, Gardner Eric E, Liu Ximeng, Molkentine David, Yu Xiaoxing, Treviño Santiago, Chen Hong, Halliday Alexa, Xi Yuanxin, Wang Jing, Gibbons Don L, Zhang Jianjun, Laughney Ashley M, Elamin Yasir, Vokes Natalie I, Le Xiuning, Heymach John V</div>
+<div class="meta">DOI: 10.1016/j.ccell.2026.11.008</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43139028/">https://pubmed.ncbi.nlm.nih.gov/43139028/</a></div>
+<div class="meta">Keywords: DTPCs、EGFR、KRT17、LUAD、drug-tolerant persister cells、lung adenocarcinoma、osimertinib、targeted therapy</div>
+<div class="reason"><span class="abs-label">推荐理由</span>使用单细胞RNA测序技术，但研究肺癌药物耐受，与用户线虫基因组进化及T2T组装方向不符。</div>
+<div class="abstract"><span class="abs-label">背景</span>药物耐受持续细胞（DTPCs）是耐药疾病最早的子代，在靶向治疗耐药中发挥关键作用。本研究聚焦于EGFR突变肺腺癌残留病中的DTPCs，探索其异质性及耐药机制。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>利用单细胞RNA测序技术，对体外和体内EGFR突变肺腺癌残留病模型进行分析；通过基因扰动实验验证KRT17的功能；并结合临床样本验证KAB DTPCs的存在及富集情况。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现EGFR突变DTPCs中存在KRT17+KRT5-异常基底样（KAB）细胞群，该群体肺泡特征减少，标记非重叠群体并上调多种耐药机制。KRT17基因扰动可改变DTPC对奥希替尼的敏感性。KAB DTPCs在奥希替尼初始治疗后的残留病中显著富集，且在ALK融合、RET融合和KRAS突变肺腺癌的靶向治疗后也出现。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>研究提出EGFR突变细胞可汇聚至可塑性的KAB状态，该状态作为多能祖细胞可利用多种机制抵抗靶向治疗，为理解靶向治疗耐药机制及开发克服耐药的策略提供了新视角。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19239&amp;v=1&amp;s=57212dd80b0ae730" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19239&amp;v=2&amp;s=92e12730337dfc83" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19239&amp;v=3&amp;s=1967cb8b166d63a5" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19239&amp;v=4&amp;s=62d4eb98b4f839fd" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19239&amp;v=5&amp;s=78fc22d30e587574" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 10 <span class="badge cat-reference">Reference</span> · 34 分</div>
+      <div class="card-title"><span class="badge cat-module">脑图谱</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43139919/">Decoding molecular and cellular underpinnings of macroscopic spatial brain phenotypes with ZOOM.</a></div>
+      <div class="card-title-zh">利用ZOOM解码宏观空间脑表型的分子与细胞基础</div>
+      <div class="news">为解决宏观脑组织结构与细胞分子机制难以关联的问题，作者开发了ZOOM框架整合空间信息基因选择与单细胞评分，发现ITGA11相关转录程序与感觉运动-视觉梯度相关，且恢复初级视觉皮层谷氨酸能神经元中Itga11表达可挽救视觉引导运动缺陷与神经元低兴奋性，推动空间转录组学向单细胞分辨率脑表型解析发展。</div>
+      <div class="meta">Nature methods · 2026-12-04</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Nie Shuyang, An Dadao, Zhao Qikun, Zhou Zhuchen, Zhang Ziyi, Zhu Jinjin, Liu Mengting, Zhang Shuo, Wang Yifei, Chen Zhong, Liao Jie, Zheng Yanrong</div>
+<div class="meta">DOI: 10.1038/s41592-026-03348-8</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43139919/">https://pubmed.ncbi.nlm.nih.gov/43139919/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>聚焦脑成像与单细胞转录组整合，与用户基因组组装及线虫研究方向无关。</div>
+<div class="abstract"><span class="abs-label">背景</span>将宏观脑组织结构与细胞和分子机制联系起来仍具挑战性。现有方法难以在单细胞分辨率下建立宏观脑影像表型与分子细胞特征之间的关联。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究开发了ZOOM（Zoom from Macro to Micro）框架，通过结合空间信息基因选择与稳健的单细胞评分方法，将影像转录组学桥接至单细胞分辨率。研究在空间自相关零模型、具有预定义细胞来源的合成表型以及具有同源靶点的正电子发射断层成像图谱上验证了该方法。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>ZOOM控制了假阳性富集，并以比替代方法更高的细胞特异性恢复了预期信号。将其应用于六个人类功能、结构、代谢和电生理脑图谱，ZOOM鉴定出生物学上相一致的细胞群体和分子程序。对感觉运动-视觉梯度的分析优先确定了第5/6层端脑内投射Car3神经元（intratelencephalic Car3 neurons）及与ITGA11相关的转录程序。在多巴胺转运体缺陷小鼠中，Itga11在深层视觉皮层兴奋性神经元中的表达降低；在初级视觉皮层谷氨酸能神经元中恢复Itga11表达可挽救视觉引导的运动缺陷和神经元低兴奋性。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>ZOOM提供了一个统计学上严谨的框架，可将空间脑表型转化为可实验验证的单细胞分辨率假设，为从宏观到微观的脑科学研究提供了重要的方法论工具。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19246&amp;v=1&amp;s=7d2b5c0d6b85e23b" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19246&amp;v=2&amp;s=d523ff72e04b451f" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19246&amp;v=3&amp;s=9de293ef3685dd51" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19246&amp;v=4&amp;s=4a3142b5d05d81e4" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19246&amp;v=5&amp;s=49aefb3f42464f48" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 11 <span class="badge cat-reference">Reference</span> · 32 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43143187/">DDR and TMEM132 genes control progenitor targeting and regenerative assembly of the planarian eye.</a></div>
+      <div class="card-title-zh">DDR和TMEM132基因控制涡虫前体细胞的靶向迁移与眼的再生组装</div>
+      <div class="news">为揭示成体器官再生的前体细胞组装机制，作者利用单细胞RNA测序结合FISH验证和RNAi筛选，发现DDR-1通过结合肌肉细胞外基质防止眼祖细胞过早分化，TMEM132-1则调控眼细胞类型的异质性关联，两者协同调控涡虫眼的再生组装，为理解进化保守的器官发生原理提供了新视角。</div>
+      <div class="meta">Developmental biology · 2026-12-05</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Place Chaeli, Lo Katherine, Clark Eleanor, Petersen Christian P</div>
+<div class="meta">DOI: 10.1016/j.ydbio.2026.109414</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43143187/">https://pubmed.ncbi.nlm.nih.gov/43143187/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>单细胞测序研究涡虫眼再生，虽方法相关但物种与主题与用户核心兴趣差距较大。</div>
+<div class="abstract"><span class="abs-label">背景</span>成体器官再生过程中，多能前体细胞如何精确地自我组装形成新器官是再生生物学中尚未解决的核心问题。涡虫（planarian）眼是研究再生过程中从头器官发生（de novo organogenesis）的经典模型。在该过程中，多能成体干细胞分化为ovo+迁移性前体细胞，在体壁肌肉产生的Wnt和FGFRL信号引导下靶向眼区，随后分化为光感受器神经元（PRNs）和色素性视杯（OC）细胞，最终完成眼的成熟。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者利用单细胞RNA测序（scRNA-seq）表征再生过程中眼祖细胞的转录组，并通过荧光原位杂交（FISH）验证和RNAi筛选来鉴定眼再生的调控因子。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现ddr-1基因具有防止迁移性眼前体细胞过早终末分化的功能；鉴于DDR编码胶原受体，而体壁肌肉是涡虫胶原的主要来源，提示眼前体细胞可能通过与肌肉细胞外基质（ECM）的相互作用实现再生中的正确部署。此外，tmem132-1敲降导致一种新的眼形态发生表型，即眼细胞类型间的异质性关联失败。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了眼再生通路中的新步骤，并提示DDR和TMEM132在前体细胞迁移和协调器官组装中具有保守的古老作用，为理解再生过程中的器官发生机制提供了新见解。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19266&amp;v=1&amp;s=ab882d1aed6372a4" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19266&amp;v=2&amp;s=49bf04f0a25053b1" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19266&amp;v=3&amp;s=d1181b1afb9b3e64" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19266&amp;v=4&amp;s=719ae1dc4a8088ae" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19266&amp;v=5&amp;s=0a1b7c070b7e68a6" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 12 <span class="badge cat-reference">Reference</span> · 32 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43138407/">Single-cell and bulk transcriptomics reveal immune-telomere biomarkers in colorectal cancer.</a></div>
+      <div class="card-title-zh">单细胞与批量转录组学揭示结直肠癌中的免疫-端粒生物标志物</div>
+      <div class="news">针对结直肠癌免疫相关端粒生物标志物缺乏的难题，研究者整合单细胞与批量转录组学数据，发现CCNA2、CHEK1等7个基因可作为免疫细胞相关端粒标志物用于患者风险分层，并揭示T细胞在其中的关键作用，为结直肠癌靶向治疗提供新依据。</div>
+      <div class="meta">PloS one · 2026-12-04</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Liang Ning, Ding Jie, Feng Yankang, Wei Junlong, Wang Zhongjun, Zheng Feiyang, Du Yongsheng, Gao Guanli, Wei Xiaolong, Shen Zhufu</div>
+<div class="meta">DOI: 10.1371/journal.pone.0361183</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43138407/">https://pubmed.ncbi.nlm.nih.gov/43138407/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>虽涉及端粒与单细胞测序，但聚焦人类癌症而非用户关注的无间隙基因组组装与线虫进化。</div>
+<div class="abstract"><span class="abs-label">背景</span>结直肠癌（colorectal cancer, CRC）是全球最常见的恶性肿瘤之一。长端粒亚群在调控癌细胞增殖中发挥重要作用。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究从公共数据库收集转录组数据，通过差异分析和回归分析筛选端粒相关免疫生物标志物，构建预后风险模型；并进行功能富集分析、免疫微环境分析、药物敏感性分析及单细胞分析，最后用临床样本进行验证。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>经多轮筛选鉴定出CCNA2、CHEK1、BRCA1、SNAI1、TERT、PLCB4和PLCG2共7个生物标志物。风险模型将CRC患者分为高风险组（HRG）和低风险组（LRG），HRG患者预后较差。两组在丙酸代谢通路、22种免疫细胞（包括活化B细胞，adj. p&lt;0.05）及168种药物IC50值（如乙胺嘧啶，p&lt;0.05）方面存在差异。单细胞分析鉴定出9种细胞类型，T细胞差异表达PLCG2、CCNA2和CHEK1。RT-qPCR验证7个标志物表达模式与生物信息学预测一致。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>CCNA2、CHEK1、BRCA1、SNAI1、TERT、PLCB4和PLCG2是与结直肠癌免疫细胞相关的端粒相关基因，为CRC的靶向治疗奠定了基础。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19362&amp;v=1&amp;s=89512e1147ca0445" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19362&amp;v=2&amp;s=19cb95fae6f0c412" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19362&amp;v=3&amp;s=80a2fecf55f4cdd0" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19362&amp;v=4&amp;s=9e15553713c78995" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19362&amp;v=5&amp;s=2376bc4053371fae" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 13 <span class="badge cat-reference">Reference</span> · 32 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43139027/">Coupled MAPK output and lineage identity define modes of osimertinib resistance in EGFR-mutant lung adenocarcinoma.</a></div>
+      <div class="card-title-zh">MAPK输出与谱系身份偶联定义EGFR突变肺腺癌中奥希替尼耐药的模式</div>
+      <div class="news">为揭示EGFR突变肺腺癌奥希替尼耐药的肿瘤演化机制，研究者通过单核RNA测序联合临床基因组测序绘制83例患者治疗全程的转录图谱，发现MAPK信号输出与谱系身份耦合定义了两种耐药模式——MAPK再激活伴腺癌身份保留，以及MAPK低转录状态伴随谱系可塑性，为基于信号状态和谱系特征的精准干预策略提供依据。</div>
+      <div class="meta">Cancer cell · 2026-12-04</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Zatzman Matthew, Quintanal-Villalonga Alvaro, Salehi Sohrab, Ceglia Nicholas, Lee Jake June-Koo, Pupo Amanda N, Falcon Christina J, Lankford Corey, Snopkowski Catherine, Bhanot Umesh K, Ray-Kirton Jordana, Yang Soo-Ryum, Aly Rania G, Rusk Nicole, Masilionis Ignas, Chaudhary Ojasvi, Manoj Parvathy, Chaligne Ronan, McPherson Andrew, Rudin Charles M, Shah Sohrab P, Yu Helena A</div>
+<div class="meta">DOI: 10.1016/j.ccell.2026.11.005</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43139027/">https://pubmed.ncbi.nlm.nih.gov/43139027/</a></div>
+<div class="meta">Keywords: EGFR、LUAD、MAPK signaling、drug resistance、histological transformation、lineage plasticity、lung adenocarcinoma、osimertinib、single-nucleus RNA sequencing、spatial transcriptomics</div>
+<div class="reason"><span class="abs-label">推荐理由</span>虽涉及单细胞测序技术，但聚焦肺癌耐药机制，与用户关注的T2T基因组组装和线虫进化研究无关。</div>
+<div class="abstract"><span class="abs-label">背景</span>表皮生长因子受体（EGFR）突变肺腺癌约占非小细胞肺癌的20%，几乎所有患者在使用EGFR酪氨酸激酶抑制剂治疗后都会复发。肿瘤进化和细胞状态可塑性如何塑造治疗耐药性尚待深入研究。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者对83例患者样本进行单核RNA测序以绘制转录状态分化图谱，并结合临床基因组测序分析继发性丝裂原活化蛋白激酶（MAPK）改变，对比治疗初治、微小残留病（MRD）和疾病进展阶段的差异。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现MAPK信号与谱系身份存在偶联关系，导致两种典型耐药模式：MAPK再激活伴腺癌身份保留，以及MAPK低转录状态伴随谱系可塑性。低分化状态在治疗前罕见但可检测到，在疾病进展时富集，无论是否伴有组织学转化；纵向配对样本证实了这一点。此外，研究者在MRD阶段发现了一种趋同的表型瓶颈。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究为基于信号输出、谱系身份和基因组背景指导的主动治疗策略提供了理论依据，有助于在MRD阶段提前干预以改善EGFR突变肺腺癌患者的治疗结局。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19298&amp;v=1&amp;s=10f86bb2990e7772" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19298&amp;v=2&amp;s=3233e10ec197f993" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19298&amp;v=3&amp;s=491ba057c3a63cc3" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19298&amp;v=4&amp;s=f842cd6a46265e1c" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19298&amp;v=5&amp;s=bc16d0b6b10340db" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <h2 class="module-head">动物适应与生理</h2>
+    <div class="card">
+      <div class="card-head">Rank 15 <span class="badge cat-reference">Reference</span> · 30 分</div>
+      <div class="card-title"><span class="badge cat-module">极端环境适应</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43143107/">Reference genomes of four miniature and non-miniature cypriniform fishes inhabiting acidic peat-swamp forest blackwaters of Southeast Asia.</a></div>
+      <div class="card-title-zh">四种栖息于东南亚酸性泥炭沼泽森林黑水的小型及非小型鲤形目鱼类参考基因组</div>
+      <div class="news">为揭示东南亚酸性泥炭沼泽黑水极端环境中鱼类适应与小型化的遗传机制，研究者构建了四种鲤形目鱼类的染色体级别参考基因组，发现早熟型小型化鱼类存在显著的内含子长度缩减，且不同谱系间转座元件组成与丰度呈现特异性差异，为极端环境适应与体型演化的基因组基础研究提供了关键资源。</div>
+      <div class="meta">G3 (Bethesda, Md.) · 2026-12-06</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Sudasinghe Hiranya, Liu Zuyao, Triginer-Llabrés Laura, Hui Tan Heok, Britz Ralf, Salzburger Walter, Peichel Catherine L, Rüber Lukas</div>
+<div class="meta">DOI: 10.1093/g3journal/jkag327</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43143107/">https://pubmed.ncbi.nlm.nih.gov/43143107/</a></div>
+<div class="meta">Keywords: Paedocypris、Sundadanio、Danionidae、genome assembly、miniaturization</div>
+<div class="reason"><span class="abs-label">推荐理由</span>虽涉及基因组组装，但仅为pseudo-chromosome水平，且物种为鱼类，与用户关注的T2T完整体组装及线虫研究差距较大。</div>
+<div class="abstract"><span class="abs-label">背景</span>东南亚泥炭沼泽森林的黑水是全球最极端的淡水环境之一，具有极低pH值、有限营养和缺氧等特征。尽管条件严酷，这些黑水栖息地仍孕育了丰富的淡水鱼类多样性，包括多个独立适应这些极端条件并表现出极端体型小型化（miniaturization）的谱系。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究为四种特有于泥炭沼泽森林生态系统的鲤形目（Cypriniformes）物种构建了高质量、带注释的参考基因组，包括：Paedocypris sp.、Sundadanio atomus、Boraras brigittae 和 Rasbora kalochroma。研究采用k-mer评估和BUSCO评估对基因组组装质量进行检验，并进行了重复序列分析和基因注释。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>基因组大小范围为401-1,290 Mb，杂合度为0.34-1.7%。所有基因组组装均达到拟染色体水平连续性，k-mer完整性&gt;99%，BUSCO完整性为94.5-98.9%。重复序列分析揭示了转座元件（transposable element）景观和丰度的谱系特异性差异；基因注释发现幼态持续型小型化物种（progenetic miniatures）存在显著的内含子长度缩减。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些独立演化的重复谱系为研究极端环境适应以及小型化的基因组基础提供了有力的比较框架。研究所产生的参考基因组资源将有助于深入理解鱼类对极端酸性黑水环境的适应机制及体型小型化的分子基础。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19281&amp;v=1&amp;s=984d72a5513218cb" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19281&amp;v=2&amp;s=c48ab5ceb2d7c15d" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19281&amp;v=3&amp;s=e1fe71e55ef85bb1" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19281&amp;v=4&amp;s=f3deb45934541f83" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouhao4%40genomics.cn&amp;p=19281&amp;v=5&amp;s=22270d99c47f1e91" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+
+    <h2>今日推荐文献价值总结</h2>
+    <p class="section-sub">趋势分析层 · 今日论文整体反映出的研究方向与技术趋势</p>
+    <div class="summary-box">今日推荐文献涵盖基因组组装、三维基因组演化、单细胞与空间组学、表观遗传学及免疫基因组学等方向。技术层面呈现两大趋势：一是T2T（端粒到端粒）完整基因组与长读长测序应用显著增加，多篇Must Read与Important论文基于三代测序技术解析着丝粒表观动态、构建重组图谱；二是单细胞与空间组学深度整合，约半数论文涉及scRNA-seq、snRNA-seq或空间转录组学，并与谱系追踪、功能验证实验紧密结合。此外，泛基因组图与机器学习在非模式生物研究中的工具价值逐步显现。对研究者而言，今日文献提供了从方法学（T2T组装、空间表型解析框架ZOOM）到机制研究（耐药细胞状态可塑性、器官再生前体组装）的多层次参考，尤其有助于关注基因组结构变异、表观遗传可塑性及肿瘤演化动态的研究者把握技术前沿与选题方向。</div>
+
+    <h2>新增关键词</h2>
+    <p class="section-sub">有想看但没收到的方向？直接填写提交，次日检索即生效</p>
+    <div class="feedback-box">
+      <input type="text" class="kw-input" maxlength="200"
+             placeholder="如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）">
+      <button type="button" class="feedback-btn kw-submit" data-url="https://lab-feedback.2056939961.workers.dev/kw?u=zhouhao4%40genomics.cn&amp;d=2026-12-07&amp;s=5bf7d8957ffed9b6">提交关键词</button>
+      <span class="kw-status"></span>
+    </div>
+
+    <h2>用文献优化关键词</h2>
+    <p class="section-sub">粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效</p>
+    <div class="feedback-box">
+      <textarea class="sp-input" rows="4" maxlength="2000"
+                placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+      <button type="button" class="feedback-btn sp-submit" data-url="https://lab-feedback.2056939961.workers.dev/sp?u=zhouhao4%40genomics.cn&amp;d=2026-12-07&amp;s=5bf7d8957ffed9b6">提交文献</button>
+      <span class="sp-status"></span>
+    </div>
+
+    <p class="footer">Lab Literature Intelligence System · 推荐等级由个性化评分引擎（六维加权）生成</p>
+  </div>
+<script>
+// 网页版五星反馈：fetch 调用 Worker /fb（format=json + CORS），成功原地高亮并显示
+// "已记录"，失败原地提示"请重试"，均不跳页、不丢页面状态。签名 URL 由 Python 侧
+// 生成页面时逐星预算好嵌入 data-url（见 digest_builder._page_star_row）。
+(function () {
+  document.querySelectorAll(".star-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var row = btn.closest(".stars");
+      var status = row.querySelector(".stars-status");
+      status.className = "stars-status";
+      status.textContent = "记录中…";
+      fetch(btn.dataset.url + "&format=json", { headers: { "Accept": "application/json" } })
+        .then(function (resp) {
+          return resp.json().then(function (data) {
+            if (!resp.ok || !data.ok) { throw new Error("feedback rejected"); }
+            row.querySelectorAll(".star-btn").forEach(function (b) { b.classList.remove("selected"); });
+            btn.classList.add("selected");
+            status.classList.add("ok");
+            status.textContent = "已记录";
+          });
+        })
+        .catch(function () {
+          status.classList.add("err");
+          status.textContent = "记录失败，请重试";
+        });
+    });
+  });
+})();
+// 网页版新增关键词：页内直接填写提交，fetch Worker /kw（签名 URL 由 Python 侧
+// 生成页面时预算好嵌入 data-url，关键词本体提交时追加 &k=）。成功禁用输入并显示
+// "已提交"，失败原地提示可重试，均不跳页、不丢页面状态。
+(function () {
+  var btn = document.querySelector(".kw-submit");
+  if (!btn) { return; }
+  var box = btn.closest(".feedback-box");
+  var input = box.querySelector(".kw-input");
+  var status = box.querySelector(".kw-status");
+  function submit() {
+    var kw = input.value.trim();
+    if (!kw) {
+      status.className = "kw-status err";
+      status.textContent = "请先填写关键词";
+      return;
+    }
+    btn.disabled = true;
+    status.className = "kw-status";
+    status.textContent = "提交中…";
+    fetch(btn.dataset.url + "&k=" + encodeURIComponent(kw) + "&format=json",
+          { headers: { "Accept": "application/json" } })
+      .then(function (resp) {
+        return resp.json().then(function (data) {
+          if (!resp.ok || !data.ok) { throw new Error("keyword rejected"); }
+          input.disabled = true;
+          status.classList.add("ok");
+          status.textContent = "已提交，次日检索生效";
+        });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.classList.add("err");
+        status.textContent = "提交失败，请重试";
+      });
+  }
+  btn.addEventListener("click", submit);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !btn.disabled) { submit(); }
+  });
+})();
+// 网页版"用文献优化关键词"：多行粘贴 DOI（10.xxxx/... 形态）或 PMID（纯数字），
+// 每行一个、一次 ≤10 篇，前端先逐行校验，非法行原地报错不提交；合法则 fetch
+// Worker /sp（签名 URL 由 Python 侧生成页面时预算好嵌入 data-url，文献列表提交时
+// 追加 &sp=）。成功禁用输入并显示"已提交，明日生效"，失败原地提示可重试。
+(function () {
+  var btn = document.querySelector(".sp-submit");
+  if (!btn) { return; }
+  var box = btn.closest(".feedback-box");
+  var input = box.querySelector(".sp-input");
+  var status = box.querySelector(".sp-status");
+  var DOI_RE = /^10\.\d{4,9}\/\S+$/;
+  var PMID_RE = /^\d+$/;
+  btn.addEventListener("click", function () {
+    var lines = input.value.split("\n").map(function (s) { return s.trim(); })
+      .filter(function (s) { return s; });
+    if (!lines.length) {
+      status.className = "sp-status err";
+      status.textContent = "请先粘贴 DOI 或 PMID（每行一个）";
+      return;
+    }
+    if (lines.length > 10) {
+      status.className = "sp-status err";
+      status.textContent = "一次最多提交 10 篇，请删减后再试";
+      return;
+    }
+    for (var i = 0; i < lines.length; i++) {
+      if (!DOI_RE.test(lines[i]) && !PMID_RE.test(lines[i])) {
+        status.className = "sp-status err";
+        status.textContent = "第 " + (i + 1) + " 行不是合法的 DOI 或 PMID：" + lines[i];
+        return;
+      }
+    }
+    btn.disabled = true;
+    status.className = "sp-status";
+    status.textContent = "提交中…";
+    fetch(btn.dataset.url + "&sp=" + encodeURIComponent(lines.join("\n")) + "&format=json",
+          { headers: { "Accept": "application/json" } })
+      .then(function (resp) {
+        return resp.json().then(function (data) {
+          if (!resp.ok || !data.ok) { throw new Error("seed papers rejected"); }
+          input.disabled = true;
+          status.classList.add("ok");
+          status.textContent = "已提交，明日生效";
+        });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.classList.add("err");
+        status.textContent = "提交失败，请重试";
+      });
+  });
+})();
+</script>
+</body>
+</html>

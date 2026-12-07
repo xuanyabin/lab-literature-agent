@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Literature Intelligence Report · 2026-12-07</title>
+<style>
+  body { margin: 0; padding: 0; background: #f4f5f7; font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; color: #24292f; }
+  .container { max-width: 720px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 4px; padding-left: 10px; border-left: 4px solid #1f6feb; }
+  .section-sub { color: #57606a; font-size: 12px; margin: 0 0 10px 14px; }
+  .hello { color: #57606a; font-size: 14px; margin: 0 0 8px; }
+  .overview { background: #ffffff; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 12px; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #d0d7de; }
+  summary.detail-toggle { cursor: pointer; color: #1f6feb; font-size: 13px; font-weight: 600; padding: 8px 0 2px; display: list-item; list-style-position: inside; }
+  .title-link { color: #0969da; text-decoration: none; font-weight: 600; }
+  .news { margin-top: 6px; line-height: 1.7; }
+  .meta { color: #57606a; font-size: 12px; margin-top: 6px; word-break: break-all; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+  .cat-must { background: #ffebe9; color: #cf222e; border: 1px solid #ff818266; }
+  .cat-important { background: #fff8c5; color: #9a6700; border: 1px solid #d4a72c66; }
+  .cat-reference { background: #ddf4ff; color: #0969da; border: 1px solid #54aeff66; }
+  .cat-ignore { background: #f6f8fa; color: #57606a; border: 1px solid #d0d7de; }
+  .cat-module { background: #fbefff; color: #8250df; border: 1px solid #d8b9ff66; }
+  .cat-type { background: #f6f8fa; color: #57606a; border: 1px solid #d0d7de; }
+  h2.module-head { font-size: 14px; color: #57606a; border-left-color: #8250df; margin: 22px 0 10px; }
+  .card { background: #ffffff; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .card-head { font-size: 13px; font-weight: 600; color: #57606a; margin-bottom: 6px; }
+  .card-title { font-size: 15px; font-weight: 600; line-height: 1.5; }
+  .card-title-zh { font-size: 14px; color: #3b434d; line-height: 1.5; margin-top: 2px; }
+  .abstract { font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d0d7de; }
+  .reason { font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 10px; }
+  .abs-label { display: inline-block; font-size: 11px; font-weight: 600; color: #57606a; background: #f6f8fa; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .summary-box { background: #ffffff; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.8; }
+  .feedback-box { background: #ffffff; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.8; }
+  .feedback-btn { display: inline-block; margin-top: 10px; background: #1f6feb; color: #ffffff; font-weight: 600; font-size: 14px; border-radius: 6px; padding: 8px 18px; text-decoration: none; }
+  .stars { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d0d7de; font-size: 13px; }
+  .stars a.star { display: inline-block; margin: 0 2px; text-decoration: none; font-size: 16px; }
+  .star-btn { display: inline-block; margin: 0 2px; padding: 2px 4px; font-size: 16px; line-height: 1.2;
+              background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+  .star-btn:hover { background: #f6f8fa; border-color: #d0d7de; }
+  .star-btn.selected { background: #fff8c5; border-color: #d4a72c; }
+  .stars-hint { color: #8c959f; font-size: 11px; margin-left: 6px; }
+  .stars-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .stars-status.ok { color: #1a7f37; font-weight: 600; }
+  .stars-status.err { color: #cf222e; font-weight: 600; }
+  .kw-input { width: 100%; max-width: 420px; box-sizing: border-box; font-size: 14px;
+              padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px; }
+  .kw-input:focus { outline: none; border-color: #1f6feb; }
+  .kw-submit { border: none; cursor: pointer; }
+  .kw-submit:disabled { background: #8c959f; cursor: default; }
+  .kw-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .kw-status.ok { color: #1a7f37; font-weight: 600; }
+  .kw-status.err { color: #cf222e; font-weight: 600; }
+  .sp-input { width: 100%; max-width: 420px; box-sizing: border-box; font-size: 14px;
+              padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px;
+              font-family: inherit; resize: vertical; }
+  .sp-input:focus { outline: none; border-color: #1f6feb; }
+  .sp-submit { border: none; cursor: pointer; }
+  .sp-submit:disabled { background: #8c959f; cursor: default; }
+  .sp-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .sp-status.ok { color: #1a7f37; font-weight: 600; }
+  .sp-status.err { color: #cf222e; font-weight: 600; }
+  .footer { color: #8c959f; font-size: 12px; text-align: center; margin-top: 32px; }
+  a { color: #0969da; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daily Literature Intelligence Report · 2026-12-07</h1>
+    <p class="hello">zhouchengran，你好。今日为你筛选出 15 篇论文：点击卡片"详情"展开作者、摘要与推荐理由；卡片底部可直接进行重要性反馈（点击即记录，无需跳转）。</p>
+<div class="overview">过去 3 天全库新增 830 篇 · 命中您的关键词 82 篇 · 本次推送 15 篇（必读 0 · 重要 4 · 参考 11）</div>
+
+    <h2>今日论文（15 篇）</h2>
+    <p class="section-sub">按推荐排序 · 详情默认折叠，点击展开</p>
+    <h2 class="module-head">基因组演化与多样性</h2>
+    <div class="card">
+      <div class="card-head">Rank 1 <span class="badge cat-important">Important</span> · 74 分</div>
+      <div class="card-title"><span class="badge cat-module">比较基因组学</span><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43139907/">Diversity and evolution of three-dimensional genome organization across the tree of life.</a></div>
+      <div class="card-title-zh">生命之树中三维基因组组织的多样性与演化</div>
+      <div class="news">为弥补三维基因组组织在演化基因组学中的研究空白，作者系统整合多尺度基因组架构与调控机制，发现3D染色质组织的多样性贯穿生命树，并将重塑对基因组可塑性、适应及物种形成的理解。</div>
+      <div class="meta">Nature ecology &amp; evolution · 2026-12-04</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Marín-Gual Laia, Álvarez-González Lucía, Ruiz-Herrera Aurora</div>
+<div class="meta">DOI: 10.1038/s41559-026-03240-w</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43139907/">https://pubmed.ncbi.nlm.nih.gov/43139907/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>三维基因组演化综述，直接关联演化基因组学与适应性进化，契合用户核心研究兴趣。</div>
+<div class="abstract"><span class="abs-label">背景</span>基因组组织在生命之树的深层分支中具有高度多样性。基因组大小和结构在不同物种间差异显著，受染色体重排、生态压力和演化历史的影响。虽然基因组演化通常通过线性DNA序列变异来研究，但基因调控实际上是在三维（3D）核环境中进行的。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本综述综合了目前关于生命之树中3D染色质组织多样性与演化的知识，整合了基因组结构与调控的多个尺度。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>长距离染色质相互作用影响调控网络和基因组稳定性，但3D空间维度仍是基因组演化中一个尚未充分探索的方面。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>将3D基因组生物学纳入演化基因组学，将重新构建我们对基因组可塑性、适应和物种形成的理解。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19257&amp;v=1&amp;s=1b7c3ef6abb1b89d" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19257&amp;v=2&amp;s=a00adc15eeb3f572" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19257&amp;v=3&amp;s=90a21f3c2e41b1b5" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19257&amp;v=4&amp;s=a422caa64c6ba052" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19257&amp;v=5&amp;s=f2f9f514a37b7c76" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 2 <span class="badge cat-important">Important</span> · 64 分</div>
+      <div class="card-title"><span class="badge cat-module">泛基因组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://doi.org/10.1038/s41586-026-11261-5">Pangenome filtering and Asgard contributions to eukaryotes</a></div>
+      <div class="news">为厘清阿斯加德古菌对真核生物的演化贡献，研究者建立泛基因组过滤方法，系统筛选出该古菌门向真核生物基因库转移的关键遗传证据，为揭示真核起源提供新线索。</div>
+      <div class="meta">Nature · 2026-12-02</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">McInerney James O., Martin William F.</div>
+<div class="meta">DOI: 10.1038/s41586-026-11261-5</div>
+<div class="meta"><a href="https://doi.org/10.1038/s41586-026-11261-5">https://doi.org/10.1038/s41586-026-11261-5</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>直接涉及用户核心关键词pangenome，且探索真核生物起源，与进化基因组学高度契合。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=18822&amp;v=1&amp;s=e3c60fa864a67b50" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=18822&amp;v=2&amp;s=42abe7f202f00b6c" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=18822&amp;v=3&amp;s=ed9caac5aa0546d6" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=18822&amp;v=4&amp;s=aa0ade3e90433e2d" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=18822&amp;v=5&amp;s=626bfd088c88527d" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 4 <span class="badge cat-important">Important</span> · 60 分</div>
+      <div class="card-title"><span class="badge cat-module">系统发育基因组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43143106/">Phylogenomics reveals pervasive introgression in global hare species of the genus Lepus.</a></div>
+      <div class="card-title-zh">系统基因组学揭示全球兔属（Lepus）物种中普遍的基因渗入现象</div>
+      <div class="news">针对兔属物种因快速辐射和形态趋同导致系统发育关系长期悬而未决的问题，研究团队基于225个个体的全基因组数据，整合系统发育网络建模与基因流定量分析，发现深层不完全谱系分选与普遍历史基因渗入共同驱动了兔属的网状演化，揭示网状进化而非简单分支发生是其多样化的核心机制，为哺乳动物快速辐射类群的演化研究提供了关键基因组资源。</div>
+      <div class="meta">Molecular biology and evolution · 2026-12-06</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Lin Chen, Fu Yuan, Li Haimeng, Liao Ziyan, Ma Yue, Liu Boyang, Diao Yue, He Fengping, Xu Kuo, Cui Liangyu, Liu Wei, Duan Yubao, Liu Weishi, Lin Yu, Lu Xiancui, Hou Zhijun, Li Qiye, Shan Wenjuan, Li Jialing, Ge Deyan, Tian Yinping, Lan Tianming, Bai Suying</div>
+<div class="meta">DOI: 10.1093/molbev/msag293</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43143106/">https://pubmed.ncbi.nlm.nih.gov/43143106/</a></div>
+<div class="meta">Keywords: Lepus、Biogeography、Introgression、Phylogenomics、Reticulate evolution</div>
+<div class="reason"><span class="abs-label">推荐理由</span>兔属全球物种的网状演化与基因渗入分析，为哺乳动物适应性辐射研究提供系统基因组学范式。</div>
+<div class="abstract"><span class="abs-label">背景</span>兔属（Lepus）具有全球性分布和显著的生态适应性，但其快速辐射演化及广泛的形态趋同导致物种界限模糊，系统发育与进化历史长期未能解决。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究对132个新采样个体进行全基因组测序，涵盖8个兔属物种，并整合93个已发表基因组，共覆盖19个兔属物种；通过大规模系统基因组分析、系统发育网络建模和基因流定量分析进行研究。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现广泛的拓扑冲突和严重的核质 discordance，明确否定了该属严格二分叉演化模型；现存兔类的镶嵌基因组由深层不完全谱系分选（ILS）和普遍的历史基因渗入杂交共同塑造；兔属起源于中新世（约18.33 Ma）的近北极区，随后在古北区发生爆发式辐射，并经历多次反向扩散和跨大陆迁移；种群动态轨迹显示在纳因纳贡拉冰期（0.78-0.50 Ma）期间存在同步的种群瓶颈。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>本研究解决了长期的分类学争议，表明网状演化而非简单的支系分化是兔属多样化的主要驱动力，并为理解这一生态韧性类群的适应性提供了基础基因组资源。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19249&amp;v=1&amp;s=3e640318a90c24a7" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19249&amp;v=2&amp;s=f49579490026048d" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19249&amp;v=3&amp;s=993697d117f7eaf1" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19249&amp;v=4&amp;s=0009609ed37df882" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19249&amp;v=5&amp;s=2178699ee69f833c" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 8 <span class="badge cat-reference">Reference</span> · 52 分</div>
+      <div class="card-title"><span class="badge cat-module">泛基因组学</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43143491/">A camel immune pangenome graph reveals candidate genetic determinants associated with camel pox resistance.</a></div>
+      <div class="card-title-zh">骆驼免疫泛基因组图揭示与骆驼痘抗性相关的候选遗传决定因素</div>
+      <div class="news">针对骆驼免疫遗传学研究匮乏且线性参考基因组掩盖免疫位点变异的问题，研究者基于10个高连续性基因组组装构建首个骆驼免疫泛基因组图，发现IFIT和TRIM抗病毒家族中存在骆驼特异性基因扩张，为解析骆驼痘抗性机制提供了可查询的图基因组资源与新候选靶点。</div>
+      <div class="meta">Mammalian genome : official journal of the International Mammalian Genome Society · 2026-12-05</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Abdel-Aziem Sekena H</div>
+<div class="meta">DOI: 10.1007/s00335-026-10293-6</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43143491/">https://pubmed.ncbi.nlm.nih.gov/43143491/</a></div>
+<div class="meta">Keywords: Camel pox、Disease resistance、Immunogenomics、Machine learning、Pangenome graph、Structural variation</div>
+<div class="reason"><span class="abs-label">推荐理由</span>骆驼泛基因组构建方法可直接迁移至高原/极地哺乳动物适应性研究，IFIT/TRIM基因家族扩张与抗病毒免疫适应相关。</div>
+<div class="abstract"><span class="abs-label">背景</span>骆驼痘由骆驼痘病毒（CMLV）引起，在干旱游牧系统中造成严重经济损失，但个体间临床结局差异显著，提示宿主遗传成分的重要作用。然而骆驼免疫遗传学研究尚处于起步阶段，且现有研究均依赖线性参考基因组，系统性地掩盖了免疫位点的结构变异和单倍型多样性。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究从18个公开的单峰驼、双峰驼和野生骆驼基因组组装中筛选出10个高连续性组装，首次在计算机上构建了基于图结构的骆驼免疫泛基因组图（Camel Immune Pangenome Graph）。基于公开的长读长和短读长组装数据，研究者依据明确的基因本体（Gene Ontology）术语规则并结合人工筛选的关键词搜索，从CamDro3参考注释中确定了涵盖六大功能类别的438个免疫基因，提取其±50 kb侧翼区域形成276个合并窗口。随后构建了锚定参考的十基因组概念验证图。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>该泛基因组图在CamDro3参考的1.44 Mb区域内解析了12,395个气泡位点，携带13,852个等位基因变异（最长替代等位基因438 bp），捕获了SNP和短indel水平的序列变异。与牛、人和蝙蝠直系同源基因的比较基因组学分析鉴定出骆驼IFIT和TRIM抗病毒家族中的候选骆驼特异性扩张。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>本研究提供了一个可开放查询的免疫泛基因组资源及可转移的计算框架，证明图基因组学对于解析非模式家畜疾病抗性至关重要。全基因组结构变异发现、抗性代理关联检验和预测建模将在未来基于经验证的、具有品种标签的队列的Minigraph-Cactus构建中开展。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19279&amp;v=1&amp;s=d00f83484f0f00c6" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19279&amp;v=2&amp;s=c2c5026d40b80fab" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19279&amp;v=3&amp;s=970df9d277d7b974" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19279&amp;v=4&amp;s=7bde98ad4b0cc366" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19279&amp;v=5&amp;s=967887afc83e3bb9" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 11 <span class="badge cat-reference">Reference</span> · 48 分</div>
+      <div class="card-title"><span class="badge cat-module">比较基因组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43131352/">A structure-selective endonuclease drives uniparental mitochondrial DNA inheritance.</a></div>
+      <div class="card-title-zh">一种结构选择性核酸内切酶驱动单亲线粒体DNA遗传</div>
+      <div class="news">为揭示母系遗传阻断父系线粒体DNA传递的机制，作者鉴定出新型GIY-YIG核酸内切酶Hotaru，发现其通过识别mtDNA控制区十字形结构而非序列基序进行选择性切割，从而在精子发生过程中消除父系mtDNA，阐明了结构依赖性降解驱动单亲遗传的分子基础。</div>
+      <div class="meta">Science (New York, N.Y.) · 2026-12-03</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Shimomura Mayu, Yun Hwa Young, Zuzarte Philip C, Simpson Jared T, Wyatt Haley D M, Hurd Thomas R</div>
+<div class="meta">DOI: 10.1126/science.aei0263</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43131352/">https://pubmed.ncbi.nlm.nih.gov/43131352/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>单亲遗传的分子机制揭示为进化基因组学提供新视角，但果蝇模型与用户关注的哺乳动物适应性进化关联有限。</div>
+<div class="abstract"><span class="abs-label">背景</span>母系遗传（maternal inheritance）是真核生物线粒体DNA（mtDNA）遗传的普遍模式，但阻止父系mtDNA遗传的机制尚不清楚。在果蝇（Drosophila）和人类中，mtDNA在精子发生过程中被主动清除，使成熟精子的线粒体不含基因组。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究人员鉴定了一种此前未表征的GIY-YIG核酸内切酶Hotaru，分析其在果蝇精子发生过程中的表达模式、亚细胞定位及功能；并通过构建hotaru突变体，研究其对精子mtDNA保留及父系遗传的影响，同时体外验证Hotaru对mtDNA控制区十字形结构的切割活性。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>Hotaru在延长中的精子细胞（elongated spermatids）中表达并定位于线粒体基质。hotaru突变体的精子保留mtDNA，并将父系mtDNA传递给胚胎。Hotaru选择性切割mtDNA控制区内的十字形（cruciform）结构，表明mtDNA的这一意外结构特征决定了其被降解的命运。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了Hotaru作为父系mtDNA清除的核心因子，通过识别DNA结构而非序列基序来介导mtDNA降解，这一机制因其不依赖序列而 inherently 能够抵御mtDNA的高突变率，为理解单亲遗传的分子基础提供了重要见解。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19300&amp;v=1&amp;s=2e6a6e0dd2e3e42e" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19300&amp;v=2&amp;s=90ba5d0e59d8602e" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19300&amp;v=3&amp;s=a886824675e30a42" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19300&amp;v=4&amp;s=a2240d5d964ed3c0" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19300&amp;v=5&amp;s=b94ae3f8df86a2aa" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <h2 class="module-head">细胞与空间生物学</h2>
+    <div class="card">
+      <div class="card-head">Rank 3 <span class="badge cat-important">Important</span> · 63 分</div>
+      <div class="card-title"><span class="badge cat-module">脑图谱</span><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43137676/">Mechanism-Guided Animal Model Selection.</a></div>
+      <div class="card-title-zh">机制引导的动物模型选择</div>
+      <div class="news">针对临床前研究转化效率低下的难题，作者提出基于多维效度的机制引导框架，整合跨物种脑多组学图谱与人工智能生成可解释的有效性图谱，发现分子对应性不等于预测效度，而家犬等非经典物种在神经系统疾病与社会行为研究中具有独特优势，为精准动物模型选择提供了透明可复现的策略。</div>
+      <div class="meta">Integrative zoology · 2026-12-04</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Bai Muxuan, Xu Yuanfang, Zhang Zijie Scott, Cheng Rui, Zhang Yue-Dong, Zhang Ya-Ping</div>
+<div class="meta">DOI: 10.1111/1749-4877.70249</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43137676/">https://pubmed.ncbi.nlm.nih.gov/43137676/</a></div>
+<div class="meta">Keywords: animal models、artificial intelligence、cross‐species projection、multi‐omics atlases、translational brain research</div>
+<div class="reason"><span class="abs-label">推荐理由</span>比较脑多组学图谱指导动物模型选择，聚焦脑演化与跨物种分析，高度契合用户研究方向。</div>
+<div class="abstract"><span class="abs-label">背景</span>动物模型在脑研究中仍不可或缺，但临床前发现常无法转化为人类获益。传统的动物模型选择通常权衡结构效度（construct validity）、可用遗传工具与实验可操作性、历史先例、可重复终点及表型相似性，但这些标准未必能建立特定人类疾病的机制对应关系。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者提出了一种基于多维效度的机制引导框架，用于针对特定问题选择动物模型。该框架利用跨物种比较脑多组学图谱（涵盖健康、疾病和扰动状态），结合跨物种投影和任务特异性人工智能方法，将数据整合为可解释的有效性图谱，同时明确考虑不确定性和缺失证据。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>比较脑多组学图谱可揭示细胞状态、调控程序、空间组织和分子响应的跨物种保守性与差异性；跨物种投影和人工智能方法能整合这些数据形成可解释的有效性图谱。研究特别强调了非经典物种（尤其是家犬）在研究自然发生神经系统疾病、衰老和社会相关行为方面的潜力。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该策略为脑研究提供了一种透明、可重复且生物学基础扎实的模型选择方法，有助于提高转化医学的成功率。研究同时强调分子对应性并不等同于预测效度，所选模型仍需独立实验验证和人类证据支持。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19317&amp;v=1&amp;s=a0df771f3d5b9801" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19317&amp;v=2&amp;s=59b6d57b8d8ff84a" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19317&amp;v=3&amp;s=cdb53006d9b0f9c2" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19317&amp;v=4&amp;s=f3f6f9872828c897" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19317&amp;v=5&amp;s=cd4245e3d0ba8d53" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 5 <span class="badge cat-reference">Reference</span> · 57 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43135088/">Computational single-cell and spatial multi-omics approaches for decoding shared and disease-specific neuroimmune landscapes across brain disorders.</a></div>
+      <div class="card-title-zh">计算单细胞与空间多组学方法解析脑疾病共享与疾病特异性神经免疫景观</div>
+      <div class="news">为破解不同脑部疾病的单细胞与空间转录组图谱长期被孤立分析而难以识别共享免疫程序的问题，作者系统综述了跨疾病整合计算框架，发现四种反复出现的神经炎症模块（疾病相关小胶质细胞激活、干扰素刺激基因反应、补体级联再激活及糖酵解代谢重编程）具有跨诊断边界的共性，但其组织水平表现和空间架构呈现显著疾病特异性，为神经免疫疾病的机制研究和治疗策略提供了整合性分析范式。</div>
+      <div class="meta">Frontiers in immunology · 2026-11-19</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Chen Binghan, Yang Huajun, An Guipeng, Mao Xuewei</div>
+<div class="meta">DOI: 10.3389/fimmu.2026.1979260</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43135088/">https://pubmed.ncbi.nlm.nih.gov/43135088/</a></div>
+<div class="meta">Keywords: computational biology、cross-disease comparison、disease-associated microglia、neuroimmunology、single-cell transcriptomics、spatial transcriptomics</div>
+<div class="reason"><span class="abs-label">推荐理由</span>系统整合单细胞与空间多组学解析脑部疾病神经免疫景观，方法论与用户常用分析框架高度契合，可借鉴用于跨物种脑进化比较研究。</div>
+<div class="abstract"><span class="abs-label">背景</span>神经炎症参与阿尔茨海默病、帕金森病、多发性硬化、缺血性卒中和原发性脑肿瘤等多种脑疾病的发病机制，但这些疾病的单细胞与空间转录组图谱此前多被孤立分析，阻碍了对共享与疾病特异性免疫程序的理解。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本综述按分析范式而非单一疾病组织内容，系统梳理了单细胞与空间多组学分析的计算框架，包括数据整合与细胞状态注释、轨迹推断、基因调控网络重建、空间反卷积、全基因组关联研究（GWAS）到细胞类型的映射，以及细胞间通讯分析，并整合了阿尔茨海默病、胶质瘤、多发性硬化、帕金森病和卒中的跨疾病证据。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究识别出四种跨越诊断边界的复发性神经炎症模块：疾病相关小胶质细胞（DAM）活化、干扰素刺激基因反应、补体级联再激活，以及向糖酵解的代谢重编程；尽管存在这一共享核心，这些模块在组织层面的表现形式在不同疾病间差异显著，且免疫细胞组织的空间结构具有疾病特异性。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>本综述为跨脑疾病解读神经免疫细胞状态提供了比较框架，并明确了最有可能推进基于机制的治疗策略的分析与转化优先事项，包括建立统一的细胞状态命名法、在临床队列中进行前瞻性验证，以及开发能够区分神经免疫级联中相关性与因果关系的分析方法。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19208&amp;v=1&amp;s=cd62d2c63cb1b745" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19208&amp;v=2&amp;s=b3fc2d2d89a764b2" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19208&amp;v=3&amp;s=ed4d2b98dc4659bf" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19208&amp;v=4&amp;s=1dd3dbe0d7a691dd" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19208&amp;v=5&amp;s=37f33d4eefeb2bb2" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 6 <span class="badge cat-reference">Reference</span> · 56 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><span class="badge cat-type">方法学</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.12.03.771269">spDecon: a simple, unified model for spatial omics deconvolution</a></div>
+      <div class="card-title-zh">spDecon：一种简单、统一的空间组学反卷积模型</div>
+      <div class="news">针对空间组学中参考数据缺失、组织异质性等导致的信号解析难题，研究者开发了基于非负混合模型的统一框架spDecon，支持无参考、多组学联合等五种解卷积模式，在七种基准测试中总体表现最优，且组织学信息辅助与多组学联合分析能揭示单组学难以识别的精细组织结构。</div>
+      <div class="meta">bioRxiv · 2026-12-05</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Xu S., Li S., Li S., Song D.</div>
+<div class="meta">DOI: 10.64898/2026.12.03.771269</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.12.03.771269">https://www.biorxiv.org/content/10.64898/2026.12.03.771269</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>空间组学反卷积工具，支持多组学联合分析，可应用于脑图谱和空间转录组数据解析。</div>
+<div class="abstract"><span class="abs-label">背景</span>空间分子测量通常混合了多种细胞群体的信号，而参考数据可用性、组织成分和检测方法特性的差异使得这些混合物难以解析。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者开发了spDecon框架，采用基于广义Kullback-Leibler目标的非负混合模型，对每个位点的总信号进行建模；该框架支持无参考、基于参考、组织学信息引导、多样本及配对多组学反卷积，分子谱可从数据中估计、使用参考固定或在样本和模态间关联，并通过空间正则化指导无参考推断。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>在七个RNA伪位点数据集上，spDecon在七种无参考方法中总体表现最佳，能较好地恢复细胞类型组成和表达谱；基于参考的基准测试也显示出具有竞争力的准确性；添加组织学信息改善了注释组织区域的恢复；独立蛋白质反卷积恢复了与配对RNA测量和病理注释一致的空间结构，染色质可及性基准测试显示了对已知细胞类型混合物的恢复；对12个结直肠肝转移切片102,544个位点的联合分析恢复了共享的肝脏、免疫和基质程序，联合RNA-蛋白质和RNA-ATAC分析也解析了仅在蛋白质或ATAC分析中较不明显的组织结构。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>spDecon作为一种灵活的框架，可将空间混合估计与跨样本、跨模态的组织结构和分子变异联系起来，为空间组学数据的反卷积分析提供了统一解决方案。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19316&amp;v=1&amp;s=77e4d20fd889bea3" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19316&amp;v=2&amp;s=7eada11a1a7c7b3e" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19316&amp;v=3&amp;s=12aeca2e968c37f7" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19316&amp;v=4&amp;s=75623aad70403400" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19316&amp;v=5&amp;s=4aae07a0d124598c" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 9 <span class="badge cat-reference">Reference</span> · 51 分</div>
+      <div class="card-title"><span class="badge cat-module">脑图谱</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43132038/">A precise atlas of the human subcortex.</a></div>
+      <div class="card-title-zh">人类皮层下结构的精准图谱</div>
+      <div class="news">由于现有脑图谱难以满足皮层下区域临床干预与研究需求，研究团队整合多源资源构建100μm各向同性分辨率的可变形人脑图谱，涵盖180个灰白质解剖分割及77条白质束，为立体定向手术和下一代神经调控策略提供了高精度基础资源。</div>
+      <div class="meta">Neuron · 2026-12-03</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Friedrich Helen, Sahin Ilkem Aysu, Alho Eduardo J L, Rajamani Nanditha, Holanda Vanessa Milanese, Oxenford Simon, Brammerloh Malte, Mustin Maike, Zvarova Patricia, Krüger Lara, Demann Richard, Goede Lukas L, Meyer Garance M, Kirilina Evgeniya, Matthies Cordula, Volkmann Jens, Pijar Julianna, Horisawa Shiro, Howard Calvin, Garimella Arun, Li Ningfei, Fox Michael D, Friedrich Maximilian U, Horn Anja K E, Edlow Brian L, Neudorfer Clemens, Horn Andreas</div>
+<div class="meta">DOI: 10.1016/j.neuron.2026.11.003</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43132038/">https://pubmed.ncbi.nlm.nih.gov/43132038/</a></div>
+<div class="meta">Keywords: MRI、anatomy、basal ganglia、brain atlas、brain mapping、brain stem、connectome、deep brain stimulation、diencephalon、fiber filtering、histology、magnetic resonance imaging、mesencephalon、midbrain、neuroimaging、neuromodulation、structural connectivity、subcortex、thalamus、tractography</div>
+<div class="reason"><span class="abs-label">推荐理由</span>高分辨率脑图谱构建方法与用户brain atlas兴趣部分契合，但侧重临床神经影像而非比较进化或物种适应性研究。</div>
+<div class="abstract"><span class="abs-label">背景</span>临床干预和皮层下神经影像学需要超越现有可变形脑图谱分辨率和解剖细节的解剖学定义。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究团队整合离体MRI、组织学、纤维解剖和神经解剖学教材等多种资源，构建了包含85对双侧和10个中线结构（共180个解剖分割）及77条白质纤维束的高分辨率人脑图谱，图谱各向同性分辨率为100 μm，可精确变形至个体受试者脑解剖结构。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>该图谱精准定义了基底神经节、丘脑、底丘脑、中脑和小脑内部及周围的灰质和白质结构。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该图谱为立体定向手术、皮层下脑成像研究以及下一代神经调控策略的开发提供了基础性资源。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19325&amp;v=1&amp;s=301869b79209a4c1" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19325&amp;v=2&amp;s=63fb0fa481adf77d" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19325&amp;v=3&amp;s=6b7cceae5d73146b" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19325&amp;v=4&amp;s=1608045eccf3cb11" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19325&amp;v=5&amp;s=cf7edfe0a724bf37" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 10 <span class="badge cat-reference">Reference</span> · 48 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><span class="badge cat-type">方法学</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.12.02.770895">PointillViz: an extensible workbench for dynamic exploration and AI-enhanced analysis of spatial omics data</a></div>
+      <div class="card-title-zh">PointillViz：用于空间组学数据动态探索与AI增强分析的可扩展工作台</div>
+      <div class="news">针对空间组学数据向生物学发现转化中缺乏整合平台的瓶颈，研究者开发了可扩展工作台PointillViz，将跨尺度交互式可视化、定量分析与AI智能体支持融为一体，构建了一个能随社区需求和人工智能发展持续演化的动态分析平台。</div>
+      <div class="meta">bioRxiv · 2026-12-05</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Gargoori Motlagh A., Blaser L. L., Xu E. C., Cloud J., Kouame E., Valdez O., Erlebacher A., ImmGenMaps Group, Reina-Campos M., La Manno G.</div>
+<div class="meta">DOI: 10.64898/2026.12.02.770895</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.12.02.770895">https://www.biorxiv.org/content/10.64898/2026.12.02.770895</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>AI增强的空间组学分析平台，整合可视化与定量分析，适配用户AI-driven生物学研究需求。</div>
+<div class="abstract"><span class="abs-label">背景</span>将空间组学（spatial omics）数据转化为生物学发现需要经历探索、假设识别和定量分析的迭代过程，该过程由一系列社区开发的方法支持，并可借助人工智能进行增强。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究团队开发了PointillViz，这是一个可扩展且可扩展的工作台，通过统一跨空间尺度、组织体积和分子模态的交互式数据可视化与定量分析来促进生物学发现；该平台包含社区驱动工具的开放注册表以扩展其内置功能，并为AI智能体提供专用的应用内支持以探索数据、利用现有方法和编写新的分析。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>PointillViz实现了可扩展的动态数据探索、多尺度空间分析以及AI增强的分析能力，能够整合社区工具并支持智能体进行自动化数据探索与分析流程。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些能力共同建立了一个能够随着科学社区需求和人工智能进步而不断演化的平台，为空间组学数据的生物学发现提供了统一且面向未来的解决方案。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19219&amp;v=1&amp;s=db016db7f40f1a7f" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19219&amp;v=2&amp;s=574d9dadb5dc30d9" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19219&amp;v=3&amp;s=4d65b979f1524d4b" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19219&amp;v=4&amp;s=d7e0f43def1e901d" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19219&amp;v=5&amp;s=dc23b8f7e80aa401" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 12 <span class="badge cat-reference">Reference</span> · 47 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43140679/">Suture stem cells and AI-enabled multi-omics in craniosynostosis: from niche biology to regenerative medicine.</a></div>
+      <div class="card-title-zh">颅缝干细胞与人工智能驱动的多组学在颅缝早闭中的应用：从微环境生物学到再生医学</div>
+      <div class="news">针对颅缝早闭症手术风险高且干细胞微环境机制不清的问题，作者整合多组学与人工智能方法，揭示Gli1、Axin2和Prrx1标记的间充质干细胞/祖细胞在颅缝稳态维持与疾病失调中的关键作用，为干细胞再生与生物材料微环境工程向临床转化提供了机制基础。</div>
+      <div class="meta">Frontiers in cell and developmental biology · 2026-11-20</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Li Jinwei, Min Lingzhao, Song Yingxue, Liu Meiling, Wei Min, Wang Xiaoqiang</div>
+<div class="meta">DOI: 10.3389/fcell.2026.2010122</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43140679/">https://pubmed.ncbi.nlm.nih.gov/43140679/</a></div>
+<div class="meta">Keywords: GLI1、artificial intelligence、cranial suture、craniosynostosis、regenerative medicine、single-cell RNA sequencing、skeletal stem cell、spatial transcriptomics</div>
+<div class="reason"><span class="abs-label">推荐理由</span>单细胞与空间组学构建干细胞微环境图谱的方法论可借鉴，但颅缝早闭临床导向与进化/适应主题存在偏差。</div>
+<div class="abstract"><span class="abs-label">背景</span>颅缝早闭（craniosynostosis）即颅缝过早融合，发病率约为活产儿的1/2100至1/2500，目前仅能通过手术治疗，但存在再闭合、继发性颅内高压及神经发育后遗症等风险。近十年来，颅缝被重新定义为一个动态的干细胞微环境（niche），其中Gli1、Axin2和Prrx1标记的间充质干细胞和祖细胞群体维持着颅骨稳态，而在颅缝早闭中这些细胞被耗竭或调控紊乱。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>该综述整合了单细胞RNA测序、空间转录组学、单核表观基因组学等多组学技术，以及机器学习与深度学习方法；涵盖变分自编码器、轨迹推断、基因调控网络和细胞-细胞通讯模型等人工智能（AI）方法，用于解析细胞状态、发育轨迹及微环境互作。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究揭示了颅缝干细胞微环境的细胞和分子架构及其在综合征型和非综合征型颅缝早闭中的破坏机制；产生了小鼠和人类颅缝发育的首个高分辨率图谱；并展示了AI在诊断、表型分析和数据整合中的应用，以及干细胞为基础的颅缝再生、生物材料微环境工程和患者来源iPSC疾病模型等转化进展。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该综述为小儿神经外科和再生医学领域提供了从微环境生物学向再生医学转化的综合证据，指出AI辅助的生物标志物发现、效力预测和质量控制可支持未来的细胞干预策略，同时强调模型可解释性、跨物种和跨数据集可转移性、数据标准及AI预测实验验证等挑战亟待解决。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19306&amp;v=1&amp;s=2e0950a5999be0fa" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19306&amp;v=2&amp;s=6b01e620b3480484" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19306&amp;v=3&amp;s=4318c737b6dac2a3" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19306&amp;v=4&amp;s=2e067bc351c2cb53" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19306&amp;v=5&amp;s=5e2aa2c82513df15" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 13 <span class="badge cat-reference">Reference</span> · 47 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43143162/">Peiyuan Tongnao Capsule Remodels Trem2+ Microglia and Brain Border Cells to Promote Long-Term Recovery after Cerebral Ischemia-A Multi-omics Analysis.</a></div>
+      <div class="card-title-zh">培元通脑胶囊重塑Trem2+小胶质细胞与脑边界细胞以促进脑缺血后长期恢复：一项多组学分析</div>
+      <div class="news">为阐明培元通脑胶囊促进缺血性脑卒中后长期神经功能恢复的机制，作者利用小鼠tMCAO模型结合单核RNA测序和代谢组学，发现该药通过重塑Trem2+小胶质细胞和脑边界细胞向抗炎表型转变、调控细胞间通讯及脂质代谢发挥神经保护作用，为中药复方调控神经免疫促进卒中康复提供了新证据。</div>
+      <div class="meta">Journal of ethnopharmacology · 2026-12-05</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Hu Yue, Liu Xiang, Zheng Qiang, Fu Bin, Xing Yue, Wu Bihan, Wang Rongliang, Yan Feng, Tao Zhen, Luo Yumin, Zheng Yangmin</div>
+<div class="meta">DOI: 10.1016/j.jep.2026.122715</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43143162/">https://pubmed.ncbi.nlm.nih.gov/43143162/</a></div>
+<div class="meta">Keywords: Trem2(+) microglia、brain border、ischemic stroke、long-term recovery、synaptic plasticity</div>
+<div class="reason"><span class="abs-label">推荐理由</span>采用单核测序与代谢组学方法研究脑免疫细胞重塑，与用户脑图谱、多组学方法及脑进化兴趣部分契合。</div>
+<div class="abstract"><span class="abs-label">背景</span>培元通脑胶囊（PTC）是2002年6月经国家药品监督管理局（NMPA）批准用于治疗缺血性脑卒中恢复期神经功能改善的中药口服制剂，疗效确切但机制尚不明确。免疫调节在脑缺血恢复期神经重塑中发挥关键作用。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>采用小鼠短暂性大脑中动脉闭塞（tMCAO）模型，灌胃给予PTC连续28天，评估其对脑缺血后长期神经恢复的影响；运用单核RNA测序（snRNA-seq）和代谢组学探索PTC的潜在作用机制，并通过免疫荧光染色进行验证。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>PTC可减少同侧脑组织丢失、减轻神经元损伤并缓解小鼠认知障碍。snRNA-seq显示PTC调控脑驻留免疫细胞（包括Trem2+小胶质细胞和脑边界细胞）的免疫应答，并调节这些细胞与突触功能和免疫应答信号通路相关的细胞间通讯。免疫荧光染色显示PTC改善突触功能，促进Trem2+小胶质细胞和脑边界细胞向抗炎表型转变。代谢组学显示脂质代谢与PTC介导的免疫应答调控及突触可塑性增强密切相关。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了调控脑驻留免疫细胞是改善脑缺血后长期神经恢复的潜在治疗靶点，为PTC的临床应用提供了证据支持。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19234&amp;v=1&amp;s=4de555bb0724a55b" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19234&amp;v=2&amp;s=73078ee8dc5ca8bb" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19234&amp;v=3&amp;s=79c2430e1eb19474" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19234&amp;v=4&amp;s=9b721e93cefd3684" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19234&amp;v=5&amp;s=f363bfd6b3aad468" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <h2 class="module-head">计算生物学</h2>
+    <div class="card">
+      <div class="card-head">Rank 7 <span class="badge cat-reference">Reference</span> · 55 分</div>
+      <div class="card-title"><span class="badge cat-module">基础模型</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.04.21.717342">H2O: A Foundation Model Bridging Histopathology to Spatial Multi-Omics Profiling</a></div>
+      <div class="card-title-zh">H2O：连接组织病理学与空间多组学分析的基础模型</div>
+      <div class="news">为解决空间组学技术成本高昂且难以规模化的问题，作者开发名为H2O的通用AI框架，通过对比学习整合Vision Transformer与大型语言模型，将组织学形态与语义分子知识对齐，发现该模型能从常规H&amp;E图像中直接推断空间转录组和蛋白质组景观，并在三个癌症基准测试中持续优于最先进模型，甚至能恢复MIF-CD74/CD44等生物学上有意义的细胞间通讯信号轴，推动计算病理学与空间多组学融合领域研究。</div>
+      <div class="meta">bioRxiv · 2026-12-04</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Gu Y., Wu Z., Yan R., Wang Z., Li Y., Lin S., Cui Y., Lai H., Luo X., Zhou S. K., Yuan Z., Yao J.</div>
+<div class="meta">DOI: 10.64898/2026.04.21.717342</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.04.21.717342">https://www.biorxiv.org/content/10.64898/2026.04.21.717342</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>AI驱动的空间多组学推断框架与用户AI-driven biology方法高度契合，可拓展应用于脑图谱与冬眠组织研究。</div>
+<div class="abstract"><span class="abs-label">背景</span>空间组学技术革新了组织的分子图谱绘制，但受限于高成本和有限的扩展性。苏木精-伊红（H&amp;E）染色虽广泛应用，却缺乏分子特异性。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者开发了名为H2O的通用AI框架，通过对比学习将视觉Transformer（ViT）与大型语言模型（LLM）相结合，使组织学形态与语义分子知识对齐，从而直接从常规H&amp;E图像推断空间转录组学（ST）和空间蛋白质组学（SP）图谱。该模型在涵盖25种器官和癌症类型的130万对H&amp;E-空间组学配对patch的泛组织数据集上进行训练。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>H2O预测的空间组学表达与测序结果高度一致，在三个癌症基准测试中持续优于最先进模型。该模型能从H&amp;E图像中恢复MIF-CD74/CD44信号轴，并在涵盖人类发育、3D空间框架和整合多组学的三个额外公共队列（胎儿及儿童胸腺组织、人类转移性淋巴结和乳腺癌）中展现出生物学一致性见解。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>H2O将常规组织病理学转化为空间分辨多组学分析的入口，通过计算生成转录组和蛋白质组图谱，增强组织表型分析，并实现可扩展的整合性组织图谱构建，在多种真实应用场景中展现出卓越的准确性、稳健性和泛化能力。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19304&amp;v=1&amp;s=9ee7f6577e2d5a70" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19304&amp;v=2&amp;s=2ad9689b0e0a70a1" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19304&amp;v=3&amp;s=b38b64e281255021" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19304&amp;v=4&amp;s=f2a517f96a209751" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19304&amp;v=5&amp;s=a65eb85de332e18e" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 14 <span class="badge cat-reference">Reference</span> · 44 分</div>
+      <div class="card-title"><span class="badge cat-module">AI 生物学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.11.26.769521">Confident but misplaced: a model-free ruler for post-translational modification placement by AI structure predictors</a></div>
+      <div class="card-title-zh">自信但错位：一种用于评估AI结构预测器翻译后修饰位点放置的无模型标尺</div>
+      <div class="news">为评估AI结构预测器对翻译后修饰位点的预测可靠性，作者基于实验晶体结构建立无模型基准尺，系统比较RareFold、Boltz-2、Chai-1和AlphaFold 3对176个修饰位点的预测性能，发现高pLDDT置信度无法标志修饰残基的错误放置，氧化半胱氨酸和甲硫氨酸的添加氧原子存在显著定位误差，推动蛋白质结构预测中翻译后修饰准确性评估体系的建立。</div>
+      <div class="meta">bioRxiv · 2026-12-04</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Qoshimboyev S., Razzokov J.</div>
+<div class="meta">DOI: 10.64898/2026.11.26.769521</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.11.26.769521">https://www.biorxiv.org/content/10.64898/2026.11.26.769521</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>AlphaFold等AI工具评估方法学可为AI驱动生物学研究提供参考，但属蛋白质结构领域而非用户核心方向。</div>
+<div class="abstract"><span class="abs-label">背景</span>AI结构预测器能够接受翻译后修饰（PTM）残基，但其是否将添加的原子放置在晶体学实验发现的位置，以及其置信度是否能揭示放置错误，此前尚不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者首先仅基于实验数据构建了一个评估标尺：利用同一位点的独立晶体结构确定氧化半胱氨酸和氧化甲硫氨酸添加原子的重现精度；随后使用RareFold、Boltz-2、Chai-1和AlphaFold 3四种模型，在相同输入和固定阈值条件下，对176个各模型训练截止日期后发布的PTM位点进行预测。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>对于氧化Cys/Met，三个全原子模型对邻近天然侧链远端原子的匹配精度为0.35-0.38 Å，但添加的氧原子偏差达1.19-1.51 Å；29-41%的放置错误超过2 Å。在所有PTM类别中，残基置信度（pLDDT）无法有效标记失败：当pLDDT≥90时，24-46%的修饰残基放置属于灾难性错误，是匹配天然原子错误率的3.5-5倍。单一种子很少能采样到正确构象；增加种子数可提高采样频率，但模型自身排名无法选择正确构象。甲基赖氨酸呈现相同差距，而吡哆醛-赖氨酸则模型间差异显著（AlphaFold 3为1.13 Å，Boltz-2为4.96 Å）。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究表明，修饰残基处的高pLDDT值不能验证其侧链构象的正确性，为AI结构预测中PTM位点的可靠性评估提供了重要警示，提示研究者不能盲目依赖模型置信度来判断翻译后修饰位点的准确性。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=18333&amp;v=1&amp;s=c9ab09a601cefa0d" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=18333&amp;v=2&amp;s=dbacb49542005e43" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=18333&amp;v=3&amp;s=18df9ab73d250f3c" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=18333&amp;v=4&amp;s=a9f7d54c62cec93f" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=18333&amp;v=5&amp;s=8b7e1d2223c7b9f5" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <h2 class="module-head">其他</h2>
+    <div class="card">
+      <div class="card-head">Rank 15 <span class="badge cat-reference">Reference</span> · 44 分</div>
+      <div class="card-title"><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43139037/">Neurobiology of host defense: How the nervous system detects and responds to peripheral infection.</a></div>
+      <div class="card-title-zh">宿主防御的神经生物学：神经系统如何检测并响应外周感染</div>
+      <div class="news">为阐明神经系统如何检测并响应外周感染，作者系统综述了神经-免疫系统协调机制，发现宿主防御是涵盖感知、反射行为、免疫调节及感染记忆的整合性神经免疫反应，推动神经免疫学领域研究。</div>
+      <div class="meta">Neuron · 2026-12-04</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Almanzar Nicole, Holliday Coco, Chiu Isaac M</div>
+<div class="meta">DOI: 10.1016/j.neuron.2026.11.007</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43139037/">https://pubmed.ncbi.nlm.nih.gov/43139037/</a></div>
+<div class="meta">Keywords: central nervous system、host defense、infection、inflammatory memory、neuroimmune、pathogens、peripheral nervous system、reflex circuits、sickness behavior</div>
+<div class="reason"><span class="abs-label">推荐理由</span>神经免疫整合机制虽有趣，但侧重感染防御而非用户核心关注的脑进化、极端环境适应及冬眠生物学。</div>
+<div class="abstract"><span class="abs-label">背景</span>神经元遍布全身，能够对内源性和环境刺激做出即时、复杂且协调的反应。传统上，宿主防御被视为免疫系统的专属领域，但越来越多的证据表明，神经系统通过与免疫系统协同作用以及自身机制，在病原体入侵反应中发挥核心作用。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本综述考察了神经系统如何整合跨组织反应以对抗机体感染，探讨了外周和中枢神经系统如何通过直接途径和体液途径感知感染和炎症，并分析了外周感觉神经元和大脑分别在诱导保护性反射、免疫调节和全生物体行为中的贡献。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>这些研究揭示了宿主防御是一种整合的神经免疫反应，涵盖感知、精细的反射性和行为反应、免疫调节以及对先前感染的神经元记忆。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究表明宿主防御是跨越感知、反射性与行为反应、免疫调节及感染记忆的整合性神经免疫反应，为理解神经-免疫相互作用提供了新视角。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19272&amp;v=1&amp;s=2472bfd2695b96ce" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19272&amp;v=2&amp;s=5e6e6679e9070951" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19272&amp;v=3&amp;s=cb49110b4661ce20" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19272&amp;v=4&amp;s=702290693a38613f" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=zhouchengran%40genomics.cn&amp;p=19272&amp;v=5&amp;s=a1035a5e5fade937" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+
+    <h2>今日推荐文献价值总结</h2>
+    <p class="section-sub">趋势分析层 · 今日论文整体反映出的研究方向与技术趋势</p>
+    <div class="summary-box">今日15篇论文主要覆盖基因组演化、空间与单细胞多组学、AI辅助生命科学研究及神经免疫学四大方向。基因组演化方面，涵盖三维基因组组织多样性、阿斯加德古菌泛基因组过滤、兔属物种网状进化及骆驼免疫泛基因组图构建，体现从线性序列向多维与图形化基因组表征的拓展。空间与单细胞组学方面，spDecon、H2O、PointillViz等工具分别针对解卷积、病理图像推断空间组学及交互式可视化，显示该领域正从单一组学向多模态整合与规模化推断发展。AI方法渗透显著，包括动物模型选择的跨物种投影、病理-分子对齐、颅缝早闭多组学分析及空间组学智能体平台，反映人工智能正成为连接异质数据与机制假设的核心纽带。此外，神经免疫主题贯穿脑疾病共享模块、卒中后小胶质细胞重塑及宿主防御神经生物学，提示神经-免疫互作是持续受关注的交叉领域。
+
+技术趋势上，AI辅助分析工具明显增多，至少6篇论文涉及机器学习或深度学习应用；多组学整合成为标配，空间转录组常与蛋白质组、表观组及病理图像联合分析；图形基因组与泛基因组方法开始应用于非模式物种，突破线性参考局限；跨物种比较与可解释性AI受到重视，强调预测结果需实验验证而非单纯依赖分子对应性。
+
+对该研究者而言，本日文献集提供了从基础演化到临床转化的多层次资源：若关注基因组学，可获取非模式物种图形基因组构建及快速辐射类群演化分析的方法论参考；若从事神经科学研究，跨疾病神经免疫整合框架与高精度皮层下图谱具有直接应用价值；若开发计算工具，H2O与spDecon展示了AI模型从算法设计到临床场景落地的技术路径，而PTM预测可靠性评估则提供了结构生物学中的警示性基准。整体而言，这些文献共同指向一个核心趋势：生命科学正通过AI驱动的方法创新与多模态数据融合，加速从描述性发现向机制性理解与精准干预的转化。</div>
+
+    <h2>新增关键词</h2>
+    <p class="section-sub">有想看但没收到的方向？直接填写提交，次日检索即生效</p>
+    <div class="feedback-box">
+      <input type="text" class="kw-input" maxlength="200"
+             placeholder="如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）">
+      <button type="button" class="feedback-btn kw-submit" data-url="https://lab-feedback.2056939961.workers.dev/kw?u=zhouchengran%40genomics.cn&amp;d=2026-12-07&amp;s=335ee3cfbd42c002">提交关键词</button>
+      <span class="kw-status"></span>
+    </div>
+
+    <h2>用文献优化关键词</h2>
+    <p class="section-sub">粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效</p>
+    <div class="feedback-box">
+      <textarea class="sp-input" rows="4" maxlength="2000"
+                placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+      <button type="button" class="feedback-btn sp-submit" data-url="https://lab-feedback.2056939961.workers.dev/sp?u=zhouchengran%40genomics.cn&amp;d=2026-12-07&amp;s=335ee3cfbd42c002">提交文献</button>
+      <span class="sp-status"></span>
+    </div>
+
+    <p class="footer">Lab Literature Intelligence System · 推荐等级由个性化评分引擎（六维加权）生成</p>
+  </div>
+<script>
+// 网页版五星反馈：fetch 调用 Worker /fb（format=json + CORS），成功原地高亮并显示
+// "已记录"，失败原地提示"请重试"，均不跳页、不丢页面状态。签名 URL 由 Python 侧
+// 生成页面时逐星预算好嵌入 data-url（见 digest_builder._page_star_row）。
+(function () {
+  document.querySelectorAll(".star-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var row = btn.closest(".stars");
+      var status = row.querySelector(".stars-status");
+      status.className = "stars-status";
+      status.textContent = "记录中…";
+      fetch(btn.dataset.url + "&format=json", { headers: { "Accept": "application/json" } })
+        .then(function (resp) {
+          return resp.json().then(function (data) {
+            if (!resp.ok || !data.ok) { throw new Error("feedback rejected"); }
+            row.querySelectorAll(".star-btn").forEach(function (b) { b.classList.remove("selected"); });
+            btn.classList.add("selected");
+            status.classList.add("ok");
+            status.textContent = "已记录";
+          });
+        })
+        .catch(function () {
+          status.classList.add("err");
+          status.textContent = "记录失败，请重试";
+        });
+    });
+  });
+})();
+// 网页版新增关键词：页内直接填写提交，fetch Worker /kw（签名 URL 由 Python 侧
+// 生成页面时预算好嵌入 data-url，关键词本体提交时追加 &k=）。成功禁用输入并显示
+// "已提交"，失败原地提示可重试，均不跳页、不丢页面状态。
+(function () {
+  var btn = document.querySelector(".kw-submit");
+  if (!btn) { return; }
+  var box = btn.closest(".feedback-box");
+  var input = box.querySelector(".kw-input");
+  var status = box.querySelector(".kw-status");
+  function submit() {
+    var kw = input.value.trim();
+    if (!kw) {
+      status.className = "kw-status err";
+      status.textContent = "请先填写关键词";
+      return;
+    }
+    btn.disabled = true;
+    status.className = "kw-status";
+    status.textContent = "提交中…";
+    fetch(btn.dataset.url + "&k=" + encodeURIComponent(kw) + "&format=json",
+          { headers: { "Accept": "application/json" } })
+      .then(function (resp) {
+        return resp.json().then(function (data) {
+          if (!resp.ok || !data.ok) { throw new Error("keyword rejected"); }
+          input.disabled = true;
+          status.classList.add("ok");
+          status.textContent = "已提交，次日检索生效";
+        });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.classList.add("err");
+        status.textContent = "提交失败，请重试";
+      });
+  }
+  btn.addEventListener("click", submit);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !btn.disabled) { submit(); }
+  });
+})();
+// 网页版"用文献优化关键词"：多行粘贴 DOI（10.xxxx/... 形态）或 PMID（纯数字），
+// 每行一个、一次 ≤10 篇，前端先逐行校验，非法行原地报错不提交；合法则 fetch
+// Worker /sp（签名 URL 由 Python 侧生成页面时预算好嵌入 data-url，文献列表提交时
+// 追加 &sp=）。成功禁用输入并显示"已提交，明日生效"，失败原地提示可重试。
+(function () {
+  var btn = document.querySelector(".sp-submit");
+  if (!btn) { return; }
+  var box = btn.closest(".feedback-box");
+  var input = box.querySelector(".sp-input");
+  var status = box.querySelector(".sp-status");
+  var DOI_RE = /^10\.\d{4,9}\/\S+$/;
+  var PMID_RE = /^\d+$/;
+  btn.addEventListener("click", function () {
+    var lines = input.value.split("\n").map(function (s) { return s.trim(); })
+      .filter(function (s) { return s; });
+    if (!lines.length) {
+      status.className = "sp-status err";
+      status.textContent = "请先粘贴 DOI 或 PMID（每行一个）";
+      return;
+    }
+    if (lines.length > 10) {
+      status.className = "sp-status err";
+      status.textContent = "一次最多提交 10 篇，请删减后再试";
+      return;
+    }
+    for (var i = 0; i < lines.length; i++) {
+      if (!DOI_RE.test(lines[i]) && !PMID_RE.test(lines[i])) {
+        status.className = "sp-status err";
+        status.textContent = "第 " + (i + 1) + " 行不是合法的 DOI 或 PMID：" + lines[i];
+        return;
+      }
+    }
+    btn.disabled = true;
+    status.className = "sp-status";
+    status.textContent = "提交中…";
+    fetch(btn.dataset.url + "&sp=" + encodeURIComponent(lines.join("\n")) + "&format=json",
+          { headers: { "Accept": "application/json" } })
+      .then(function (resp) {
+        return resp.json().then(function (data) {
+          if (!resp.ok || !data.ok) { throw new Error("seed papers rejected"); }
+          input.disabled = true;
+          status.classList.add("ok");
+          status.textContent = "已提交，明日生效";
+        });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.classList.add("err");
+        status.textContent = "提交失败，请重试";
+      });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Literature Intelligence Report · 2026-12-09</title>
+<style>
+  body { margin: 0; padding: 0; background: #f4f5f7; font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; color: #24292f; }
+  .container { max-width: 720px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 4px; padding-left: 10px; border-left: 4px solid #1f6feb; }
+  .section-sub { color: #57606a; font-size: 12px; margin: 0 0 10px 14px; }
+  .hello { color: #57606a; font-size: 14px; margin: 0 0 8px; }
+  .overview { background: #ffffff; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 12px; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #d0d7de; }
+  summary.detail-toggle { cursor: pointer; color: #1f6feb; font-size: 13px; font-weight: 600; padding: 8px 0 2px; display: list-item; list-style-position: inside; }
+  .title-link { color: #0969da; text-decoration: none; font-weight: 600; }
+  .news { margin-top: 6px; line-height: 1.7; }
+  .meta { color: #57606a; font-size: 12px; margin-top: 6px; word-break: break-all; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+  .cat-must { background: #ffebe9; color: #cf222e; border: 1px solid #ff818266; }
+  .cat-important { background: #fff8c5; color: #9a6700; border: 1px solid #d4a72c66; }
+  .cat-reference { background: #ddf4ff; color: #0969da; border: 1px solid #54aeff66; }
+  .cat-ignore { background: #f6f8fa; color: #57606a; border: 1px solid #d0d7de; }
+  .cat-module { background: #fbefff; color: #8250df; border: 1px solid #d8b9ff66; }
+  .cat-type { background: #f6f8fa; color: #57606a; border: 1px solid #d0d7de; }
+  h2.module-head { font-size: 14px; color: #57606a; border-left-color: #8250df; margin: 22px 0 10px; }
+  .card { background: #ffffff; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .card-head { font-size: 13px; font-weight: 600; color: #57606a; margin-bottom: 6px; }
+  .card-title { font-size: 15px; font-weight: 600; line-height: 1.5; }
+  .card-title-zh { font-size: 14px; color: #3b434d; line-height: 1.5; margin-top: 2px; }
+  .abstract { font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d0d7de; }
+  .reason { font-size: 13px; color: #3b434d; line-height: 1.7; margin-top: 10px; }
+  .abs-label { display: inline-block; font-size: 11px; font-weight: 600; color: #57606a; background: #f6f8fa; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .summary-box { background: #ffffff; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.8; }
+  .feedback-box { background: #ffffff; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.8; }
+  .feedback-btn { display: inline-block; margin-top: 10px; background: #1f6feb; color: #ffffff; font-weight: 600; font-size: 14px; border-radius: 6px; padding: 8px 18px; text-decoration: none; }
+  .stars { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d0d7de; font-size: 13px; }
+  .stars a.star { display: inline-block; margin: 0 2px; text-decoration: none; font-size: 16px; }
+  .star-btn { display: inline-block; margin: 0 2px; padding: 2px 4px; font-size: 16px; line-height: 1.2;
+              background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+  .star-btn:hover { background: #f6f8fa; border-color: #d0d7de; }
+  .star-btn.selected { background: #fff8c5; border-color: #d4a72c; }
+  .stars-hint { color: #8c959f; font-size: 11px; margin-left: 6px; }
+  .stars-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .stars-status.ok { color: #1a7f37; font-weight: 600; }
+  .stars-status.err { color: #cf222e; font-weight: 600; }
+  .kw-input { width: 100%; max-width: 420px; box-sizing: border-box; font-size: 14px;
+              padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px; }
+  .kw-input:focus { outline: none; border-color: #1f6feb; }
+  .kw-submit { border: none; cursor: pointer; }
+  .kw-submit:disabled { background: #8c959f; cursor: default; }
+  .kw-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .kw-status.ok { color: #1a7f37; font-weight: 600; }
+  .kw-status.err { color: #cf222e; font-weight: 600; }
+  .sp-input { width: 100%; max-width: 420px; box-sizing: border-box; font-size: 14px;
+              padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px;
+              font-family: inherit; resize: vertical; }
+  .sp-input:focus { outline: none; border-color: #1f6feb; }
+  .sp-submit { border: none; cursor: pointer; }
+  .sp-submit:disabled { background: #8c959f; cursor: default; }
+  .sp-status { font-size: 12px; margin-left: 8px; color: #57606a; }
+  .sp-status.ok { color: #1a7f37; font-weight: 600; }
+  .sp-status.err { color: #cf222e; font-weight: 600; }
+  .footer { color: #8c959f; font-size: 12px; text-align: center; margin-top: 32px; }
+  a { color: #0969da; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daily Literature Intelligence Report · 2026-12-09</h1>
+    <p class="hello">dengyuan，你好。今日为你筛选出 15 篇论文：点击卡片"详情"展开作者、摘要与推荐理由；卡片底部可直接进行重要性反馈（点击即记录，无需跳转）。</p>
+<div class="overview">昨日全库新增 526 篇 · 命中您的关键词 159 篇 · 本次推送 15 篇（必读 0 · 重要 2 · 参考 13）</div>
+
+    <h2>今日论文（15 篇）</h2>
+    <p class="section-sub">按推荐排序 · 详情默认折叠，点击展开</p>
+    <h2 class="module-head">细胞与空间生物学</h2>
+    <div class="card">
+      <div class="card-head">Rank 1 <span class="badge cat-important">Important</span> · 71 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43150550/">ABCT: A Cell Type Annotator for Spatial Single-cell Data Based on Anchor Cells of Marker Genes.</a></div>
+      <div class="card-title-zh">ABCT：一种基于标记基因锚定细胞的空间单细胞数据细胞类型注释工具</div>
+      <div class="news">针对原位空间单细胞数据基因探针有限、缺乏合适参考图谱导致注释困难的问题，研究者开发了ABCT工具，通过整合标记基因与空间邻域信息识别高置信度锚定细胞并构建内源性参考图谱，实现了无需外部参考数据的细胞类型注释，在多种技术平台和肿瘤类型中展现出稳定且上下文感知的优异性能。</div>
+      <div class="meta">Genomics, proteomics &amp; bioinformatics · 2026-12-07</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Moon Jiwoo, Yu Jiwon, Jung Soryung, Seo Eun Seop, Park Woong-Yang, Lee Sanghyuk</div>
+<div class="meta">DOI: 10.1093/gpbjnl/qzag117</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43150550/">https://pubmed.ncbi.nlm.nih.gov/43150550/</a></div>
+<div class="meta">Keywords: Cell type annotation、Cell type markers、Single-cell analysis、Spatial single-cell data、Spatial transcriptomics</div>
+<div class="reason"><span class="abs-label">推荐理由</span>ABCT专为空间单细胞数据注释设计，支持用户自定义标记基因检测稀有细胞类型，与用户常用的空间转录组学方法直接相关。</div>
+<div class="abstract"><span class="abs-label">背景</span>原位空间单细胞数据通常仅包含有限数量的基因探针，使得细胞类型注释变得复杂。传统的单细胞RNA测序（scRNA-seq）数据分析工具由于缺少合适的标记基因和参考图谱，难以直接应用于空间单细胞数据。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者开发了ABCT（基于锚定细胞的细胞分型器，Anchor-Based Cell Typer），该工具利用标记基因和空间邻域信息计算每个细胞的细胞类型评分，识别高置信度的&quot;锚定&quot;细胞；随后聚合锚定细胞的表达谱构建内源性参考图谱，用于对所有细胞进行基于图谱的分类。对于肿瘤样本，ABCT还可先识别恶性细胞，再对其余细胞进行分类。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>在Xenium、CosMx、MERFISH和CODEX等多种平台数据集上的基准测试表明，ABCT在不同平台、肿瘤类型和基因panel大小下均表现出强劲且稳定的性能。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>ABCT具有准确性、简便性和可定制性，其参考图谱直接从空间数据衍生的锚定细胞生成，无需跨平台整合外部scRNA-seq数据集，减少了外部参考与目标数据之间的潜在差异；同时用户可自定义细胞类型和标记基因，有助于检测罕见但相关的细胞类型，是空间单细胞数据注释的有价值工具。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19844&amp;v=1&amp;s=d51242cfe0cd7f44" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19844&amp;v=2&amp;s=a05411109c10a4a6" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19844&amp;v=3&amp;s=0633a42153b9723e" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19844&amp;v=4&amp;s=e622b712f6e8e8bc" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19844&amp;v=5&amp;s=48b4c2ade6b9befd" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 2 <span class="badge cat-important">Important</span> · 69 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.12.08.772123">Systematic Benchmarking of Sequencing-based Spatial Transcriptomics Workflows</a></div>
+      <div class="card-title-zh">基于测序的空间转录组学工作流的系统性基准测试</div>
+      <div class="news">为破解空间转录组学中空间域识别准确性瓶颈，研究者构建SpaBench框架系统评估400种分析流程，发现样本内在特征对注释准确性影响最大而标准化方法影响较小，且超参数优化可使近九成流程性能提升，为分析流程优化提供了实用指导。</div>
+      <div class="meta">bioRxiv · 2026-12-08</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Xu Y., You Y., You Y., Ren W., Lu S., Liu X., Tian L., Chen Y., Ritchie M. E.</div>
+<div class="meta">DOI: 10.64898/2026.12.08.772123</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.12.08.772123">https://www.biorxiv.org/content/10.64898/2026.12.08.772123</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>SpaBench系统评估空间转录组学流程，提供跨平台分析指南，对用户选择Stereo-seq等空间测序方法具有直接参考价值。</div>
+<div class="abstract"><span class="abs-label">背景</span>空间分辨转录组学（spatially resolved transcriptomics）彻底改变了完整组织的分子图谱分析，但准确的空间区域识别仍是主要的分析瓶颈。现有基准测试通常单独评估归一化、特征选择和聚类等流程组件，并使用默认参数，忽略了这些方法选择之间的累积效应和交互影响。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究开发了SpaBench框架，对基于测序的空间平台（包括10X Visium、Visium HD、Slide-seq和Stereo-seq）的400种分析工作流进行了全面评估，涵盖8种组织类型和12个带有真实标签的数据集。研究首先在默认参数设置下分析了4,663个工作流结果，随后针对50,000次参数试验进行了定向超参数优化。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现，内在样本特征对空间注释准确性的影响最大，其次是聚类算法的选择，而归一化和特征选择方法对下游结果的影响较小。总体而言，使用stlearn和SpaGCN的工作流在默认设置下能提供准确的输出。通过超参数优化，88.6%的工作流结果可在多种组织中得到改善，其中涉及SpatialPCA、SpatialLeiden和BANKSY的流程组合表现出最显著且稳定的性能提升。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究为研究人员提供了实用指导，帮助其在基于测序的空间转录组学分析中权衡技术取舍并优化工作流设计。研究还配套开发了交互式网络应用SpaBench Explorer，以支持这些发现的可视化探索和应用。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19698&amp;v=1&amp;s=f41b0c83f33bb278" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19698&amp;v=2&amp;s=b25224d32cfec968" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19698&amp;v=3&amp;s=c29a2f5aa8557d4d" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19698&amp;v=4&amp;s=1935084f76280bb0" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19698&amp;v=5&amp;s=8ec77ee6cb320e46" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 5 <span class="badge cat-reference">Reference</span> · 40 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.12.05.771560">Heritable memory genes allow reconstructing cell-division lineages from a single snapshot scRNA-seq dataset</a></div>
+      <div class="card-title-zh">可遗传记忆基因支持从单时间点scRNA-seq数据重建细胞分裂谱系</div>
+      <div class="news">针对现有谱系追踪依赖基因工程难以应用于临床的问题，作者利用可遗传记忆基因表达水平开发Power-TRACE算法，发现细胞协方差矩阵特征谱的幂律可指示谱系信息，实现从单时间点scRNA-seq数据直接推断细胞谱系关系。</div>
+      <div class="meta">bioRxiv · 2026-12-08</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Ghosh S., Adiga R. S., Raju A., Chakrabarti S.</div>
+<div class="meta">DOI: 10.64898/2026.12.05.771560</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.12.05.771560">https://www.biorxiv.org/content/10.64898/2026.12.05.771560</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>Power-TRACE从单时间点scRNA-seq推断谱系关系，方法创新但聚焦肿瘤耐药性，与用户视网膜细胞类型进化研究关联较弱。</div>
+<div class="abstract"><span class="abs-label">背景</span>细胞谱系关系在多种情境下（包括药物耐受和发育）对预测细胞命运具有重要价值。然而，现有谱系追踪方法需要基因工程或特异性序列富集，限制了其在临床中的应用。近期研究表明，&quot;记忆基因&quot;的表达水平可在多次细胞分裂中遗传。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究人员利用可遗传记忆基因，开发了一种名为Power-TRACE（基于协方差特征向量的转录组祖先重建）的算法。该方法通过分析单细胞RNA测序（scRNA-seq）数据细胞协方差矩阵的特征谱幂律分布来识别谱系信息，并采用谱聚类方法从对应的特征向量中恢复谱系关系。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现，细胞协方差矩阵特征谱中的幂律分布可指示谱系信息的存在，基于相应特征向量的谱聚类能够恢复此类信息。Power-TRACE算法优于基于基因表达相似性进行细胞聚类的方法，并能在患者乳腺癌组织数据中预测药物耐药相关基因的协同表达。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>Power-TRACE方法可直接从单时间点scRNA-seq数据推断粗略的谱系关系，无需基因工程或专门的技术手段，为临床样本的谱系分析提供了新的可能性，尤其在肿瘤耐药性研究等领域具有应用前景。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19843&amp;v=1&amp;s=ccbbbb281c645088" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19843&amp;v=2&amp;s=59dbdfb2f9e3a682" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19843&amp;v=3&amp;s=1d6d310e74a331ca" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19843&amp;v=4&amp;s=b5b1861a29b8e9ce" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19843&amp;v=5&amp;s=0c591b920cd86918" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 6 <span class="badge cat-reference">Reference</span> · 40 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.12.06.771669">Repopulated Myeloid Cells Ultimately Lose Their Capacity to Intervene Against Entrenched Limbic Proteinopathy</a></div>
+      <div class="card-title-zh">再增殖的髓系细胞最终丧失干预根深蒂固的边缘系统蛋白病变的能力</div>
+      <div class="news">为验证小胶质细胞再生对已出现神经症状的α-突触核蛋白病是否仍有治疗价值，作者在PFF诱导的边缘系统病变小鼠中利用PLX5622短暂抑制CSF1R以促进髓系细胞再补充，发现再生的畸形小胶质细胞/巨噬细胞虽能短暂减少蛋白聚集，但无法随年龄增长维持蛋白质稳态，提示该干预在蛋白病已 entrenched 时仅具短期效果。</div>
+      <div class="meta">bioRxiv · 2026-12-08</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Abbas M., Salgar P. C., Coni J. J., Jhaveri J. R., Mistretta V. G., Lochie B. G., Lu L., Landes R. E., Jancay K. T., Basudkar V. S., Singh V. R., O&#x27;Donnell L. A., Chen J., Luk K. C., Hu X., Leak R. K.</div>
+<div class="meta">DOI: 10.64898/2026.12.06.771669</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771669">https://www.biorxiv.org/content/10.64898/2026.12.06.771669</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>利用单细胞测序研究小胶质细胞衰老，虽涉神经退行但偏离视网膜与视觉系统。</div>
+<div class="abstract"><span class="abs-label">背景</span>短暂的CSF1R（集落刺激因子1受体）拮抗作用可耗竭单核吞噬细胞，随后髓系细胞（包括小胶质细胞）发生再增殖/ rejuvenation。然而，在动物模型中，当神经功能缺损出现后再促进小胶质细胞生成是否仍具有治疗干预作用尚不清楚。本研究旨在评估在边缘系统α-突触核蛋白病（alpha-synucleinopathy）的预制纤维（PFF）模型中，当行为缺陷和蛋白病变聚集体出现后再使用PLX5622进行短暂CSF1R抑制的治疗效果。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>在13月龄小鼠尾侧嗅球注射PBS或PFF五个月后，给予对照或PLX5622饲料12天。停药后6周或5个月，采集脑组织进行显微、生化、流式细胞术和Sholl分析。重新分析已发表的PLX5622处理小鼠或人类α-突触核蛋白病的单细胞RNA测序数据集，以寻找衰老标志物。基于该分析，检测人和小鼠嗅球样本中的溶酶体损伤标志物galectin-3。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>PLX5622停药六周后，PFF小鼠中含磷酸化α-突触核蛋白或自噬衔接蛋白p62的包涵体减少。然而，再增殖的Iba1+细胞表现出更粗、更简单的突起分支，且PLX5622在PFF小鼠中的有益效果在停药五个月后消退。短暂的PLX5622暴露未能促进Tmem119+细胞对PFF的吞噬，也未能抑制PFF诱导的α-突触核蛋白和p62的生化不溶性。至18.5月龄时，PFF注射在PLX5622喂养的小鼠中引发了神经毒性。PLX5622喂养小鼠的单细胞RNA测序数据再分析显示小胶质细胞中部分衰老转录本（如Cdkn1a、Cdkn2a）上调。人类单细胞RNA测序数据中，帕金森病也使小胶质细胞中的衰老转录本上调。人类嗅球批量RNA测序显示LGALS3转录本（编码galectin-3）与自噬和衰老标志物相关。在嗅球提取物中，路易体病（Lewy body disease）患者galectin-3蛋白呈上调趋势。外源性荧光PFF和内源性（磷酸化）α-突触核蛋白聚集体均与小鼠髓系细胞中的galectin-3共定位，但PLX5622处理未能抑制PFF诱导的含galectin-3的Iba1+细胞激增。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>髓系细胞耗竭/再补充是在α-突触核蛋白病在边缘前脑根深蒂固后的一种短暂干预手段，再生的畸形小胶质细胞/巨噬细胞无法随衰老和/或时间推移维持蛋白质稳态。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19716&amp;v=1&amp;s=942b7ed5f159e0ee" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19716&amp;v=2&amp;s=f158b79c455ce63f" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19716&amp;v=3&amp;s=d135ec81d735bb87" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19716&amp;v=4&amp;s=a0b70c82d6745f07" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19716&amp;v=5&amp;s=2afa8d983d80c8c4" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 7 <span class="badge cat-reference">Reference</span> · 38 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.12.04.769117">PhysiSpatial: simulating drug response on spatial transcriptomics-derived tumour architecture with controlled geometric references</a></div>
+      <div class="card-title-zh">PhysiSpatial：基于可控几何参考模拟空间转录组学衍生肿瘤结构上的药物反应</div>
+      <div class="news">为解决空间转录组学仅能静态呈现肿瘤架构而难以模拟药物动态反应的问题，作者开发PhysiSpatial自动化工作流将空间注释转化为可模拟输入，发现真实肿瘤血管布局中药物有效渗透距离由孤立血管决定且与圆柱参考模型高度一致，并揭示药物敏感细胞残存群体始终分布于距血管更远位置而FADD缺失可促进其扩增的规律，推动空间组学与计算模拟整合的肿瘤精准治疗研究。</div>
+      <div class="meta">bioRxiv · 2026-12-08</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Madrid-Valiente A., Valencia A., Montagud A.</div>
+<div class="meta">DOI: 10.64898/2026.12.04.769117</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.12.04.769117">https://www.biorxiv.org/content/10.64898/2026.12.04.769117</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>空间转录组模拟方法可借鉴，但应用于肿瘤药物反应而非神经视网膜组织，相关性有限。</div>
+<div class="abstract"><span class="abs-label">背景</span>空间转录组学（ST）虽能保留组织结构，但通常被分析为静态快照。本研究利用PhysiSpatial自动化工作流，将ST衍生注释转化为可用于模拟的PhysiBoSS输入，以研究肿瘤结构上的药物反应。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者开发了PhysiSpatial工作流，将公共10x Visium乳腺癌数据块的ST注释转化为模拟输入，构建包含血管布局和转录组学信息驱动的细胞内布尔模型变体的肿瘤架构；并定义了由棱柱、圆柱和球体组成的几何参考模拟集，以平面、径向和等向性药物暴露为对照，采用基于结果的距离读数（最小有效距离dmin）评估药物可及性。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>在85次模拟中，血管布局和暴露条件共同产生了不同的治疗结局；在27个分析条件中，dmin均由同一孤立血管决定，其中15个条件与血管中心圆柱参考的差异约在一个细胞直径（17 μm）以内；在最敏感模型变型的9次模拟中，残留细胞均比其他存活细胞距离最近血管更远（精确符号检验，p = 0.004）；FADD的强制缺失使该残留群体在5次重复中的4次得以扩增。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究建立了可重复使用的几何参考模拟集作为基准，为解释空间转录组学数据中的药物反应提供了模拟框架，并揭示了血管空间分布与特定基因型（如FADD缺失）对肿瘤耐药细胞残留和扩增的影响。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19800&amp;v=1&amp;s=210717b68a766f05" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19800&amp;v=2&amp;s=0f6377f92f21343b" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19800&amp;v=3&amp;s=b84a0903e670c64a" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19800&amp;v=4&amp;s=fd044273f48a0f52" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19800&amp;v=5&amp;s=dbf2594578595448" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 8 <span class="badge cat-reference">Reference</span> · 38 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43151224/">Spatial and single-nucleus transcriptomic analysis of long non-coding RNAs in Alzheimer&#x27;s disease.</a></div>
+      <div class="card-title-zh">阿尔茨海默病中长链非编码RNA的空间及单细胞核转录组学分析</div>
+      <div class="news">为揭示长非编码RNA在阿尔茨海默病中的空间表达规律，作者整合空间转录组学、单核测序及批量RNA-seq数据，发现lncRNA具有显著的皮层亚区域特异性，且OIP5-AS1在AD中一致上调并通过调控小胶质细胞炎症程序参与疾病进程，为理解AD的分子机制提供了新的空间维度视角。</div>
+      <div class="meta">iScience · 2026-11-28</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Ng Bernard, Avey Denis R, Sultan Faraz, de Paiva Lopes Katia, Fujita Masashi, Saunders Devin, Vialle Ricardo A, Vyas Himanshu, Kearns Nicola A, Tasaki Shinya, Iatrou Artemis, De Tissera Sashini, Lagrimas Amiko Krisa, Chang Tien-Hao, Xu Jishu, Yu Chunjiang, Menon Vilas, Gaiteri Chris, De Jager Philip L, Bennett David A, Wang Yanling</div>
+<div class="meta">DOI: 10.1016/j.isci.2026.118291</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43151224/">https://pubmed.ncbi.nlm.nih.gov/43151224/</a></div>
+<div class="meta">Keywords: Alzheimer’s disease、OIP5-AS1、long non-coding RNA、microglia-like cells、snRNA-seq、spatial transcriptomics</div>
+<div class="reason"><span class="abs-label">推荐理由</span>聚焦阿尔茨海默病皮层lncRNA，与视网膜细胞类型及进化研究无直接关联。</div>
+<div class="abstract"><span class="abs-label">背景</span>长链非编码RNA（lncRNA）是生理和病理过程的重要调控因子，但其在衰老人脑中的空间和细胞组织特征尚不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者利用ROSMAP队列中伴有或不伴有阿尔茨海默病（AD）病理改变的背外侧前额叶皮层的空间转录组学、单细胞核RNA测序（snRNA-seq）及批量RNA-seq数据集进行分析，并在iPSC来源的小胶质细胞样细胞中进行OIP5-AS1敲低实验。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>lncRNA表现出比蛋白编码基因更强的亚区域特异性表达，且亚区域富集的lncRNA与细胞类型特异性lncRNA largely distinct；差异表达分析鉴定出具有独特空间模式的AD相关lncRNA，与批量RNA-seq结果有一定一致性，但与snRNA-seq结果重叠有限；OIP5-AS1在AD皮层各亚区域中持续上调，其敲低可诱导促炎程序并改变细胞周期、染色质及DNA修复通路。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究为衰老人脑皮层中lncRNA表达提供了空间和细胞参考图谱，并揭示了OIP5-AS1在AD小胶质细胞中的潜在功能。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19701&amp;v=1&amp;s=aeac5198e5a91a99" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19701&amp;v=2&amp;s=928aa68ab8fa7d81" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19701&amp;v=3&amp;s=03c204f43409cbd3" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19701&amp;v=4&amp;s=32dd23512cefbe7e" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19701&amp;v=5&amp;s=53eef3142906934f" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 9 <span class="badge cat-reference">Reference</span> · 38 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43151572/">Spatial and single-cell landscape of glioblastoma: decoding tumor heterogeneity, cellular ecosystems and therapeutic resistance.</a></div>
+      <div class="card-title-zh">胶质母细胞瘤的空间和单细胞图谱：解析肿瘤异质性、细胞生态系统与治疗耐药性</div>
+      <div class="news">为克服传统bulk分析难以解析胶质母细胞瘤耐药群体与细胞互作的局限，作者系统综述单细胞与空间多组学技术的前沿应用，发现该肿瘤是由恶性细胞、胶质瘤干细胞样细胞及多种微环境生态位构成的异质性生态系统，其细胞可塑性与状态转换驱动治疗耐药，为靶向肿瘤生态系统的精准治疗策略提供新视角。</div>
+      <div class="meta">Frontiers in oncology · 2026-11-23</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Zhu Ruoyu, Jia Xuemin, Yu Gongchang, Wang Zhonglin</div>
+<div class="meta">DOI: 10.3389/fonc.2026.1981590</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43151572/">https://pubmed.ncbi.nlm.nih.gov/43151572/</a></div>
+<div class="meta">Keywords: glioblastoma、glioma stem cells、precision medicine、single-cell RNA sequencing、spatial transcriptomics、therapeutic resistance、tumor heterogeneity、tumor microenvironment</div>
+<div class="reason"><span class="abs-label">推荐理由</span>虽涉及空间组学技术，但研究对象为脑肿瘤而非视网膜，与用户神经视网膜细胞类型研究无关。</div>
+<div class="abstract"><span class="abs-label">背景</span>胶质母细胞瘤（glioblastoma, GBM）是最具侵袭性的原发性脑癌，尽管接受最佳手术切除联合放疗和替莫唑胺化疗，仍无法治愈。传统 bulk 分析技术虽实现了 GBM 的分子分型，但无法检测耐药细胞群体、动态细胞状态及恶性细胞与其他细胞类型间的相互作用。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本综述采用单细胞和空间多组学技术，在肿瘤演化、细胞状态和微环境生态位等维度对 GBM 肿瘤生态系统进行高分辨率研究。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>单细胞研究揭示了 GBM 高度的细胞可塑性及与癌症进展和耐药相关的广泛状态转换事件；空间组学研究则鉴定了肿瘤的独特生态位，包括缺氧、血管周围、侵袭性和免疫调节生态位，这些生态位积极参与调控肿瘤行为和治疗反应。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>单细胞和空间多组学技术为理解 GBM 异质性、生态系统、演化及治疗失败提供了新视角，并催生了针对生态系统层面脆弱性的新兴治疗策略，包括生态位靶向治疗、免疫生态系统重塑和基于单细胞的精准医疗。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19811&amp;v=1&amp;s=0d39cb62142a6c0c" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19811&amp;v=2&amp;s=0f5999158f98a184" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19811&amp;v=3&amp;s=2310c5fb06751b2c" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19811&amp;v=4&amp;s=b04e0288d459bf14" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19811&amp;v=5&amp;s=491d919dcf9be40b" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 10 <span class="badge cat-reference">Reference</span> · 38 分</div>
+      <div class="card-title"><span class="badge cat-module">脑图谱</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43149758/">Miniature macroscope for causal unbiased screening of cortex-wide activity during freely moving behavior.</a></div>
+      <div class="card-title-zh">用于自由移动行为期间皮层范围活动因果无偏筛选的微型宏观显微镜</div>
+      <div class="news">为揭示大脑动态运作原理，研究者开发了微型化宏观成像系统 miniOEG，可在自由移动小鼠中实现全皮层范围的高灵敏度神经活动记录与随机存取光遗传学调控，具备单试次动态分辨率和亚区域结构空间分辨率，为无偏见的因果性神经活动筛选提供了新工具。</div>
+      <div class="meta">Nature methods · 2026-12-07</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">White Alexander D, Wang Yu, Kochalka John, Liu Mengyu, Eshaghi Gharagoz Barsin, Moon Joshua, Lo Maisie, Pyo Ki Eun, Andini Nadya, Quirin Sean, Deisseroth Karl</div>
+<div class="meta">DOI: 10.1038/s41592-026-03337-x</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43149758/">https://pubmed.ncbi.nlm.nih.gov/43149758/</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>宏观脑区成像技术可用于行为研究，但缺乏单细胞分辨率及视网膜应用相关性。</div>
+<div class="abstract"><span class="abs-label">背景</span>大脑动态运行的原理仍不清楚；基础进展可能既需要假设检验，也需要假设生成。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究团队开发了一种微型化宏观显微镜（miniOEG），可在自由移动的小鼠中实现背侧皮层（10×10毫米视野）内源性或诱发活动的皮层范围筛选。该系统具备快速灵敏的记录能力、随机存取光遗传学控制功能，以及同时记录和调控神经活动的谱灵活性。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>miniOEG能够以单试次动态灵敏度、捕捉亚区域结构的空间分辨率，在自由移动的小鼠中实现背侧皮层的快速灵敏记录和随机存取光遗传学控制。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该系统支持在哺乳动物行为中对自然活动和因果活动进行无偏筛选的目标，为神经科学假设生成提供了重要工具。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19842&amp;v=1&amp;s=2ffc68a005c79204" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19842&amp;v=2&amp;s=19fb30adae9ac4d4" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19842&amp;v=3&amp;s=c76a5c032c9f07f9" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19842&amp;v=4&amp;s=e27252a363b5b300" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19842&amp;v=5&amp;s=b8b9507175441463" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 11 <span class="badge cat-reference">Reference</span> · 36 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43150232/">Integrating Spatiotemporal Single-Cell Toxicogenomics into Adverse Outcome Pathway Development for Advancing Molecular Toxicology.</a></div>
+      <div class="card-title-zh">整合时空单细胞毒理基因组学推进分子毒理学中的不良结局通路发展</div>
+      <div class="news">针对不良结局通路开发中分子事件识别复杂的难题，作者整合时空单细胞毒理基因组学技术，发现其能精准捕获细胞对毒物反应的时空动态，支持候选病理变化的识别与毒理学结局假设的生成，推动分子毒理学研究。</div>
+      <div class="meta">Environmental science &amp; technology · 2026-12-08</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Honda Hiroshi, Ishigaki Sho, Koreeda Tatsuya</div>
+<div class="meta">DOI: 10.1021/acs.est.6c09081</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43150232/">https://pubmed.ncbi.nlm.nih.gov/43150232/</a></div>
+<div class="meta">Keywords: Adverse Outcome Pathway、RNA velocity、key events、molecular initiating events、single-cell transcriptomics、spatiotemporal omics、toxicogenomics</div>
+<div class="reason"><span class="abs-label">推荐理由</span>虽涉及空间组学技术，但应用于毒理学领域，与用户视网膜细胞类型进化研究无直接关联。</div>
+<div class="abstract"><span class="abs-label">背景</span>不良结局通路（AOP）框架是理解毒理效应的重要工具，但由于分子起始事件（MIEs）和关键事件（KEs）的复杂性，其开发仍具挑战。单细胞转录组学和空间组学技术的整合为捕捉细胞对毒物反应的时空动态提供了有前景的方法。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>该文采用时空单细胞毒理基因组学方法，包括伪时间排序和RNA速率等时间分析技术，以及空间组学技术，用于揭示动态基因表达变化并在组织架构中定位这些变化。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>时间分析有助于揭示可能支持AOP中候选KEs优先排序的动态基因表达变化；空间组学技术进一步实现了这些变化在组织架构中的定位，为细胞组织和病理进展提供了见解。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>这些进展有望支持更具机制依据的毒理学评估，为环境管理和人类健康保护提供信息。跨学术界、行业和监管机构的合作对于标准化方法、创建数据整合平台以及增强这些方法在风险评估框架中的效用和实施至关重要。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19702&amp;v=1&amp;s=fc7a13a9faae8f2b" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19702&amp;v=2&amp;s=ec9b1384f0288166" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19702&amp;v=3&amp;s=4224d3a594459311" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19702&amp;v=4&amp;s=5deb2121f554fe38" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19702&amp;v=5&amp;s=c3323adc2e97ce98" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 12 <span class="badge cat-reference">Reference</span> · 36 分</div>
+      <div class="card-title"><span class="badge cat-module">空间组学</span><span class="badge cat-type">综述</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43151453/">Single-cell and spatial multi-omics of myeloid-stromal immune regulation in hepatocellular carcinoma and intrahepatic cholangiocarcinoma.</a></div>
+      <div class="card-title-zh">单细胞及空间多组学解析肝细胞癌与肝内胆管癌中髓系-基质免疫调控</div>
+      <div class="news">为克服单细胞与空间技术难以直接揭示免疫调控机制的问题，作者系统综述并整合多组学方法，提出评估空间关系预测价值的标准化框架，发现肝细胞癌和肝内胆管癌中的髓系-基质相互作用呈高度背景依赖性，但尚缺乏可指导治疗选择的通用空间分类器，为肿瘤免疫微环境的精准解析提供了方法论指导。</div>
+      <div class="meta">Frontiers in immunology · 2026-11-23</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Xue Huan, Geng Xiaochen, Xi Jianxin, Chen Jie, Zhi Yao</div>
+<div class="meta">DOI: 10.3389/fimmu.2026.2029517</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43151453/">https://pubmed.ncbi.nlm.nih.gov/43151453/</a></div>
+<div class="meta">Keywords: cancer immunology、hepatocellular carcinoma、intrahepatic cholangiocarcinoma、myeloid–stromal interactions、single-cell multi-omics、single-cell proteomics、spatial transcriptomics</div>
+<div class="reason"><span class="abs-label">推荐理由</span>研究肝癌免疫微环境，与视网膜、神经细胞类型及进化主题相距较远。</div>
+<div class="abstract"><span class="abs-label">背景</span>单细胞及空间技术揭示了免疫行为如何随细胞状态和组织定位而变化，但仅凭分子细节尚不足以阐明机制。本综述聚焦于肝细胞癌（HCC）和肝内胆管癌（iCCA）中的髓系-基质相互作用，探讨肿瘤微环境中的免疫调控机制。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本综述整合了多种技术手段：在HCC中结合组织定位与模型干预研究巨噬细胞-成纤维细胞边界，通过血管和癌-胎研究关联细胞组织与临床特征；在iCCA中分析CD8细胞毒性程序及空间分布特征，并考察肿瘤周围纤维免疫界面。同时区分了同细胞多模态检测与计算整合、靶向蛋白成像与广泛蛋白质组学、组织水平代谢图谱与细胞特异性实验测量等不同方法学层次。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现HCC中巨噬细胞-成纤维细胞边界、血管及癌-胎组织模式与临床相关；iCCA中存在较弱的CD8细胞毒性程序及不均匀定位，肿瘤周围纤维免疫界面将上皮性CD8排斥与预后关联。巨噬细胞-恶性细胞相互作用提供补充实验证据，部分成纤维细胞程序呈现抗肿瘤特征而非统一抑制性。研究表明招募、恶性区域可及性和局部效应功能障碍需要不同的测量和对照。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>本综述提出应检验预设空间关系是否超越组成细胞丰度和临床背景提供额外信息，并分别评估机制依赖性和临床效用。目前证据支持背景依赖性的细胞关系，但尚未建立适用于HCC和iCCA治疗选择的通用空间分类器。表观基因组和磷酸化信号方法等新技术可为未来研究提供额外验证手段。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19795&amp;v=1&amp;s=c4de23a2707ca90c" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19795&amp;v=2&amp;s=a1d2a853edfc23ff" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19795&amp;v=3&amp;s=c0821dcaab51232a" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19795&amp;v=4&amp;s=f1fc15ae7e2fed52" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19795&amp;v=5&amp;s=657a9e6476a3e991" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 13 <span class="badge cat-reference">Reference</span> · 36 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43151670/">Single-Cell Mapping Reveals a P2RY12-Gi-cAMP-CREB Circuit That Programs Microglial State and Function in Glioma.</a></div>
+      <div class="card-title-zh">单细胞图谱揭示调控胶质瘤中小胶质细胞状态与功能的P2RY12-Gi-cAMP-CREB通路</div>
+      <div class="news">为阐明胶质瘤中小胶质细胞身份和功能的调控机制，作者整合单细胞RNA-seq图谱与遗传/药理学扰动及通路上位性分析，发现P2RY12-Gi-ADCY6/9-cAMP-CREB信号回路通过调控代谢状态和免疫应答程序性决定小胶质细胞表型，为胶质瘤微环境干预提供了可靶向的节点组合策略。</div>
+      <div class="meta">Human mutation · 2026-12-07</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Luo Ke, Shi Haiping</div>
+<div class="meta">DOI: 10.1155/humu/6730513</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43151670/">https://pubmed.ncbi.nlm.nih.gov/43151670/</a></div>
+<div class="meta">Keywords: ADCY6、ADCY9、CREB、GNAI2、P2RY12、cAMP、epistasis、glioblastoma、microglia、single-cell RNA-seq、spatial profiling</div>
+<div class="reason"><span class="abs-label">推荐理由</span>单细胞解析胶质瘤微胶质细胞状态回路，虽非视网膜但涉及神经元相关细胞类型的信号调控机制研究。</div>
+<div class="abstract"><span class="abs-label">背景</span>肿瘤相关髓系细胞在胶质瘤微环境中占主导地位，但受体信号如何编程小胶质细胞身份和功能尚不清楚。P2RY12是ADP的标志性小胶质细胞受体，但其在胶质瘤细胞内通路中的因果作用尚不明确。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者构建了胶质瘤单细胞RNA测序图谱，整合靶向转录/蛋白验证、功能实验和通路上位性分析。通过遗传学（shRNA敲除及shRNA抗性拯救）和药理学（P2Y12拮抗剂；百日咳毒素）手段扰动P2RY12，并靶向ADCY6/ADCY9和GNAI2重连下游模块。同时检测ADP诱导的Ca2+瞬变、cAMP抑制、p-CREB（S133）和p-AKT/ERK动力学、代谢/活力读数、共培养侵袭及组织空间蛋白定位；通过操控CD39/CD73/A2A调节细胞外核苷酸/腺苷代谢以设定通路输入。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>P2RY12敲除降低小胶质细胞身份和趋化因子转录本（TMEM119、CX3CR1、TREM2、TYROBP及CCL2/IL6/TNF/CXCL10），改变cAMP机制（ADCY6/9↑和GNAI2↓），减少表面/总P2RY12蛋白；拯救可恢复正常表型。功能上，敲除削弱ADP诱导的Ca2+瞬变、减弱Gi介导的cAMP抑制、升高p-CREB、降低p-AKT/ERK并减少ATP/CCK-8/MTT活力；拯救可逆转各表型。上位性实验确立方向性：siADCY6/9或GNAI2过表达拯救敲除状态，而ADCY6/9过表达或GNAI2敲除可模拟该表型；PTX和P2Y12拮抗作用与敲除一致。空间多重分析显示P2RY12high/p-CREBlow小胶质细胞位于血管附近和侵袭边缘。操控CD39/CD73/A2A可改变细胞外核苷酸/腺苷并相应调节cAMP抑制。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>单细胞、空间和上位性证据汇聚于一个可调控的P2RY12→Gi→AC（ADCY6/9）→cAMP→CREB通路，该通路调控胶质瘤中小胶质细胞状态和刺激偶联。这些发现提名ADCY6/9、GNAI2和CD39-CD73-A2A轴为 rebalance 小胶质细胞程序的可操作节点，对胶质瘤联合治疗策略具有直接意义。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19859&amp;v=1&amp;s=05ff66336226af82" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19859&amp;v=2&amp;s=3e03328b666a3fb3" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19859&amp;v=3&amp;s=2ff8396110de8325" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19859&amp;v=4&amp;s=eb813524de74f3df" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19859&amp;v=5&amp;s=ffb354b89f8f3046" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 14 <span class="badge cat-reference">Reference</span> · 36 分</div>
+      <div class="card-title"><span class="badge cat-module">单细胞图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43151024/">Single-cell-informed MCM5-HELLS-GMNN program is associated with inflammatory-immune remodeling and survival in cervical squamous cell carcinoma.</a></div>
+      <div class="card-title-zh">单细胞信息揭示的MCM5-HELLS-GMNN程序与宫颈鳞状细胞癌炎症免疫重塑及生存相关</div>
+      <div class="news">为厘清宫颈鳞状细胞癌中上皮增殖程序与炎症免疫微环境的关联，作者整合多组学数据与单细胞分析，发现以MCM5-HELLS-GMNN为中心的肿瘤程序可预测患者预后并驱动免疫-基质重塑，为宫颈癌风险分层提供了新的分子依据。</div>
+      <div class="meta">Frontiers in medicine · 2026-11-23</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Wang Huiqin, Wang Huiling, Du Qian, Jiang Haikun</div>
+<div class="meta">DOI: 10.3389/fmed.2026.2012856</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43151024/">https://pubmed.ncbi.nlm.nih.gov/43151024/</a></div>
+<div class="meta">Keywords: GMNN、HELLS、MCM5、cervical squamous cell carcinoma、immune–stromal remodeling、single-cell RNA sequencing、tumor microenvironment、tumor-associated inflammation</div>
+<div class="reason"><span class="abs-label">推荐理由</span>虽使用单细胞转录组技术，但聚焦宫颈癌增殖程序与免疫微环境，与用户视网膜及神经细胞类型进化研究不符。</div>
+<div class="abstract"><span class="abs-label">背景</span>肿瘤相关炎症和免疫-基质相互作用促进宫颈癌进展，但它们与上皮增殖程序的关系尚不完全清楚。本研究旨在探讨以MCM5-HELLS-GMNN为中心的增殖程序与宫颈鳞状细胞癌（CSCC）中炎症免疫重塑及预后的关联。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究整合GEO和TCGA转录组数据集筛选候选基因，构建包含MCM5、HELLS、MCM3、GMNN和PCNA的五基因预后模型；分析免疫浸润、检查点表达、基质特征及炎症相关通路；利用单细胞转录组学分析细胞定位和细胞间通讯；并通过配对组织RT-qPCR验证基因表达。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>共鉴定出37个候选基因，其中MCM5、HELLS和GMNN在CSCC组织中显著上调，RT-qPCR结果进一步支持该发现。五基因模型在TCGA-CESC（P=0.00016）和GSE30759（P=0.0021）中均可分层总生存期。不同分子风险组表现出不同的免疫细胞浸润模式和检查点表达；高风险肿瘤基质评分升高，补体/凝血及细胞外基质相关通路富集。单细胞分析将这三个基因主要定位于上皮细胞，并揭示了潜在的成纤维细胞至上皮细胞MDK-SDC1信号传导。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>以MCM5-HELLS-GMNN为中心的肿瘤程序与CSCC的免疫-基质重塑和预后异质性相关，为研究肿瘤相关炎症表型作为宫颈癌风险分层的潜在因素提供了理论依据。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19851&amp;v=1&amp;s=bee36616a05a89b8" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19851&amp;v=2&amp;s=6544dcdcde1de884" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19851&amp;v=3&amp;s=90ff0f3bfad7511e" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19851&amp;v=4&amp;s=f9d693bcbb1a1be4" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19851&amp;v=5&amp;s=08ff405800d98c53" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">Rank 15 <span class="badge cat-reference">Reference</span> · 36 分</div>
+      <div class="card-title"><span class="badge cat-module">脑图谱</span><span class="badge cat-type">研究</span><a class="title-link" href="https://doi.org/10.1126/science.aee5904">Opposing regulation of emotional versus physical pain by oxytocin in the mouse insular cortex</a></div>
+      <div class="card-title-zh">催产素在小鼠岛叶皮层中对情绪性疼痛与生理性疼痛的反向调控</div>
+      <div class="news">为揭示情感性疼痛与生理性疼痛的相互作用机制，作者通过解析催产素在岛叶皮层中对不同神经环路的作用，发现催产素通过增强内侧前额叶输入放大情感性疼痛、同时抑制臂旁核输入减弱生理性疼痛的相反调控机制，为理解疼痛的维度特异性神经基础提供了新视角。</div>
+      <div class="meta">Science · 2026-12-03</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Xing Keke, Gu Junxiang, Tang Xun, Zhao Kejing, Li Xiangning, Gong Hui, Tan Chaoyang, Zheng Liru, Li Fei, Zhang Mingming, Li Yunqing, Chen Tao</div>
+<div class="meta">DOI: 10.1126/science.aee5904</div>
+<div class="meta"><a href="https://doi.org/10.1126/science.aee5904">https://doi.org/10.1126/science.aee5904</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>研究岛叶皮层疼痛调控回路，虽属神经科学但未涉及视网膜或细胞类型进化分析。</div>
+<div class="abstract"><span class="abs-label">背景</span>疼痛包含生理和情绪两个维度，但调控情绪性疼痛的机制以及这两个维度之间的相互作用尚不清楚。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>本研究在小鼠岛叶皮层（IC）中探究了催产素（OXT）对疼痛不同维度的调控作用，分析了其对内侧前额叶-岛叶通路以及臂旁核-岛叶输入的影响。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>研究发现催产素在岛叶皮层中对疼痛产生维度特异性的相反效应：它通过增强内侧前额叶至岛叶的突触传递来放大情绪性疼痛，同时通过抑制臂旁核至岛叶的输入来减弱生理性疼痛。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究阐明了分别处理疼痛情绪和生理维度的不同神经通路，揭示了催产素以相反方向调控这两个维度输出的机制。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19166&amp;v=1&amp;s=63ed22a96540c84c" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19166&amp;v=2&amp;s=f3a066bac6ee1ac4" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19166&amp;v=3&amp;s=d9bc191744a0adb0" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19166&amp;v=4&amp;s=aff3cb341d9bcbeb" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19166&amp;v=5&amp;s=5318c354e40ee918" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <h2 class="module-head">计算生物学</h2>
+    <div class="card">
+      <div class="card-head">Rank 3 <span class="badge cat-reference">Reference</span> · 45 分</div>
+      <div class="card-title"><span class="badge cat-module">生物信息学方法</span><span class="badge cat-type">方法学</span><a class="title-link" href="https://www.biorxiv.org/content/10.64898/2026.12.06.771744">GenomeSafeBench: Membership-Inference Auditing of Synthetic Single-Cell Expression Data</a></div>
+      <div class="card-title-zh">GenomeSafeBench：合成单细胞表达数据的成员推断审计</div>
+      <div class="news">针对合成单细胞RNA测序数据隐私评估缺乏系统性基准的问题，作者构建GenomeSafeBench平台并在11个数据集上训练四种生成模型家族，发现攻击者访问权限会反转生成器的隐私泄露排名——模型访问攻击显示Transformer泄露最多而VAE最少，仅释放攻击则相反，且差分隐私SGD虽使攻击降至随机水平却牺牲了高变异基因的保真度。</div>
+      <div class="meta">bioRxiv · 2026-12-08</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Bhattacharjee U., Roy T.</div>
+<div class="meta">DOI: 10.64898/2026.12.06.771744</div>
+<div class="meta"><a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771744">https://www.biorxiv.org/content/10.64898/2026.12.06.771744</a></div>
+<div class="meta">Keywords: —</div>
+<div class="reason"><span class="abs-label">推荐理由</span>涉及scRNA-seq数据生成与隐私评估方法，可借鉴但非用户核心研究对象。</div>
+<div class="abstract"><span class="abs-label">背景</span>单细胞RNA测序（scRNA-seq）数据的生成模型被提议作为在无法发布真实测量数据时共享合成细胞的替代方案。然而，此类发布是否能保护用于训练的细胞取决于对手可获取的信息，而仅报告单一攻击分数的审计方法掩盖了这种依赖性。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究者开发了GenomeSafeBench，一个针对合成scRNA-seq数据的成员推断基准。该基准在11个公共数据集上，通过四种训练机制训练了四类生成器家族，包括生成对抗网络（GAN）、变分自编码器（VAE）、扩散模型和自回归Transformer，共完成736次运行，并对每个训练后的生成器实施模型访问攻击和仅发布攻击两种成员推断攻击。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>攻击者访问权限会逆转生成器的排名。在主要网格中，模型访问攻击发现Transformer泄漏最多（曲线下面积AUC=0.710），VAE泄漏最少（0.527）；而仅发布攻击发现VAE泄漏最多（0.535），Transformer泄漏最少（0.504）。VAE与Transformer之间的这种逆转在全部11个数据集中均成立。全局梯度裁剪不加噪声对匹配数据集和种子的最坏攻击AUC改变小于0.005。差分隐私随机梯度下降（DP-SGD）使所有攻击降至接近随机水平，即使在隐私会计报告无界隐私损失的噪声水平下也是如此，因此这些攻击无法区分正式隐私保证与其缺失。DP-SGD还降低了高变异基因的保真度，并使合成细胞更易于被检测。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>该研究揭示了成员推断攻击结果对攻击者访问权限的依赖性，强调了单一攻击分数不足以评估隐私保护效果；同时表明DP-SGD虽能有效防御成员推断攻击，但会以牺牲数据保真度为代价，且现有攻击方法无法区分差分隐私的正式保证与其缺失，为合成单细胞数据的隐私审计提供了重要基准和方法论参考。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19707&amp;v=1&amp;s=bd6a99217cafb407" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19707&amp;v=2&amp;s=69ba719bfe8a67c5" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19707&amp;v=3&amp;s=8605c0f8b7bb8c5a" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19707&amp;v=4&amp;s=f55c92ca3dbb0734" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19707&amp;v=5&amp;s=459231da28e2ad9d" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+    <h2 class="module-head">其他</h2>
+    <div class="card">
+      <div class="card-head">Rank 4 <span class="badge cat-reference">Reference</span> · 42 分</div>
+      <div class="card-title"><span class="badge cat-type">研究</span><a class="title-link" href="https://pubmed.ncbi.nlm.nih.gov/43152214/">ACBP Drives Residual Atherosclerotic Risk by Senescence and Inflammation.</a></div>
+      <div class="card-title-zh">ACBP通过衰老和炎症驱动残余动脉粥样硬化风险</div>
+      <div class="news">为破解最佳血脂控制后仍存在高残余心血管风险的临床困境，研究者利用多组学分析与抗体中和策略，发现循环ACBP是连接血管炎症与细胞衰老的脂质非依赖性介质，其中和可在不改善血脂的情况下减少斑块负荷，为动脉粥样硬化残余风险提供了新型生物标志物与治疗靶点。</div>
+      <div class="meta">Circulation · 2026-12-08</div>
+      <details class="card-details"><summary class="detail-toggle">详情 · 作者 / 摘要 / 推荐理由</summary>
+<div class="meta">Schmid Sophie T, Fuerlinger Alexander, Feng Ruli, Vujić Nemanja, Amor Melina, Horstmann Hauke, Pöttler Maria, Maryam Sidrah, Hoffmann Anne, Lamberson Victoria, Züllig Thomas, Lambertucci Flavia, Mingoia Silvia, Chen Hui, Varghese Anila, Martins Isabelle, Royer Patrick, Steiner Sabine, Bäckhed Fredrik, Madeo Frank, Shah Amil M, Wolf Dennis, Zirlik Andreas, von Lewinski Dirk, Sourij Harald, Sedej Simon, Hayat Sikander, Kratky Dagmar, Bergström Göran, Kroemer Guido, Abdellatif Mahmoud</div>
+<div class="meta">DOI: 10.1161/CIRCULATIONAHA.126.079432</div>
+<div class="meta"><a href="https://pubmed.ncbi.nlm.nih.gov/43152214/">https://pubmed.ncbi.nlm.nih.gov/43152214/</a></div>
+<div class="meta">Keywords: aging、atherosclerosis、cellular senescence、diazepam binding inhibitor、heart disease risk factors、macrophages、senescence-associated secretory phenotype</div>
+<div class="reason"><span class="abs-label">推荐理由</span>该文聚焦动脉粥样硬化炎症机制，虽涉及单细胞和空间转录组技术，但研究对象与用户关注的视网膜及神经细胞类型无关。</div>
+<div class="abstract"><span class="abs-label">背景</span>尽管实现了最佳血脂控制，动脉粥样硬化患者的残余心血管风险仍然高得不可接受，这凸显了在血脂异常之外寻找新型治疗靶点的必要性。</div>
+<div class="abstract"><span class="abs-label">研究方法</span>研究在两个独立的人类队列（n=2600）中检测循环ACBP（酰基辅酶A结合蛋白）水平；采用血浆蛋白质组学、单细胞RNA测序和空间转录组学分析相关分子和细胞机制；在Ldlr-/-和Apoe-/-小鼠动脉粥样硬化模型中评估ACBP中和抗体的功能效应；并通过孟德尔随机化分析评估人类中的潜在因果关系。</div>
+<div class="abstract"><span class="abs-label">研究结果</span>循环ACBP水平与动脉粥样硬化程度相关，且独立于LDL胆固醇和其他传统心血管危险因素；高ACBP水平与促炎细胞因子和衰老相关分泌表型特征相关；ACBP中和抗体减少小鼠斑块负荷和巨噬细胞浸润，且不改变血浆脂质浓度；在390例接受降脂治疗的动脉粥样硬化性心血管疾病患者中，升高的ACBP水平持续存在；孟德尔随机化支持遗传学上ACBP升高与动脉粥样硬化性心血管疾病之间的潜在因果关系。</div>
+<div class="abstract"><span class="abs-label">研究意义</span>循环ACBP是一种新型生物标志物，也是动脉粥样硬化性心血管疾病患者或有风险人群残余风险的可靶向驱动因素，为独立于脂质机制的治疗策略提供了新方向。</div>
+</details>
+      <div class="stars"><span class="abs-label">重要性反馈</span><button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19700&amp;v=1&amp;s=d969e07691eba7d0" title="完全不相关">⭐1</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19700&amp;v=2&amp;s=63fbd8a50838ee7b" title="不太相关">⭐2</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19700&amp;v=3&amp;s=be997fa35ab2c447" title="一般">⭐3</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19700&amp;v=4&amp;s=ce6fb0c33437e4c2" title="比较重要">⭐4</button> <button type="button" class="star-btn" data-url="https://lab-feedback.2056939961.workers.dev/fb?u=dengyuan%40genomics.cn&amp;p=19700&amp;v=5&amp;s=86c1d342bfa24b10" title="非常重要">⭐5</button><span class="stars-hint">点击即完成反馈 · ⭐1 完全不相关 – ⭐5 非常重要</span><span class="stars-status"></span></div>
+    </div>
+
+    <h2>今日推荐文献价值总结</h2>
+    <p class="section-sub">趋势分析层 · 今日论文整体反映出的研究方向与技术趋势</p>
+    <div class="summary-box">今日推荐的15篇论文主要集中于单细胞组学与空间组学两大方向，其中空间转录组学分析工具与方法的论文尤为突出，涵盖ABCT、SpaBench等算法开发及PhysiSpatial等模拟工作流，同时涉及单细胞RNA测序在肿瘤微环境、神经退行性疾病和心血管疾病中的应用。技术趋势方面，空间组学与单细胞技术的整合分析成为显著特点，多篇论文强调将空间信息与分子特征相结合以解析细胞互作和组织架构；此外，基于计算方法的工具开发活跃，包括谱系推断算法、合成数据隐私评估平台和药物反应模拟框架等。对研究者而言，这批文献提供了丰富的空间单细胞分析方法论参考，特别是在肿瘤免疫微环境解析、神经疾病机制研究和心血管疾病新型靶点发现方面具有直接借鉴价值，同时SpaBench等基准测试工作可为实验设计中的分析流程选择提供实用指导。</div>
+
+    <h2>新增关键词</h2>
+    <p class="section-sub">有想看但没收到的方向？直接填写提交，次日检索即生效</p>
+    <div class="feedback-box">
+      <input type="text" class="kw-input" maxlength="200"
+             placeholder="如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）">
+      <button type="button" class="feedback-btn kw-submit" data-url="https://lab-feedback.2056939961.workers.dev/kw?u=dengyuan%40genomics.cn&amp;d=2026-12-09&amp;s=e4180f2be4514a10">提交关键词</button>
+      <span class="kw-status"></span>
+    </div>
+
+    <h2>用文献优化关键词</h2>
+    <p class="section-sub">粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效</p>
+    <div class="feedback-box">
+      <textarea class="sp-input" rows="4" maxlength="2000"
+                placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+      <button type="button" class="feedback-btn sp-submit" data-url="https://lab-feedback.2056939961.workers.dev/sp?u=dengyuan%40genomics.cn&amp;d=2026-12-09&amp;s=e4180f2be4514a10">提交文献</button>
+      <span class="sp-status"></span>
+    </div>
+
+    <p class="footer">Lab Literature Intelligence System · 推荐等级由个性化评分引擎（六维加权）生成</p>
+  </div>
+<script>
+// 网页版五星反馈：fetch 调用 Worker /fb（format=json + CORS），成功原地高亮并显示
+// "已记录"，失败原地提示"请重试"，均不跳页、不丢页面状态。签名 URL 由 Python 侧
+// 生成页面时逐星预算好嵌入 data-url（见 digest_builder._page_star_row）。
+(function () {
+  document.querySelectorAll(".star-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var row = btn.closest(".stars");
+      var status = row.querySelector(".stars-status");
+      status.className = "stars-status";
+      status.textContent = "记录中…";
+      fetch(btn.dataset.url + "&format=json", { headers: { "Accept": "application/json" } })
+        .then(function (resp) {
+          return resp.json().then(function (data) {
+            if (!resp.ok || !data.ok) { throw new Error("feedback rejected"); }
+            row.querySelectorAll(".star-btn").forEach(function (b) { b.classList.remove("selected"); });
+            btn.classList.add("selected");
+            status.classList.add("ok");
+            status.textContent = "已记录";
+          });
+        })
+        .catch(function () {
+          status.classList.add("err");
+          status.textContent = "记录失败，请重试";
+        });
+    });
+  });
+})();
+// 网页版新增关键词：页内直接填写提交，fetch Worker /kw（签名 URL 由 Python 侧
+// 生成页面时预算好嵌入 data-url，关键词本体提交时追加 &k=）。成功禁用输入并显示
+// "已提交"，失败原地提示可重试，均不跳页、不丢页面状态。
+(function () {
+  var btn = document.querySelector(".kw-submit");
+  if (!btn) { return; }
+  var box = btn.closest(".feedback-box");
+  var input = box.querySelector(".kw-input");
+  var status = box.querySelector(".kw-status");
+  function submit() {
+    var kw = input.value.trim();
+    if (!kw) {
+      status.className = "kw-status err";
+      status.textContent = "请先填写关键词";
+      return;
+    }
+    btn.disabled = true;
+    status.className = "kw-status";
+    status.textContent = "提交中…";
+    fetch(btn.dataset.url + "&k=" + encodeURIComponent(kw) + "&format=json",
+          { headers: { "Accept": "application/json" } })
+      .then(function (resp) {
+        return resp.json().then(function (data) {
+          if (!resp.ok || !data.ok) { throw new Error("keyword rejected"); }
+          input.disabled = true;
+          status.classList.add("ok");
+          status.textContent = "已提交，次日检索生效";
+        });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.classList.add("err");
+        status.textContent = "提交失败，请重试";
+      });
+  }
+  btn.addEventListener("click", submit);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !btn.disabled) { submit(); }
+  });
+})();
+// 网页版"用文献优化关键词"：多行粘贴 DOI（10.xxxx/... 形态）或 PMID（纯数字），
+// 每行一个、一次 ≤10 篇，前端先逐行校验，非法行原地报错不提交；合法则 fetch
+// Worker /sp（签名 URL 由 Python 侧生成页面时预算好嵌入 data-url，文献列表提交时
+// 追加 &sp=）。成功禁用输入并显示"已提交，明日生效"，失败原地提示可重试。
+(function () {
+  var btn = document.querySelector(".sp-submit");
+  if (!btn) { return; }
+  var box = btn.closest(".feedback-box");
+  var input = box.querySelector(".sp-input");
+  var status = box.querySelector(".sp-status");
+  var DOI_RE = /^10\.\d{4,9}\/\S+$/;
+  var PMID_RE = /^\d+$/;
+  btn.addEventListener("click", function () {
+    var lines = input.value.split("\n").map(function (s) { return s.trim(); })
+      .filter(function (s) { return s; });
+    if (!lines.length) {
+      status.className = "sp-status err";
+      status.textContent = "请先粘贴 DOI 或 PMID（每行一个）";
+      return;
+    }
+    if (lines.length > 10) {
+      status.className = "sp-status err";
+      status.textContent = "一次最多提交 10 篇，请删减后再试";
+      return;
+    }
+    for (var i = 0; i < lines.length; i++) {
+      if (!DOI_RE.test(lines[i]) && !PMID_RE.test(lines[i])) {
+        status.className = "sp-status err";
+        status.textContent = "第 " + (i + 1) + " 行不是合法的 DOI 或 PMID：" + lines[i];
+        return;
+      }
+    }
+    btn.disabled = true;
+    status.className = "sp-status";
+    status.textContent = "提交中…";
+    fetch(btn.dataset.url + "&sp=" + encodeURIComponent(lines.join("\n")) + "&format=json",
+          { headers: { "Accept": "application/json" } })
+      .then(function (resp) {
+        return resp.json().then(function (data) {
+          if (!resp.ok || !data.ok) { throw new Error("seed papers rejected"); }
+          input.disabled = true;
+          status.classList.add("ok");
+          status.textContent = "已提交，明日生效";
+        });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.classList.add("err");
+        status.textContent = "提交失败，请重试";
+      });
+  });
+})();
+</script>
+</body>
+</html>
